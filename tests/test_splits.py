@@ -1,12 +1,13 @@
 """Tests for the split logic: no leakage, every defect type on both sides, repeatable."""
 
+import tarfile
 from pathlib import Path
 
 import pandas as pd
 import pytest
 from PIL import Image
 
-from defectlens.data.mvtec import _target_path
+from defectlens.data.mvtec import _target_path, prepare_mvtec_subset
 from defectlens.data.splits import (
     check_splits,
     list_mvtec_images,
@@ -116,3 +117,23 @@ def test_export_roundtrip(tmp_path, capsys):
     out_root = tmp_path / "repo"
     assert extract_block(data, out_root) == ["data/splits/a.csv"]
     assert (out_root / "data/splits/a.csv").read_text() == "x,y\n1,2\n"
+
+
+def test_prepare_from_per_category_archives(fake_mvtec, tmp_path):
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    for cat in ("bottle", "carpet"):
+        with tarfile.open(raw / f"{cat}.tar.xz", "w:xz") as tar:
+            tar.add(fake_mvtec / cat, arcname=cat)
+    out = tmp_path / "data"
+    prints = prepare_mvtec_subset(["bottle", "carpet"], out, raw)
+    assert set(prints) == {"bottle.tar.xz", "carpet.tar.xz"}
+    assert len(list_mvtec_images(out, ["bottle", "carpet"])) == len(
+        list_mvtec_images(fake_mvtec, ["bottle", "carpet"])
+    )
+    assert prepare_mvtec_subset(["bottle"], out, raw) == {}  # already extracted: nothing to do
+
+
+def test_prepare_explains_missing_archive(tmp_path):
+    with pytest.raises(FileNotFoundError, match="fill in the form"):
+        prepare_mvtec_subset(["screw"], tmp_path / "data", tmp_path / "raw")

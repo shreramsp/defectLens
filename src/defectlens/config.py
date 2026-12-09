@@ -16,12 +16,13 @@ SEED: int = 42
 # The rest becomes the held-out test split, scored once at the very end.
 VAL_FRACTION: float = 0.5
 
-# Official MVTec AD archive (all 15 categories, ~5 GB) and its SHA-256, as used by anomalib 2.9.0.
-MVTEC_URL = "https://mvtec-datasets.com/datasets/mvtec_anomaly_detection/mvtec_anomaly_detection.tar.xz"
-MVTEC_SHA256 = "cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d"
+# Official MVTec AD page. MVTec asks users to fill in a form there before downloading, so
+# the per-category archives are downloaded once in a browser and uploaded to Google Drive.
+MVTEC_PAGE = "https://www.mvtec.com/company/research/datasets/mvtec-ad"
 
 # Where the committed split file lives inside the repo.
 SPLITS_CSV = "data/splits/splits.csv"
 
 # Persistent storage on Google Drive (survives Colab disconnects).
 DRIVE_ROOT = "/content/drive/MyDrive/defectlens"
+RAW_DIR = DRIVE_ROOT + "/raw"  # bottle.tar.xz, carpet.tar.xz, grid.tar.xz, screw.tar.xz go here

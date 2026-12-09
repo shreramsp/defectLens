@@ -1,10 +1,15 @@
-"""Download MVTec AD once and keep only the categories we use.
+"""Get our MVTec AD categories onto the Colab server's local disk.
 
-The official archive holds all 15 categories (~5 GB). We stream it, check its SHA-256
-fingerprint while downloading (so a corrupted or tampered file is caught), and extract
-only our categories plus the license/readme files. A plain .tar of that subset is
-cached on Google Drive, so later Colab sessions restore it in about a minute instead of
-downloading 5 GB again.
+MVTec asks every user to fill in a short form on its website before downloading
+(https://www.mvtec.com/company/research/datasets/mvtec-ad), and its download server
+refuses automated requests. So a team member downloads the per-category archives once
+in a browser (``bottle.tar.xz``, ``carpet.tar.xz``, ...) and uploads them to Google Drive
+(``MyDrive/defectlens/raw/``). Every notebook then extracts them from Drive to the fast
+local disk, which takes about a minute. The full archive (``mvtec_anomaly_detection.tar.xz``)
+also works; only our categories are extracted from it.
+
+Each archive's SHA-256 fingerprint is recorded, so the exact files we used are documented
+in the data card.
 """
 
 from __future__ import annotations
@@ -12,39 +17,11 @@ from __future__ import annotations
 import hashlib
 import shutil
 import tarfile
-import urllib.request
 from collections.abc import Iterable
 from pathlib import Path
 
-CHUNK = 8 * 1024 * 1024  # 8 MB read size: large enough to be fast, small enough for low memory
-
-
-def download_with_sha256(url: str, dest: Path, expected_sha256: str) -> Path:
-    """Download ``url`` to ``dest`` and verify its SHA-256. Skips the download if a verified file exists."""
-    dest = Path(dest)
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    if dest.exists() and sha256_of(dest) == expected_sha256:
-        print(f"Archive already present and verified: {dest}")
-        return dest
-
-    digest = hashlib.sha256()
-    tmp = dest.with_suffix(dest.suffix + ".part")
-    with urllib.request.urlopen(url, timeout=60) as resp, open(tmp, "wb") as out:
-        total = int(resp.headers.get("Content-Length", 0))
-        done, next_report = 0, 0.0
-        while chunk := resp.read(CHUNK):
-            out.write(chunk)
-            digest.update(chunk)
-            done += len(chunk)
-            if total and done / total >= next_report:
-                print(f"  downloaded {done / 1e9:.2f} / {total / 1e9:.2f} GB")
-                next_report += 0.1
-    if digest.hexdigest() != expected_sha256:
-        tmp.unlink(missing_ok=True)
-        raise ValueError("SHA-256 mismatch: the download is incomplete or not the official archive.")
-    tmp.rename(dest)
-    print(f"Download verified (SHA-256 OK): {dest}")
-    return dest
+CHUNK = 8 * 1024 * 1024  # 8 MB read size: fast, with low memory use
+FULL_ARCHIVE = "mvtec_anomaly_detection.tar.xz"
 
 
 def sha256_of(path: Path) -> str:
@@ -72,13 +49,13 @@ def _target_path(member_name: str, categories: set[str]) -> str | None:
     return None
 
 
-def extract_categories(archive: Path, out_dir: Path, categories: Iterable[str]) -> Path:
-    """Stream-extract only ``categories`` (and top-level .txt files) from the .tar.xz archive."""
+def extract_categories(archive: Path, out_dir: Path, categories: Iterable[str]) -> int:
+    """Stream-extract only ``categories`` (and top-level .txt files) from a .tar.xz archive."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     wanted = set(categories)
     n_files = 0
-    with tarfile.open(archive, mode="r|xz") as tar:  # "r|" = streaming, no random access needed
+    with tarfile.open(archive, mode="r|*") as tar:  # "r|" = streaming read, any compression
         for member in tar:
             if not member.isfile():
                 continue
@@ -93,57 +70,43 @@ def extract_categories(archive: Path, out_dir: Path, categories: Iterable[str]) 
             with src, open(dest, "wb") as f:
                 shutil.copyfileobj(src, f)
             n_files += 1
-    print(f"Extracted {n_files} files for {sorted(wanted)} into {out_dir}")
-    return out_dir
+    return n_files
 
 
-def save_subset_cache(data_dir: Path, cache_tar: Path, categories: Iterable[str]) -> Path:
-    """Pack the extracted categories into one uncompressed .tar (PNG is already compressed)."""
-    cache_tar = Path(cache_tar)
-    cache_tar.parent.mkdir(parents=True, exist_ok=True)
-    tmp = cache_tar.with_suffix(".tar.part")
-    with tarfile.open(tmp, "w") as tar:
-        for name in [*sorted(categories), "license.txt", "readme.txt"]:
-            path = Path(data_dir) / name
-            if path.exists():
-                tar.add(path, arcname=name)
-    tmp.rename(cache_tar)
-    print(f"Cached subset to {cache_tar} ({cache_tar.stat().st_size / 1e9:.2f} GB)")
-    return cache_tar
+def prepare_mvtec_subset(categories: Iterable[str], data_dir: Path, raw_dir: Path) -> dict[str, str]:
+    """Extract our categories from the archives in ``raw_dir`` into ``data_dir``.
 
-
-def restore_subset_cache(cache_tar: Path, data_dir: Path) -> Path:
-    """Unpack the cached subset onto the fast local Colab disk."""
-    data_dir = Path(data_dir)
-    data_dir.mkdir(parents=True, exist_ok=True)
-    with tarfile.open(cache_tar, "r") as tar:
-        tar.extractall(data_dir, filter="data")  # "data" filter blocks unsafe paths
-    print(f"Restored cached subset from {cache_tar} into {data_dir}")
-    return data_dir
-
-
-def prepare_mvtec_subset(
-    categories: Iterable[str],
-    data_dir: Path,
-    cache_tar: Path,
-    url: str,
-    sha256: str,
-    download_dir: Path,
-) -> Path:
-    """Make ``data_dir/<category>`` available (Drive cache first, else the official URL)."""
+    Uses ``<category>.tar.xz`` per category if present, else the full MVTec archive.
+    Returns ``{archive file name: sha256}`` for the archives used.
+    """
     categories = list(categories)
-    data_dir = Path(data_dir)
-    if all((data_dir / c / "train").is_dir() for c in categories):
+    data_dir, raw_dir = Path(data_dir), Path(raw_dir)
+    fingerprints: dict[str, str] = {}
+    todo = [c for c in categories if not (data_dir / c / "train").is_dir()]
+    if not todo:
         print(f"Data already on local disk: {data_dir}")
-        return data_dir
-    if Path(cache_tar).exists():
-        restore_subset_cache(cache_tar, data_dir)
-    else:
-        archive = download_with_sha256(url, Path(download_dir) / "mvtec_anomaly_detection.tar.xz", sha256)
-        extract_categories(archive, data_dir, categories)
-        save_subset_cache(data_dir, cache_tar, categories)
-        archive.unlink()  # free ~5 GB of Colab disk; the subset cache is all we need
+
+    full = raw_dir / FULL_ARCHIVE
+    for cat in todo:
+        archive = raw_dir / f"{cat}.tar.xz"
+        if not archive.exists():
+            if full.exists():
+                archive = full
+            else:
+                raise FileNotFoundError(
+                    f"{archive} not found. Download '{cat}.tar.xz' from "
+                    "https://www.mvtec.com/company/research/datasets/mvtec-ad (fill in the form), "
+                    f"then upload it to Google Drive at {raw_dir}."
+                )
+        if archive.name not in fingerprints:
+            fingerprints[archive.name] = sha256_of(archive)
+        wanted = todo if archive == full else [cat]
+        n = extract_categories(archive, data_dir, wanted)
+        print(f"Extracted {n} files from {archive.name}")
+        if archive == full:
+            break  # the full archive contained every remaining category
+
     missing = [c for c in categories if not (data_dir / c / "train").is_dir()]
     if missing:
-        raise FileNotFoundError(f"Categories missing after preparation: {missing}")
-    return data_dir
+        raise FileNotFoundError(f"Categories missing after extraction: {missing}")
+    return fingerprints
