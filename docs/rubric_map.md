@@ -1,90 +1,84 @@
-# Rubric → artifact map
+# Rubric → artifact map (final audit, 9 Dec 2026)
 
-Every rubric requirement, the artifact that covers it, and who owns it. Status is updated at the end of every phase; the final audit marks each row ✅ or ❌.
-
-Owners: **S** = Shreram Palanisamy, **K** = Sankalp Wahane (proposed split, see `docs/phase0_plan.md`).
+Every rubric requirement, the artifact that covers it, and who led it. **S** = Shreram Palanisamy, **K** = Sankalp Wahane.
+✅ done and checked · 🟡 waiting on a team action (noted in the row).
 
 ## Deliverables
 
-| # | Rubric requirement | Artifact (path) | Phase | Owner | Status |
-|---|---|---|---|---|---|
-| D1 | SOTA ML topic (anomaly detection, LLM agents, MLOps) | PatchCore + EfficientAD (`notebooks/02_train.ipynb`); agents (`src/defectlens/agents/`) | 2, 4 | S, K | ⏳ |
-| D2 | Streamlit / Gradio / web demo with a proper scenario | `app/` deployed on Hugging Face Spaces; link in `README.md` | 6 | K | ⏳ |
-| D3 | Public GitHub URL, accessible without login | https://github.com/shreramsp/defectLens | 0 | S | ✅ public, HTTP 200 logged out |
-| D4 | README with details | `README.md` | 8 | S + K | ⏳ |
-| D5 | Presentation deck (PowerPoint) in repo | `deliverables/DefectLens_slides.pptx` | 8 | S + K | ⏳ |
-| D6 | 15-min video in repo, all members present their contributions | `deliverables/video.md` (link) + run-of-show `docs/video_run_of_show.md` | 8 | S + K | ⏳ |
-| D7 | Video covers purpose, alternatives, tuning, deployment, it works, MLOps/AgentOps, evaluation methodology | `docs/video_run_of_show.md` (one section per item) | 8 | S + K | ⏳ |
-| D8 | Cloud MLOps/LLMOps lifecycle (Bedrock-like) | Cloud pipeline in `pipelines/` + screenshots in `docs/cloud_pipeline.md` | 7 | S | ⏳ |
-| D9 | Multimodal, multi-agent, multi-step workflow | Describe (image + heatmap) → Retrieve → Report → Judge (`src/defectlens/agents/workflow.py`) | 4 | K | ⏳ |
-| D10 | RAG | `src/defectlens/rag/`, `data/guides/` | 4 | K | ⏳ |
-| D11 | Auto-evaluation | Judge agent + `notebooks/05_agent_eval.ipynb` (judge–human agreement) | 4, 5 | K | ⏳ |
-| D12 | Frontier models | Gemini 3.5 Flash-Lite and 3.8 Flash (current Google models) | 4 | K | ⏳ |
+| # | Rubric requirement | Artifact | Owner | Status |
+|---|---|---|---|---|
+| D1 | SOTA ML topic (anomaly detection, LLM agents, MLOps) | PatchCore + EfficientAD ([`notebooks/02_train.ipynb`](../notebooks/02_train.ipynb)); agents ([`src/defectlens/agents/`](../src/defectlens/agents/)) | S, K | ✅ |
+| D2 | Streamlit / Gradio / web demo with a proper scenario | https://defectlens-demo.streamlit.app/ ([`app/streamlit_app.py`](../app/streamlit_app.py)) | K | ✅ public, opens without login |
+| D3 | Public GitHub URL, accessible without login | https://github.com/shreramsp/defectLens | S | ✅ |
+| D4 | README with details | [`README.md`](../README.md): purpose, architecture, inputs/outputs, metrics, results, retrain/infer, links, contributions | S + K | ✅ (video link pending) |
+| D5 | Presentation deck in the repo | [`deliverables/DefectLens_slides.pptx`](../deliverables/DefectLens_slides.pptx), 15 slides with speaker notes | S + K | ✅ |
+| D6 | 15-minute video, all members present their contributions | Plan: [`docs/video_run_of_show.md`](video_run_of_show.md); link goes in the README | S + K | 🟡 record and upload |
+| D7 | Video covers purpose, alternatives, tuning, deployment, it works, MLOps/AgentOps, evaluation | Run-of-show maps each item to a slide or demo step | S + K | ✅ planned |
+| D8 | Cloud MLOps lifecycle | Databricks job, prepare → train/eval → gate → register ([`pipelines/databricks/`](../pipelines/databricks/), [`media/screenshots/`](../media/screenshots/)) | S | ✅ ran green |
+| D9 | Multimodal, multi-agent, multi-step workflow | Describe (image + heatmap) → Retrieve → Report → Judge ([`workflow.py`](../src/defectlens/agents/workflow.py), [`04_agents.ipynb`](../notebooks/04_agents.ipynb)) | K | ✅ |
+| D10 | RAG | [`src/defectlens/rag/index.py`](../src/defectlens/rag/index.py), [`data/guides/`](../data/guides/), [`data/index/`](../data/index/) | K | ✅ |
+| D11 | Auto-evaluation | Judge agent + [`05_agent_eval.ipynb`](../notebooks/05_agent_eval.ipynb): mismatch test, judge vs. human | K | 🟡 hand scores → re-run the agreement cell |
+| D12 | Frontier models | Gemini 3.5 Flash-Lite (describe, report), Gemini 3.8 Flash (judge), gemini-embedding-001 | K | ✅ |
 
 ## MLOps (Ben Wilson, *Machine Learning Engineering in Action*)
 
-Detailed chapter-by-chapter mapping: [`docs/mlops_book_map.md`](mlops_book_map.md).
+Chapter-by-chapter map: [`docs/mlops_book_map.md`](mlops_book_map.md).
 
-| # | Practice / artifact | Artifact (path) | Phase | Owner | Status |
-|---|---|---|---|---|---|
-| M1 | Experiment tracking | MLflow runs + TensorBoard logs (`results/tensorboard/`) | 2 | S | ⏳ |
-| M2 | Reproducible configs, pinned environment, fixed seeds | `configs/*.yaml`, `pyproject.toml`, `data/splits/*.csv` | 1–2 | S | ⏳ |
-| M3 | Model registry and versioning | MLflow / HF Hub model registry, `docs/model_registry.md` | 2, 7 | S | ⏳ |
-| M4 | Data card | `docs/data_card.md` | 1 | S | ⏳ |
-| M5 | Model card | `docs/model_card.md` | 3 | S | ⏳ |
-| M6 | Code tests | `tests/` (pytest) | every phase | K | ⏳ |
-| M7 | CI (tests + lint) | `.github/workflows/ci.yml` | 7 | K | ⏳ |
-| M8 | Logging | Structured logs in `src/defectlens/utils/logging.py`; agent cost/latency JSONL | 4, 6 | K | ⏳ |
-| M9 | Monitoring / drift checks on new images | `src/defectlens/monitoring/drift.py` + monitoring page in the app | 7 | K | ⏳ |
-| M10 | Production pipeline on a cloud provider (train, eval, register) | `pipelines/`, `docs/cloud_pipeline.md` | 7 | S | ⏳ |
-| M11 | Runnable "retrain and infer" | `notebooks/02_train.ipynb` (end to end), `src/defectlens/models/infer.py` | 2 | S | ⏳ |
-| M12 | Execution summary and results in GitHub, not just a Colab | Notebooks saved with outputs, `results/`, `docs/PROGRESS.md` | every phase | S + K | ⏳ |
-| M13 | Eval dashboards (TensorBoard) | `results/tensorboard/` + screenshots in `notebooks/03_evaluate.ipynb` | 2–3 | S | ⏳ |
-| M14 | AgentOps (traces, cost, latency of agent steps) | AgentOps / MLflow traces, `results/agent_runs/` | 4–5 | K | ⏳ |
+| # | Practice / artifact | Artifact | Owner | Status |
+|---|---|---|---|---|
+| M1 | Experiment tracking | MLflow ([`results/mlflow/mlflow.db`](../results/mlflow/), `agents.db`), TensorBoard ([`results/tensorboard/`](../results/tensorboard/)) | S | ✅ |
+| M2 | Reproducible configs, pinned environment, fixed seeds | [`src/defectlens/config.py`](../src/defectlens/config.py) (seed, categories, archive SHA-256), [`pyproject.toml`](../pyproject.toml) (anomalib 2.9.0), [`data/splits/splits.csv`](../data/splits/), deterministic run IDs | S | ✅ |
+| M3 | Model registry and versioning | Hugging Face Hub [`Shreram/defectlens-models`](https://huggingface.co/Shreram/defectlens-models); Databricks Unity Catalog `patchcore_bottle` v1 `@champion` | S | ✅ |
+| M4 | Data card | [`docs/data_card.md`](data_card.md) | S | ✅ |
+| M5 | Model card | [`docs/model_card.md`](model_card.md) | S | ✅ |
+| M6 | Code tests | [`tests/`](../tests/): 25 tests (splits, agents, monitoring) | K | ✅ pass |
+| M7 | CI (tests + lint) | [`.github/workflows/ci.yml`](../.github/workflows/ci.yml): ruff + pytest on every push | K | ✅ green |
+| M8 | Logging | Per-call agent JSONL logs ([`results/agent_runs/`](../results/agent_runs/)); training timing and metrics in MLflow; request log in the demo | K | ✅ |
+| M9 | Monitoring / drift checks on new images | [`src/defectlens/monitoring/drift.py`](../src/defectlens/monitoring/drift.py) + the demo's Monitoring tab | K | ✅ |
+| M10 | Production pipeline on a cloud provider (train, eval, register) | Databricks ([`pipelines/databricks/README.md`](../pipelines/databricks/README.md)) | S | ✅ |
+| M11 | Runnable "retrain and infer" | Notebooks 01–03 re-run end to end, skipping finished runs; [`src/defectlens/models/infer.py`](../src/defectlens/models/infer.py); README §5 | S | ✅ |
+| M12 | Execution summary and results in GitHub, not just a Colab | Notebooks saved with outputs; [`results/`](../results/); [`docs/PROGRESS.md`](PROGRESS.md); Colab GPU session log ([`results/logs/`](../results/logs/)) | S + K | ✅ |
+| M13 | Eval dashboards (TensorBoard) | [`results/tensorboard/`](../results/tensorboard/) (`tensorboard --logdir results/tensorboard`); training curves in notebooks 02 and 03 | S | ✅ |
+| M14 | AgentOps (traces, cost, latency of agent steps) | MLflow traces per agent step, token/latency logs, retries, cache, demo daily cap | K | ✅ |
 
-## Model metrics and visualization (20% of grade)
+## Model metrics and visualization (20% of the grade)
 
-| # | Rubric requirement | Artifact (path) | Phase | Owner | Status |
-|---|---|---|---|---|---|
-| V1 | Core metrics defined and reported | Image AUROC, pixel AUROC, AUPRO, F1/P/R, latency, size: `notebooks/03_evaluate.ipynb`, `results/metrics/*.json` | 3 | S | ⏳ |
-| V2 | ROC and PR curves | `results/figures/roc_*.png`, `pr_*.png` | 3 | S | ⏳ |
-| V3 | Confusion matrices | `results/figures/confusion_*.png` | 3 | S | ⏳ |
-| V4 | Heatmap overlays | `results/figures/heatmaps/` | 3 | S | ⏳ |
-| V5 | Score distributions (good vs. defective) | `results/figures/score_dist_*.png` | 3 | S | ⏳ |
-| V6 | Per-category / per-defect-type tables | `results/metrics/per_defect.csv` | 3 | S | ⏳ |
-| V7 | PatchCore vs. EfficientAD comparison | `results/figures/model_comparison_*.png` | 3 | S | ⏳ |
-| V8 | Training curves | TensorBoard + `results/figures/training_curves.png` | 2–3 | S | ⏳ |
-| V9 | Failure-case gallery with explanations | `notebooks/03_evaluate.ipynb` section "Failure cases" | 3 | S | ⏳ |
-| V10 | Comparison with published numbers | `notebooks/03_evaluate.ipynb` section "Sanity check vs. papers" | 3 | S | ⏳ |
-| V11 | Agent evaluation charts (accuracy, hit@k, agreement, ablations, cost) | `notebooks/05_agent_eval.ipynb`, `results/figures/agents_*.png` | 5 | K | ⏳ |
+Figures in [`results/figures/03_evaluate/`](../results/figures/03_evaluate/) unless noted.
+
+| # | Rubric requirement | Artifact | Owner | Status |
+|---|---|---|---|---|
+| V1 | Core metrics defined and reported | Notebook 03 §1–2; [`results/metrics/test_results.csv`](../results/metrics/test_results.csv) (AUROC with 95% CI, pixel AUROC, AUPRO, F1/P/R, latency, size) | S | ✅ |
+| V2 | ROC and PR curves | `roc_pr_curves.png` | S | ✅ |
+| V3 | Confusion matrices | `confusion_matrices.png` | S | ✅ |
+| V4 | Heatmap overlays | `heatmap_gallery.png` | S | ✅ |
+| V5 | Score distributions (good vs. defective) | `score_distributions.png`, `threshold_selection.png` | S | ✅ |
+| V6 | Per-category / per-defect-type tables | [`per_defect_type.csv`](../results/metrics/per_defect_type.csv), `per_defect_detection.png` | S | ✅ |
+| V7 | PatchCore vs. EfficientAD comparison | `model_comparison.png` | S | ✅ |
+| V8 | Training curves | `training_and_sweep.png`, [`results/figures/02_train/`](../results/figures/02_train/), TensorBoard | S | ✅ |
+| V9 | Failure-case gallery with explanations | `failures_*.png` + notebook 03 §11 | S | ✅ |
+| V10 | Comparison with published numbers | `paper_comparison.png`, [`paper_comparison.csv`](../results/metrics/paper_comparison.csv), notebook 03 §12 | S | ✅ |
+| V11 | Agent evaluation charts | [`results/figures/05_agent_eval/`](../results/figures/05_agent_eval/): describe accuracy, confusion, hit@k, RAG ablation | K | ✅ (agreement table pending, see D11) |
 
 ## Data, methods and notebook documentation
 
-| # | Rubric requirement | Artifact (path) | Phase | Owner | Status |
-|---|---|---|---|---|---|
-| N1 | Proper dataset split | `notebooks/01_data.ipynb` "Splits" section + `data/splits/` | 1 | S | ⏳ |
-| N2 | Data augmentation principles (incl. unsafe ones) | `notebooks/01_data.ipynb` "Augmentation" section | 1 | S | ⏳ |
-| N3 | Heavily documented notebooks | Markdown "why" cells in every notebook | all | S + K | ⏳ |
-| N4 | "Why these parameters" section (loss, activation, normalization, augmentation, optimizer) | `notebooks/02_train.ipynb` section "Why we chose these settings" | 2 | S | ⏳ |
-| N5 | Ready-made libraries used | anomalib, MLflow, Gradio, google-genai | all | S + K | ✅ planned |
-| N6 | Inputs, outputs and key metrics elaborated | `README.md` + `docs/architecture.md` §1 | 0, 8 | S + K | 🟡 draft in architecture.md |
-| N7 | Original work (Turnitin) | All code and prose written for this project; no copied notebooks | all | S + K | ongoing |
+| # | Rubric requirement | Artifact | Owner | Status |
+|---|---|---|---|---|
+| N1 | Proper dataset split | Notebook 01 "Splits" section, [`data/splits/`](../data/splits/), leakage override in [`datamodule.py`](../src/defectlens/data/datamodule.py) | S | ✅ |
+| N2 | Data augmentation principles, including unsafe ones | Notebook 01 "Augmentation" section, [`augmentation_safety.png`](../results/figures/01_data/augmentation_safety.png) | S | ✅ |
+| N3 | Heavily documented notebooks | Markdown "why" cells in notebooks 01–05 | S + K | ✅ |
+| N4 | "Why these parameters" section (loss, activation, normalization, augmentation, optimizer) | Notebook 02, "Why we chose these settings" | S | ✅ |
+| N5 | Ready-made libraries used | anomalib, MLflow, TensorBoard, google-genai, Streamlit, Databricks | S + K | ✅ |
+| N6 | Inputs, outputs and key metrics elaborated | README §2, [`architecture.md`](architecture.md) §1, notebook 03 §1 | S + K | ✅ |
+| N7 | Original work (Turnitin) | All code and prose written for this project | S + K | ✅ |
 
 ## Report (written by the team in their own words)
 
-| # | Section | Artifact | Phase | Owner | Status |
-|---|---|---|---|---|---|
-| R1 | Title, authors, abstract ≤300 words | `docs/report_outline.md` → final report | 8 | S + K | ⏳ |
-| R2 | Introduction (10%) | same | 8 | S | ⏳ |
-| R3 | Related work (10%) | same; papers: PatchCore (Roth et al. 2022), EfficientAD (Batzner et al. 2024), MVTec AD (Bergmann et al. 2019/2021), RAG, LLM-as-judge | 8 | K | ⏳ |
-| R4 | Data (10%) | same + `docs/data_card.md` | 8 | S | ⏳ |
-| R5 | Methods (30%) | same | 8 | S + K | ⏳ |
-| R6 | Experiments and results (30%) | same + figures from `results/` | 8 | S + K | ⏳ |
-| R7 | Conclusion (5%) | same | 8 | K | ⏳ |
-| R8 | Writing / formatting (5%) | final PDF | 8 | S + K | ⏳ |
-| R9 | Supplementary material | Repo link, demo link, video | 8 | S + K | ⏳ |
+| # | Section | Artifact | Owner | Status |
+|---|---|---|---|---|
+| R1–R9 | Abstract, Introduction, Related work, Data, Methods, Experiments and results, Conclusion, formatting, supplementary | Outline with every number and figure in [`docs/report_outline.md`](report_outline.md) | S + K | 🟡 the team writes the prose |
 
-## Gaps found in review
+## Remaining team actions
 
-- **Ben Wilson book mapping (M-rows):** done in `docs/mlops_book_map.md` (16 chapters → artifacts).
-- **Report PDF location:** the rubric asks for the report but not where to put it. Proposed: `deliverables/DefectLens_report.pdf`.
+1. Hand-score the 30 reports (`results/agent_eval/hand_scoring.html` → `human_scores.csv`); Claude then re-runs the agreement cell and fills κ into the README, deck and report outline.
+2. Record the video using [`video_run_of_show.md`](video_run_of_show.md), upload it, and put the link in the README.
+3. Write the report prose from the outline.

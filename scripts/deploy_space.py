@@ -1,5 +1,8 @@
 """Assemble the demo app and publish it as a Hugging Face Space.
 
+Note (Dec 2026): Hugging Face Spaces now requires a paid plan to host Gradio apps, so the public demo runs on
+Streamlit Community Cloud from ``app/streamlit_app.py`` instead. This script is kept for anyone with a paid plan.
+
 Usage:  python scripts/deploy_space.py
 Reads HF_TOKEN (and GEMINI_API_KEY_DEMO or GEMINI_API_KEY) from .env. The Gemini key is
 stored as an encrypted Space *secret*; it is never written into any file.

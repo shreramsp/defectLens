@@ -38,22 +38,25 @@ DefectLens inspects factory product photos. Two anomaly detectors (**PatchCore**
 | Decision | Value | Status |
 |---|---|---|
 | Repo name | `defectLens` | ✅ done |
-| Detector library | anomalib **2.9.0** (pinned; class `MVTecAD`; EfficientAD needs train_batch_size=1 and no Normalize transform, and auto-downloads imagenette + teacher weights) | proposed |
-| Categories | carpet, grid (textures); bottle, screw (objects); hazelnut optional | proposed |
-| Splits | train = MVTec train; MVTec test → 50/50 val/test stratified by defect type, seed 42, CSVs in `data/splits/`. **Override anomalib's default `SAME_AS_TEST` (leakage).** | proposed |
-| EfficientAD steps | ~15–20k (not 70k) | proposed |
-| LLMs | describe/report `gemini-3.5-flash-lite`; judge `gemini-3.8-flash` (a different, stronger model); embeddings `gemini-embedding-001` | proposed |
-| Demo | Gradio on HF Spaces CPU | proposed |
+| Detector library | anomalib **2.9.0** (pinned; class `MVTecAD`; EfficientAD needs train_batch_size=1 and no Normalize transform, and auto-downloads imagenette + teacher weights) | ✅ done |
+| Categories | carpet, grid (textures); bottle, screw (objects) | ✅ done |
+| Splits | train = MVTec train; MVTec test → 50/50 val/test stratified by defect type, seed 42, CSVs in `data/splits/`. **Override anomalib's default `SAME_AS_TEST` (leakage).** | ✅ done |
+| EfficientAD steps | **6,000** (sweep 3k vs 6k on screw; free GPU limit). EfficientAD grid/bottle trained on Apple M4 GPU after Colab quota ran out | ✅ done |
+| LLMs | describe/report `gemini-3.5-flash-lite`; judge `gemini-3.8-flash` (a different, stronger model); embeddings `gemini-embedding-001` | ✅ done |
+| Demo | **Streamlit Community Cloud** (HF Spaces needs a paid plan for Gradio); `app/streamlit_app.py`; models + examples from HF Hub | ✅ live |
 | Persistence | **Google Drive** at `/content/drive/MyDrive/defectlens/`: mount with `from google.colab import drive; drive.mount('/content/drive')` (works in the VS Code extension; tested 2026-12-08). HF Hub for the model registry and the demo. | ✅ tested |
 | Cloud pipeline | **Databricks Free Edition** (serverless CPU; PatchCore on one category; MLflow + UC model registry + Jobs) | ✅ chosen by user |
 | Team split | Shreram = Vision and MLOps; Sankalp = Agents and Product (see `docs/phase0_plan.md` §2) | ✅ confirmed |
-| Package layout | `src/defectlens/…` (agents in `src/defectlens/agents/`) | proposed |
+| Package layout | `src/defectlens/…` (agents in `src/defectlens/agents/`) | ✅ done |
 
 ## Current phase
-**Phase 0 approved 2026-12-08. Now: Phase 1 (data).** Deadline 10 Dec 2026; the user wants everything except the video done tonight (8 Dec), so work fast. Stop only where the user must act (run Colab cells, manual setup); no approval stops between phases unless needed.
+**Phases 0–8 built (9 Dec 2026).** All training, evaluation, agents, demo, cloud pipeline and docs are done and pushed. Open team actions:
+1. Hand-score 30 reports → `results/agent_eval/human_scores.csv`, then re-run the agreement cell of notebook 05 and fill κ into the README, the deck (`results/agent_eval/summary.json` key), the report outline and the notebook 05 Findings.
+2. Record the video (`docs/video_run_of_show.md`) and add the link.
+3. The team writes the report prose from `docs/report_outline.md`.
 
 ## What's next
-Phase 1 → `notebooks/01_data.ipynb` + `src/defectlens/data/` + `docs/data_card.md`; then Phase 2 training on Colab (long GPU run). While the GPU trains, build the agents, app, CI and docs locally.
+Finish the open actions above. Live links: demo https://defectlens-demo.streamlit.app/ · models https://huggingface.co/Shreram/defectlens-models · repo https://github.com/shreramsp/defectLens.
 
 ## Key files
 - `docs/architecture.md`: diagram, I/O, folder structure, design decisions

@@ -1,6 +1,6 @@
 # Report outline: DefectLens
 
-**For the authors.** This outline gives the structure, the facts and the figures. **You write the prose in your own words**: the course checks originality with Turnitin. Numbers marked ⟨…⟩ are filled in from `results/` once the final runs are evaluated. Figure paths are relative to the repository root.
+**For the authors.** This outline gives the structure, the facts and the figures. **You write the prose in your own words**: the course checks originality with Turnitin. The numbers below come from `results/` (final runs, 9 Dec 2026); ⟨…⟩ marks the one value still pending (judge–human agreement). Figure paths are relative to the repository root.
 
 **Title:** DefectLens: Unsupervised Visual Defect Detection with Agentic Inspection Reports
 **Authors:** Shreram Palanisamy, Sankalp Wahane
@@ -15,9 +15,9 @@ Cover these five points, one or two sentences each:
    - two anomaly detectors (PatchCore, EfficientAD) trained on defect-free images only (MVTec AD; carpet, grid, bottle, screw);
    - a leak-free validation/test split;
    - a multimodal four-agent workflow (describe → retrieve → report → judge) built on Gemini, using RAG over repair guides.
-3. **Detection results:** mean test image AUROC ⟨PatchCore⟩ vs. ⟨EfficientAD⟩, AUPRO ⟨…⟩, CPU latency ⟨…⟩.
-4. **Agent results:** describe accuracy ⟨…⟩ with the heatmap vs. ⟨…⟩ without; retrieval hit@3 ⟨…⟩; judge–human agreement (weighted κ) ⟨…⟩.
-5. **Deployment:** public Gradio demo on Hugging Face Spaces, plus an automated Databricks pipeline with a quality gate and model registry.
+3. **Detection results:** mean held-out test image AUROC 0.985 (PatchCore) vs. 0.965 (EfficientAD); AUPRO 0.931 vs. 0.911; PatchCore reproduces the paper (0.986 vs. 0.982–0.984 on the full test folder); EfficientAD is 8× smaller (32 vs. 268 MB) but under-trained on screw (0.880).
+4. **Agent results:** describe accuracy 68% with the heatmap vs. 61% without (screw 66% vs. 44%); retrieval hit@3 90%; the judge lowers its accuracy score for 20/20 mismatched reports; judge–human agreement (weighted κ) ⟨…⟩.
+5. **Deployment:** a public Streamlit demo (https://defectlens-demo.streamlit.app/), models on the Hugging Face Hub, and an automated Databricks pipeline with a quality gate and model registry.
 
 ## 1. Introduction (10%)
 
@@ -75,7 +75,8 @@ Architecture diagram from [`docs/architecture.md`](architecture.md). Inputs: an 
   - autoencoder and student–autoencoder losses.
 - Map normalization from validation quantiles.
 - Settings: Adam, batch size 1, no normalization transform, 256 px.
-- We cut training from 70k steps to 6k (sweep: 3k vs 6k) and explain the cost of that choice.
+- We cut training from 70k steps to 6k (sweep on screw: 3k → val AUROC 0.669, 6k → 0.880) and explain the cost of that choice.
+- Two of the eight final runs (EfficientAD grid and bottle) were trained on an Apple M4 GPU after the free Colab GPU quota ran out: same code, settings, split and seed. Worth one sentence as an honest note on compute limits.
 
 ### 4.4 Threshold selection and evaluation protocol
 - F1-max threshold chosen on **validation only**, then frozen.
@@ -112,26 +113,30 @@ Diagram in `notebooks/04_agents.ipynb`.
 
 Figures: `results/figures/03_evaluate/` and `results/figures/05_agent_eval/`.
 
-1. **Headline table:** per category × model, test image AUROC with CI, pixel AUROC, AUPRO, F1, CPU ms, size. From `results/metrics/test_results.csv`.
+1. **Headline table:** per category × model, test image AUROC with CI, pixel AUROC, AUPRO, F1, CPU ms, size. From `results/metrics/test_results.csv` (also in `docs/model_card.md` §4).
+   - Means: PatchCore 0.985 / 0.986 / 0.931 / F1 0.964; EfficientAD 0.965 / 0.961 / 0.911 / F1 0.952.
+   - Latency: T4 44 ms vs. 52 ms; Colab 1-thread CPU 2.0–2.7 s vs. 1.7–2.2 s (carpet 5.8 s was a busy-machine outlier; say so).
 2. **ROC / PR curves:** `roc_pr_curves.png`.
 3. **Threshold selection:** `threshold_selection.png`. Confusion matrices: `confusion_matrices.png`.
 4. **Score distributions** (good vs. defective): `score_distributions.png`.
-5. **Per-defect-type detection:** `per_defect_detection.png`. Which defects are hard, and why.
+5. **Per-defect-type detection:** `per_defect_detection.png`. Which defects are hard, and why (carpet metal contamination and thread, screw scratch head for EfficientAD).
 6. **PatchCore vs. EfficientAD:** `model_comparison.png`. The accuracy / latency / size trade-off, and which model the demo uses.
 7. **Heatmaps:** `heatmap_gallery.png`.
 8. **Tuning and training curves:** `training_and_sweep.png`.
    - EfficientAD on screw: 0.669 → 0.880 validation AUROC from 3k → 6k steps.
    - PatchCore sweep: 0.976 / 0.961 / 0.962.
-9. **Failure cases:** `failures_*.png`, with an explanation per case.
-10. **Comparison with published numbers:** `paper_comparison.png`. Explain any gap (fewer EfficientAD steps; half-size test split).
+9. **Failure cases:** `failures_*.png`, with an explanation per case. Three patterns: tiny defects (< 0.5% of the image), defects that look like normal variation (rim reflections, transparent glue, colour-only), and false alarms only on good screws in unusual poses. Explanations are in notebook 03 §11.
+10. **Comparison with published numbers:** `paper_comparison.png`. PatchCore within ±0.01 of the paper on every category; EfficientAD screw 0.878 vs. 0.960 (anomalib) because of 6k vs. 70k steps; half-size test split → wide CIs.
 11. **Agents:**
     - describe accuracy with vs. without the heatmap: `describe_accuracy.png`;
     - confusions: `describe_confusion.png`;
     - retrieval hit@1/@3: `retrieval_hit_rate.png`;
     - RAG ablation: `e2e_rag_ablation.png`;
-    - judge mismatched-report test;
-    - judge–human agreement table;
-    - tokens and latency per report.
+    - judge mismatched-report test: accuracy 4.3 → 2.35 on 20 swapped pairs (drops for 20/20);
+    - judge–human agreement table on 30 hand-scored reports: ⟨…⟩;
+    - RAG ablation: same defect-type correctness (72%, set by the describe step), but correct guide cited 72% vs. 0%, 4.05 vs. 2.9 actions, judge actionability 4.0 vs. 3.7 (accuracy 4.22 vs. 4.30: discuss);
+    - false alarms: the describe agent answered "none" for 3 of 4 detector false alarms;
+    - tokens and latency per report: ~6,500 tokens, ~11 s API time (judge ~9 s).
 12. **Cloud pipeline run:** Databricks, PatchCore on bottle: test image AUROC 1.000, pixel AUROC 0.986. Screenshots in `media/screenshots/`.
 
 ## 6. Conclusion (5%)

@@ -2,6 +2,55 @@
 
 Dated log of what was done and what came out of it. Newest entries at the top.
 
+## 2026-12-09 — Training finished, evaluation, agents, demo, deliverables
+
+**Training (notebook 02).**
+- All 8 final runs and the 5-run sweep are finished.
+- The free Colab GPU dropped mid-run and then hit its quota, so EfficientAD grid and bottle were trained on an Apple M4 GPU (MPS) with the same code, settings, split and run IDs (`scripts/train_local_mps.py`). The results were uploaded to Drive, and notebook 02 was finished on a Colab CPU runtime (finished runs are loaded, not retrained).
+- Sweep on screw (validation):
+  - PatchCore A/B/C: 0.976 / 0.961 / 0.962;
+  - EfficientAD 3k / 6k steps: 0.669 / 0.880. Chosen: A and E.
+
+**Evaluation (notebook 03, held-out test).**
+
+| | Image AUROC | Pixel AUROC | AUPRO | F1 | Size |
+|---|---|---|---|---|---|
+| PatchCore (mean) | 0.985 | 0.986 | 0.931 | 0.964 | 268 MB |
+| EfficientAD (mean) | 0.965 | 0.961 | 0.911 | 0.952 | 32 MB |
+
+- **PatchCore** reproduces the paper: 0.986 vs. 0.982–0.984 on the full test folder.
+- **EfficientAD** scores 0.880 on screw vs. 0.96 published, because it trained for 6k steps vs. 70k.
+- 13 figures were produced; failure analysis, verdict and summary are written in the notebook.
+- The 8 detectors were published to `Shreram/defectlens-models`.
+- **Fix:** app inference now resizes like the evaluation path, so app scores equal the reported scores exactly (they were 0.03–0.07 off before).
+
+**Agents (notebooks 04–05, run locally; Gemini spend recorded only in the git-ignored local notes).**
+
+| Test | Result |
+|---|---|
+| Describe accuracy | 68% with heatmap vs. 61% photo only (screw 66% vs. 44%) |
+| Retrieval | hit@1 72%, hit@3 90% |
+| RAG ablation | correct guide cited 72% vs. 0%; 4.05 vs. 2.9 actions; judge actionability 4.0 vs. 3.7 |
+| Judge mismatch test | score drops for 20/20 swapped pairs (4.3 → 2.35) |
+| False alarms | "none" for 3/4 detector false alarms |
+
+- 30-report hand-scoring page generated; waiting on the team's scores.
+
+**Demo.**
+- Hugging Face Spaces now requires a paid plan for Gradio apps (HTTP 402).
+- **Decision (user): Streamlit Community Cloud (free).** The app was rewritten as `app/streamlit_app.py`. Detectors and example images load from the HF model repo; the Gemini key is a Streamlit secret; live agent runs are capped at 40 per day.
+- Live and public: https://defectlens-demo.streamlit.app/ (logged-out access verified).
+- `run_inspection` tracing is now optional, so the server runs without MLflow.
+
+**Docs and deliverables.**
+- Model card, full README, report outline with every number filled in, architecture updated to what was built, rubric map audited row by row.
+- Slide deck (15 slides, speaker notes, native charts) in `deliverables/`; video run-of-show in `docs/video_run_of_show.md` (≈ 12.5 min).
+
+**Open (team):**
+1. Hand scores → judge–human κ.
+2. Record and upload the video.
+3. Write the report prose.
+
 ## 2026-12-08 — Phases 1–7: data done; training running; agents, app, cloud pipeline built
 
 **Phase 1 (data), run on Colab:** `notebooks/01_data.ipynb` saved with outputs.

@@ -1,6 +1,6 @@
 # DefectLens — Architecture
 
-Status: **approved 2026-12-08 (Phase 0).**
+Status: **approved 2026-12-08 (Phase 0); §4 updated 2026-12-09 with what was actually built.**
 
 ## 1. Inputs and outputs
 
@@ -42,7 +42,7 @@ flowchart LR
     end
 
     subgraph APP["5 · Demo app"]
-        F1["Gradio app on<br/>Hugging Face Spaces, CPU"]
+        F1["Streamlit app on<br/>Streamlit Community Cloud, CPU"]
     end
 
     subgraph OPS["6 · Cloud pipeline and monitoring"]
@@ -95,8 +95,8 @@ defectLens/
 │   ├── splits/                # committed CSVs listing each image's split (no images in git)
 │   └── guides/                # synthetic repair guides (Markdown, labelled as synthetic)
 ├── results/                   # committed small outputs: metrics JSON/CSV, figures, TB logs
-├── app/                       # Gradio demo + its requirements (deployed to HF Spaces)
-├── pipelines/                 # cloud pipeline definition (provider chosen in Phase 0)
+├── app/                       # Streamlit demo (public) + Gradio version (local)
+├── pipelines/                 # databricks/: train → evaluate → register job
 ├── tests/                     # pytest unit tests
 ├── docs/                      # architecture, rubric map, data card, model card, report outline…
 ├── deliverables/              # slide deck (.pptx), video link
@@ -112,13 +112,13 @@ defectLens/
 | Library | `anomalib` 2.9.0, pinned | Ready-made, maintained implementations of both models; the rubric prefers libraries. Pinned because its API changes between versions. |
 | Categories | **carpet, grid** (textures) + **bottle, screw** (objects) | Two textures and two objects. Screw and grid are known to be harder, which gives real failure cases to analyze; bottle is easy to explain in the demo. Hazelnut is the optional fifth if GPU time allows. 18 defect types → 18 repair guides. |
 | Splits | MVTec train (good only) → train. MVTec test → **50% validation / 50% test, stratified by defect type**, seed 42, saved to CSV | Validation is needed to pick thresholds and hyperparameters without touching test. anomalib's default (`SAME_AS_TEST`) would reuse test images for validation, which is leakage, so we override it. |
-| EfficientAD steps | Reduced from the paper's 70,000 to roughly 15–20k per category | Fits free Colab GPU time; the trade-off is measured in the sweep and reported against the paper. |
+| EfficientAD steps | **6,000** (paper: 70,000), chosen by a 3k vs. 6k sweep on screw | Fits free Colab GPU time; the cost (screw AUROC 0.880 vs. ~0.96 published) is measured and reported. |
 | Tracking | MLflow (runs, params, metrics, artifacts) + TensorBoard (training curves, the rubric's "eval dashboard") | Both named in the brief. |
-| Storage across disconnects | **To be confirmed by test**: Google Drive through the Colab extension's "Mount Google Drive to Server" command, with the Hugging Face Hub as fallback and as the model registry | The Colab runtime is wiped on disconnect. HF Hub is needed for the demo anyway. |
+| Storage across disconnects | **Google Drive** (`drive.mount`, tested in the VS Code Colab extension); Hugging Face Hub as the model registry for the demo | The Colab runtime is wiped on disconnect; finished runs on Drive are skipped on re-run. |
 | Describe / report LLM | `gemini-3.5-flash-lite` | The lightest current Flash-tier model that accepts images: fast and inexpensive, enough for short structured descriptions and reports. |
 | Judge LLM | `gemini-3.8-flash` | A stronger, different model judges, which reduces the "grading its own homework" bias. |
 | Embeddings | `gemini-embedding-001` | The guide library is small (about 20k tokens), so it is indexed once and stored as a file. |
-| Vector index | FAISS or plain NumPy cosine search, stored as a file | 18 guides need no vector database; a small file deploys easily to the CPU demo. |
-| Agent tracing | AgentOps, with MLflow GenAI tracing as fallback | AgentOps is named in the brief; compatibility with the current Gemini SDK is checked in Phase 4. |
-| Demo | Gradio on Hugging Face Spaces (free CPU) | Native Spaces support. Both models are fast enough on CPU, and an ONNX/OpenVINO export is the fallback. |
-| Cloud pipeline | **Team decision**, see `docs/phase0_plan.md` | |
+| Vector index | Plain NumPy cosine search over 90 section chunks, stored in `data/index/` | 18 guides need no vector database; a small file deploys easily to the CPU demo. |
+| Agent tracing | **MLflow Tracing** (a span per agent step) + JSONL token/latency logs | Works offline with the same MLflow store as training, so one tool covers MLOps and AgentOps. |
+| Demo | **Streamlit on Streamlit Community Cloud** (free CPU); models and example images load from the Hugging Face Hub | Planned as Gradio on HF Spaces, but HF Spaces began requiring a paid plan for Gradio apps (Dec 2026). The Gradio version (`app/app.py`) still runs locally. |
+| Cloud pipeline | **Databricks Free Edition**: Jobs (3 tasks), MLflow, Unity Catalog registry with a quality gate | Chosen by the team; no billing, full MLOps lifecycle. See `pipelines/databricks/README.md`. |
