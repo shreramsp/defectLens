@@ -2,6 +2,29 @@
 
 Dated log of what was done and what came out of it. Newest entries at the top.
 
+## 2026-12-08 — Phases 1–7: data done; training running; agents, app, cloud pipeline built
+
+**Phase 1 (data), run on Colab:** `notebooks/01_data.ipynb` saved with outputs.
+- MVTec's direct download URL returned HTTP 403, so the four category archives were downloaded through MVTec's form and uploaded to Drive `raw/`. SHA-256 values are recorded in `config.ARCHIVE_SHA256`.
+- Split (seed 42, stratified 50/50 of MVTec test): train 1,073 / val 212 / test 226 images. Leakage checks: 0 overlaps.
+- `docs/data_card.md` written. Figures are in `results/figures/01_data/`.
+
+**Phase 2 (training):** `notebooks/02_train.ipynb` is running on Colab: smoke test, a 5-config sweep on screw (validation only), then 2 models × 4 categories.
+
+**Phases 3–6 (code ready, waiting for trained models):**
+- `notebooks/03_evaluate.ipynb`: our metrics match anomalib's to about 4 decimals on test data. It also writes the agent image pack and publishes the models to the HF Hub.
+- `notebooks/04_agents.ipynb` and `05_agent_eval.ipynb`: dry runs pass on a fake pack with a mocked Gemini.
+  - Fixed a bug found in the dry run: per-report token counts mixed calls from parallel threads. Now each thread is tracked separately (`LLM.track`), with a regression test.
+- Live agent test: bottle broken_small was described correctly, the correct guide was retrieved, and the judge gave 4/4/4 (3 calls, ~15 s).
+- Gradio app, inference wrapper and drift monitoring: tested headless with fake models.
+
+**Phase 7 (MLOps):**
+- Databricks pipeline in `pipelines/databricks/`: prepare (checksum + split must equal the GitHub copy + image validation) → train/evaluate PatchCore on CPU → quality gate + Unity Catalog registration (champion/challenger) + smoke test from the registry. The job is defined as code in `databricks.yml`.
+- Local simulation (`scripts/simulate_databricks.py`) on the real bottle archive passed end to end in about 2 minutes: test image AUROC 1.000, pixel AUROC 0.986, AUPRO 0.947. For reference, the PatchCore paper reports bottle 100 / 98.6.
+- `src/defectlens/models/pyfunc.py`: MLflow pyfunc wrapper (base64 image in → score and decision out).
+- `docs/mlops_book_map.md`: chapter-by-chapter mapping to *ML Engineering in Action*.
+- CI now also lints `app/` and `pipelines/`. 25 tests pass.
+
 ## 2026-12-08 — Phase 0: setup and plan
 
 **Setup (done and verified)**

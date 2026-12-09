@@ -23,7 +23,7 @@ Owners: **S** = Shreram Palanisamy, **K** = Sankalp Wahane (proposed split, see 
 
 ## MLOps (Ben Wilson, *Machine Learning Engineering in Action*)
 
-Detailed chapter-by-chapter mapping goes in `docs/mlops_book_map.md` in Phase 7, once we have the book's chapter list.
+Detailed chapter-by-chapter mapping: [`docs/mlops_book_map.md`](mlops_book_map.md).
 
 | # | Practice / artifact | Artifact (path) | Phase | Owner | Status |
 |---|---|---|---|---|---|
@@ -86,5 +86,5 @@ Detailed chapter-by-chapter mapping goes in `docs/mlops_book_map.md` in Phase 7,
 
 ## Gaps found in review
 
-- **Ben Wilson book mapping (M-rows):** the list above follows the master prompt. The exact chapter mapping needs the book's chapter list (Phase 7).
+- **Ben Wilson book mapping (M-rows):** done in `docs/mlops_book_map.md` (16 chapters → artifacts).
 - **Report PDF location:** the rubric asks for the report but not where to put it. Proposed: `deliverables/DefectLens_report.pdf`.
