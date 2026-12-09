@@ -281,7 +281,6 @@ def load_trained_model(model_name: str, params: dict[str, Any], ckpt: Path):
 
 def _add_test_split(summary, run_dir, splits, data_root, num_workers, engine=None, model=None) -> dict[str, Any]:
     """Score the held-out test split once, with the threshold already fixed on validation."""
-    import mlflow
     from anomalib.engine import Engine
 
     model_name, category = summary["model"], summary["category"]
@@ -298,10 +297,16 @@ def _add_test_split(summary, run_dir, splits, data_root, num_workers, engine=Non
     summary.update(test=test_metrics, anomalib_test=anomalib_test)
 
     if summary.get("mlflow_run_id"):
-        with mlflow.start_run(run_id=summary["mlflow_run_id"]):
-            mlflow.log_metrics({f"test_{k}": v for k, v in test_metrics.items() if isinstance(v, float)})
-            mlflow.log_metrics({f"anomalib_test_{k}": v for k, v in anomalib_test.items()})
-            mlflow.set_tag("test_evaluated", "true")
+        # Log to the existing run by id (works even if it belongs to another experiment, e.g. a reused sweep run).
+        from mlflow.entities import Metric
+        from mlflow.tracking import MlflowClient
+
+        now = int(time.time() * 1000)
+        metrics = {f"test_{k}": v for k, v in test_metrics.items() if isinstance(v, float)}
+        metrics |= {f"anomalib_test_{k}": v for k, v in anomalib_test.items()}
+        client = MlflowClient()
+        client.log_batch(summary["mlflow_run_id"], metrics=[Metric(k, float(v), now, 0) for k, v in metrics.items()])
+        client.set_tag(summary["mlflow_run_id"], "test_evaluated", "true")
     (Path(run_dir) / "summary.json").write_text(json.dumps(summary, indent=2, default=str))
     print(
         f"[test] {summary['run_id']}: test image AUROC {test_metrics['image_auroc']:.3f} "
