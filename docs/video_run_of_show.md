@@ -34,7 +34,7 @@ Record the screen only, with **no microphone**: the narration is recorded separa
 
 **Before recording:**
 - Open https://defectlens-demo.streamlit.app/ and run one example, so the models are already loaded and the app is awake.
-- Keep one *good* screw photo on the desktop for step 4, for example any image from `datasets/MVTecAD/screw/test/good/`.
+- Keep the *good* screw photo `datasets/MVTecAD/screw/test/good/033.png` on the desktop for step 4 (PatchCore score 0.35, well under the 0.5 threshold). Use an MVTec photo: the detectors only know this one screw model, photographed this way, so a screw photo from the web is flagged as unusual.
 - Close other tabs and notifications; zoom the browser so the page fills the screen.
 
 **Record:** QuickTime Player → **File → New Screen Recording** → **Options → Microphone: None** → **Record Entire Screen**. Stop with the ■ button in the menu bar. Save it as `media/narration/DEMO.mov`.
@@ -44,7 +44,7 @@ Record the screen only, with **no microphone**: the narration is recorded separa
 | 1 | D1 | **Example image → screw · manipulated front** (or scratch neck), **Detector: PatchCore**, agents on, **Inspect**. Wait for the score and heatmap. | 40 s |
 | 2 | D2 | Scroll slowly through the report: decision, severity, actions, cited guide, the three judge scores. Open **Agent details** and scroll through it. | 60 s |
 | 3 | D3 | Choose **EfficientAD**, same photo, **Inspect**. Let the new heatmap show. | 30 s |
-| 4 | D4 | **Upload my own**, category **screw**, upload the good photo, **Inspect**. It shows **Looks good**. | 30 s |
+| 4 | D4 | Switch back to **PatchCore**. **Upload my own**, category **screw**, upload the good photo, **Inspect**. It shows **Looks good**. | 30 s |
 | 5 | D5 | Open the **Metrics** tab and scroll; then the **Monitoring** tab. | 40 s |
 
 After recording, Claude reads the video, finds the second each step starts, writes `demo_timing.json` and builds the final video.
