@@ -9,6 +9,11 @@
 |---|---|
 | `databricks_job_first_run_failed.png` | First cloud run: data step passed, training failed on a library version mismatch (protobuf). This is our "how we debugged it" example. |
 | `databricks_job_graph_success.png` | After the fix and **Repair run**: all three steps green (prepare_data → train_evaluate → register). |
+| `demo_1_defect_found.png` | Live demo: a screw with a deformed tip flagged by PatchCore (score 0.685), with heatmap and judge scores. |
+| `demo_2_inspection_report.png` | Live demo: the agents' report (FAIL, scrap), causes, actions and the cited repair guide. |
+| `demo_3_good_part_passes.png` | Live demo: an uploaded good screw passes (score 0.354); the agents are skipped. |
+| `demo_4_metrics_page.png` | Live demo, Metrics tab: our image AUROC vs. the PatchCore paper and anomalib benchmarks. |
+| `demo_5_monitoring.png` | Live demo, Monitoring tab: request log, flag rates and drift check. |
 | `databricks_registry_smoke_test.png` | The model loaded back from the Unity Catalog registry (`@champion`) scoring three defective bottles and one good bottle correctly. |
 
 ## Cloud run results (Databricks, PatchCore on bottle, serverless CPU)

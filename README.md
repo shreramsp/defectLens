@@ -24,6 +24,18 @@ DefectLens inspects factory product photos. Two anomaly detectors, **PatchCore**
 
 *Course final project (group of two). Who built what: see [Team contributions](#8-team-contributions).*
 
+### Demo screenshots
+
+| A defect is found and located | The agents' inspection report |
+|---|---|
+| ![PatchCore flags a screw with a deformed tip; the heatmap marks the tip, and the judge scores the report 4/5 on all three criteria](media/screenshots/demo_1_defect_found.png) | ![Report: decision FAIL, scrap the part; probable causes and four recommended actions, citing the retrieved repair guide](media/screenshots/demo_2_inspection_report.png) |
+| **A good part passes** (score 0.354 < 0.5; agents not needed) | **Metrics page:** our scores vs. published results |
+| ![An uploaded good screw is marked Looks good](media/screenshots/demo_3_good_part_passes.png) | ![Bar chart comparing our image AUROC with the PatchCore paper and anomalib benchmarks](media/screenshots/demo_4_metrics_page.png) |
+
+**Monitoring page:** every request is logged and checked for drift against the training photos.
+
+<img src="media/screenshots/demo_5_monitoring.png" alt="Monitoring tab: per-category flag rates, drift status and a histogram of recent anomaly scores" width="640">
+
 ---
 
 ## 1. The problem and our approach
