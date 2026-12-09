@@ -47,7 +47,7 @@ def models_root() -> Path:
         return Path(os.environ["MODELS_DIR"])
     from huggingface_hub import snapshot_download
 
-    return Path(snapshot_download(os.environ.get("MODELS_REPO", "shreramsp/defectlens-models")))
+    return Path(snapshot_download(os.environ.get("MODELS_REPO", "Shreram/defectlens-models")))
 
 
 MODELS_ROOT = models_root()
