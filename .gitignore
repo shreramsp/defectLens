@@ -47,3 +47,8 @@ wandb/
 *.local.yaml
 data/agent_pack/
 results/agent_runs/usage_raw.jsonl
+
+# Demo example images (MVTec AD, CC BY-NC-SA): pushed to the HF Space only, not to GitHub
+app/examples/
+# Hand-scoring page with embedded images (local only)
+results/agent_eval/*.html

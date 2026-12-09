@@ -192,8 +192,8 @@ def run_inspection(
     """Run the full workflow for one flagged image and return every intermediate result."""
     import mlflow
 
-    start_calls, t0 = len(llm.records), time.perf_counter()
-    with mlflow.start_span(name="inspection") as root:
+    t0 = time.perf_counter()
+    with llm.track() as calls, mlflow.start_span(name="inspection") as root:
         root.set_inputs(
             {"category": category, "detection": detection, "with_heatmap": with_heatmap, "with_rag": with_rag}
         )
@@ -213,7 +213,7 @@ def run_inspection(
             "retrieved": [{"guide_id": h["guide_id"], "score": h["score"]} for h in hits],
             "report": rep.model_dump(),
             "judge": verdict.model_dump() if verdict else None,
-            "usage": llm.usage_since(start_calls),
+            "usage": llm.summarize(calls),
             "wall_s": time.perf_counter() - t0,
         }
         root.set_outputs({"decision": rep.decision, "judge": result["judge"]})

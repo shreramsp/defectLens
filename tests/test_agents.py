@@ -97,3 +97,29 @@ def test_llm_offline_cache_miss_raises(tmp_path):
 def test_cost_estimate_counts_thinking_as_output():
     usage = {"prompt_tokens": 1_000_000, "output_tokens": 500_000, "thinking_tokens": 500_000}
     assert estimate_cost(usage, {"m": {"input": 1.0, "output": 2.0}}, "m") == pytest.approx(3.0)
+
+
+def test_track_counts_only_this_threads_calls(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+
+    from pydantic import BaseModel
+
+    from defectlens.agents.llm import LLM
+
+    class Out(BaseModel):
+        x: int
+
+    llm = LLM(api_key="unused", cache_dir=tmp_path / "c", usage_log=tmp_path / "u.jsonl")
+    llm._call = lambda *a, **k: {"output": {"x": 1}, "usage": [10, 2, 0], "latency_s": 0.0}
+
+    def run(i):
+        with llm.track() as calls:
+            for j in range(3):
+                llm.generate("s", "m", "sys", [f"{i}-{j}"], Out)
+        return LLM.summarize(calls)["calls"]
+
+    with ThreadPoolExecutor(8) as ex:
+        counts = list(ex.map(run, range(16)))
+    assert counts == [3] * 16
+    assert len(llm.records) == 48
+    assert len((tmp_path / "u.jsonl").read_text().splitlines()) == 48

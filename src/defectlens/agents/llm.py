@@ -17,8 +17,9 @@ import hashlib
 import io
 import json
 import os
+import threading
 import time
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -69,6 +70,8 @@ class LLM:
         self.max_retries = max_retries
         self.offline = offline  # True = cache only, never call the API (tests, demo replay)
         self.records: list[CallRecord] = []
+        self._local = threading.local()  # per-thread call lists for track()
+        self._lock = threading.Lock()  # one writer at a time for the usage log
         self._client = None
         self._api_key = api_key
 
@@ -178,10 +181,35 @@ class LLM:
 
     def _log(self, rec: CallRecord) -> None:
         self.records.append(rec)
+        if getattr(self._local, "records", None) is not None:
+            self._local.records.append(rec)
         if self.usage_log:
             self.usage_log.parent.mkdir(parents=True, exist_ok=True)
-            with open(self.usage_log, "a") as f:
+            with self._lock, open(self.usage_log, "a") as f:
                 f.write(json.dumps(rec.__dict__) + "\n")
+
+    @contextmanager
+    def track(self):
+        """Collect the calls made by *this thread* inside the block (safe when runs are parallel)."""
+        outer = getattr(self._local, "records", None)
+        self._local.records = recs = []
+        try:
+            yield recs
+        finally:
+            self._local.records = outer
+            if outer is not None:
+                outer.extend(recs)
+
+    @staticmethod
+    def summarize(recs: list[CallRecord]) -> dict[str, float]:
+        return {
+            "calls": len(recs),
+            "prompt_tokens": sum(r.prompt_tokens for r in recs),
+            "output_tokens": sum(r.output_tokens for r in recs),
+            "thinking_tokens": sum(r.thinking_tokens for r in recs),
+            "latency_s": sum(r.latency_s for r in recs),
+            "cached_calls": sum(r.cached for r in recs),
+        }
 
     def usage_since(self, start_index: int) -> dict[str, float]:
         recs = self.records[start_index:]
