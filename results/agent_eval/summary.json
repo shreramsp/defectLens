@@ -1,0 +1,23 @@
+{
+ "detector_for_heatmaps": "patchcore",
+ "n_test_defective": 170,
+ "describe_acc_with_heatmap": 0.6823529411764706,
+ "describe_acc_photo_only": 0.611764705882353,
+ "false_alarm_none_rate": 0.75,
+ "retrieval_hit1_restricted": 0.7176470588235294,
+ "retrieval_hit3_restricted": 0.9,
+ "retrieval_hit1_unrestricted": 0.7176470588235294,
+ "retrieval_hit3_unrestricted": 0.8941176470588236,
+ "e2e_n": 60,
+ "e2e_e2e_correct_rag": 0.7166666666666667,
+ "e2e_judge_accuracy_rag": 4.216666666666667,
+ "e2e_judge_completeness_rag": 4.25,
+ "e2e_judge_actionability_rag": 4.0,
+ "e2e_e2e_correct_norag": 0.7166666666666667,
+ "e2e_judge_accuracy_norag": 4.3,
+ "e2e_judge_completeness_norag": 4.35,
+ "e2e_judge_actionability_norag": 3.7,
+ "judge_mismatch_mean_acc": 2.35,
+ "judge_matched_mean_acc": 4.3,
+ "tokens_per_report_rag": 6548.85
+}

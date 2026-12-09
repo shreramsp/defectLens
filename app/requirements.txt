@@ -1,7 +1,9 @@
-# Hugging Face Space (CPU). CPU-only PyTorch wheels keep the image small.
---extra-index-url https://download.pytorch.org/whl/cpu
-torch
-torchvision
+# Streamlit Community Cloud (Python 3.12, Linux, CPU only).
+# Direct links to the CPU-only PyTorch wheels keep the install small: the default PyPI wheels pull in
+# about 2.5 GB of CUDA libraries that a CPU server cannot use.
+torch @ https://download.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl
+torchvision @ https://download.pytorch.org/whl/cpu/torchvision-0.29.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl
 anomalib==2.9.0
 defectlens[agents] @ git+https://github.com/shreramsp/defectLens.git
 huggingface_hub
+streamlit

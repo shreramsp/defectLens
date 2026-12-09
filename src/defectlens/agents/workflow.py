@@ -17,6 +17,7 @@ agent; ``with_rag=False`` gives the report agent no guides.
 
 from __future__ import annotations
 
+import os
 import time
 from functools import cache
 from typing import Literal
@@ -190,15 +191,13 @@ def run_inspection(
     restrict_category: bool = True,
 ) -> dict:
     """Run the full workflow for one flagged image and return every intermediate result."""
-    import mlflow
-
     t0 = time.perf_counter()
-    with llm.track() as calls, mlflow.start_span(name="inspection") as root:
+    with llm.track() as calls, _trace("inspection") as root:
         root.set_inputs(
             {"category": category, "detection": detection, "with_heatmap": with_heatmap, "with_rag": with_rag}
         )
         desc = describe(llm, retriever, image, overlay, category, detection, with_heatmap)
-        with mlflow.start_span(name="retrieve") as span:
+        with _trace("retrieve") as span:
             query = retrieval_query(category, desc)
             hits = retriever.search(query, k=k, category=category if restrict_category else None)
             span.set_inputs({"query": query})
@@ -218,6 +217,33 @@ def run_inspection(
         }
         root.set_outputs({"decision": rep.decision, "judge": result["judge"]})
     return result
+
+
+class _NoSpan:
+    """Stand-in for an MLflow span when tracing is off or MLflow is not installed (e.g. the demo server)."""
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def set_inputs(self, *_):
+        pass
+
+    def set_outputs(self, *_):
+        pass
+
+
+def _trace(name: str):
+    """An MLflow tracing span when tracing is enabled (DEFECTLENS_TRACING=1, the default), else a no-op."""
+    if os.environ.get("DEFECTLENS_TRACING", "1") != "1":
+        return _NoSpan()
+    try:
+        import mlflow
+    except ImportError:
+        return _NoSpan()
+    return mlflow.start_span(name=name)
 
 
 def report_markdown(result: dict) -> str:
