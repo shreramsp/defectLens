@@ -107,3 +107,4 @@ Dated log of what was done and what came out of it. Newest entries at the top.
 - **Video published** on YouTube: https://youtu.be/9qgrB7kG2-U (11:54). Linked from the README.
 - **Demo screenshots** (5, from the demo recording) added to `media/screenshots/` and to a "Demo screenshots" section of the README.
 - **Report written** (`deliverables/DefectLens_report.md` and `.pdf`, 18 pages, abstract 297 words): drafted by Claude at the team's request from the report outline and the results files, fact-checked against `results/` and every figure, then reviewed and approved by the team. Linked from the README, the deliverables page and the rubric map. Extra figures in `deliverables/report_figures/` (system overview; one heatmap row per category).
+- **Submitted** (9 Dec): the repository link is in the Canvas submission and the class spreadsheet.

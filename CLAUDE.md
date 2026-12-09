@@ -50,7 +50,7 @@ DefectLens inspects factory product photos. Two anomaly detectors (**PatchCore**
 | Package layout | `src/defectlens/…` (agents in `src/defectlens/agents/`) | ✅ done |
 
 ## Current phase
-**Phases 0–8 built (9 Dec 2026).** All training, evaluation, agents, demo, cloud pipeline and docs are done and pushed. Open team actions:
+**Project submitted (9 Dec 2026).** GitHub link entered in Canvas and the class spreadsheet. All phases, the video and the report are done and pushed. Completed team actions:
 1. ✅ Hand scores done (15 reports, 9 Dec): judge within ±1 point 87–100%, stricter; κ ≈ 0 (ceiling effect). Filled into README, deck, report outline, nb05 Findings.
 2. ✅ Video on YouTube (unlisted, checked logged-out): https://youtu.be/9qgrB7kG2-U. Linked in README.md, deliverables/README.md and the rubric map.
 3. ✅ Report drafted by Claude at the user's request (9 Dec), reviewed and approved by the team: `deliverables/DefectLens_report.{md,pdf}`. PDF is built from the Markdown with headless Chrome.
