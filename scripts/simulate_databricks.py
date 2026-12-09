@@ -33,6 +33,8 @@ def main() -> None:
     link = raw / f"{args.category}.tar.xz"
     if not link.exists():
         link.symlink_to((args.archive_dir / f"{args.category}.tar.xz").expanduser().resolve())
+    os.environ["DEFECTLENS_SIMULATE"] = "1"  # skip pip installs and Python restarts
+    os.chdir(REPO / "pipelines" / "databricks")  # same working directory as on Databricks
     os.environ["MLFLOW_TRACKING_URI"] = f"sqlite:///{args.work / 'mlflow.db'}"
 
     import matplotlib
@@ -52,7 +54,7 @@ def main() -> None:
 
     for name in args.tasks:
         src = (REPO / "pipelines/databricks" / name).read_text()
-        src = "\n".join(line for line in src.splitlines() if not line.startswith("# MAGIC"))  # drop %pip / markdown
+        src = "\n".join(line for line in src.splitlines() if not line.startswith("# MAGIC"))  # drop markdown
         src = src.replace('f"/Volumes/', f'f"{vol_root}/').replace('"/tmp/defectlens"', f'"{args.work / "tmp"}"')
         src = src.replace('f"{CATALOG}.{SCHEMA}.patchcore_{CATEGORY}"', 'f"{SCHEMA}-patchcore_{CATEGORY}"')
         exec(compile(src, name, "exec"), {"dbutils": dbutils, "spark": spark, "display": print, "__name__": "__main__"})

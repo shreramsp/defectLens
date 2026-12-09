@@ -18,12 +18,29 @@
 
 # COMMAND ----------
 
-# MAGIC %pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
-# MAGIC %pip install -q "defectlens[train] @ git+https://github.com/shreramsp/defectLens.git"
+# Install our package. Prefer the copy in this Git folder (no internet needed beyond PyPI);
+# fall back to GitHub if the notebook isn't running from a Git folder of the repository.
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+def pip(*args):
+    return subprocess.run([sys.executable, "-m", "pip", "install", "-q", *args]).returncode == 0
+
+REPO_ROOT = Path(os.getcwd()).parents[1]   # notebooks run with their own folder as the working directory
+if not os.environ.get("DEFECTLENS_SIMULATE"):   # the local simulator already has everything installed
+    # CPU-only PyTorch (small download); fall back to PyPI if the PyTorch index is blocked.
+    if not pip("torch", "torchvision", "--index-url", "https://download.pytorch.org/whl/cpu"):
+        assert pip("torch", "torchvision"), "Could not install PyTorch"
+    local = (REPO_ROOT / "pyproject.toml").exists() and pip(f"{REPO_ROOT}[train]")
+    assert local or pip("defectlens[train] @ git+https://github.com/shreramsp/defectLens.git"), "Could not install defectlens"
+    print("Installed defectlens from", "this Git folder" if local else "GitHub")
 
 # COMMAND ----------
 
-dbutils.library.restartPython()
+if not os.environ.get("DEFECTLENS_SIMULATE"):
+    dbutils.library.restartPython()   # load the newly installed packages
 
 # COMMAND ----------
 
