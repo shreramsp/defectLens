@@ -96,3 +96,8 @@ Dated log of what was done and what came out of it. Newest entries at the top.
 **Storage test:** Google Drive mounts in the VS Code Colab extension (`drive.mount('/content/drive')`, 29 s); a write/read of `MyDrive/defectlens/persistence_check.txt` succeeded. Drive is the persistent store for data cache, checkpoints and logs.
 
 **Phase 0 approved.** Open: the Ben Wilson table of contents (needed in Phase 7).
+
+## 2026-12-09 (late): hand scores, video pipeline
+
+- **Hand scores** (15 reports, graded by the team without seeing the judge's scores): the judge is within ±1 point in 100% / 93% / 87% of reports (accuracy / completeness / actionability) but stricter (means 4.27 / 4.20 / 4.00 vs. 4.87 / 4.80 / 4.80). Weighted κ −0.29 / −0.06 / 0.10, near zero because the team's scores sit at the ceiling (5/5 accuracy on 13 of 15). Neither the team nor the judge marked down the 7 reports whose defect type differs from the folder label, so label-based describe accuracy remains the real accuracy measure. Written into notebook 05 Findings, the README, the report outline and slide 13. The re-run used cached Gemini answers only.
+- **Video pipeline:** `scripts/build_video.py` assembles the slides, the Databricks screenshots, the silent demo recording and one recorded audio file per script part. A synthetic voice was tried and rejected by the team; it remains only as a placeholder for previews.

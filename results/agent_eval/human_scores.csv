@@ -1,0 +1,16 @@
+id,accuracy,completeness,actionability
+bottle__contamination__006,5,5,5
+carpet__color__006,5,5,5
+grid__metal_contamination__000,5,5,4
+screw__thread_top__012,5,5,5
+bottle__broken_large__002,5,5,5
+carpet__hole__008,5,5,5
+carpet__thread__014,5,5,5
+grid__bent__001,5,5,5
+screw__scratch_head__008,4,4,5
+screw__scratch_neck__010,5,5,5
+bottle__contamination__016,5,4,4
+screw__thread_side__000,4,4,4
+grid__metal_contamination__009,5,5,5
+grid__broken__006,5,5,5
+screw__thread_top__001,5,5,5

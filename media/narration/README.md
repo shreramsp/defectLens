@@ -1,16 +1,16 @@
-# Video narration (synthetic voice)
+# Video narration script
 
-The team chose a **computer-generated narrator** (macOS text-to-speech, voice "Daniel") instead of recording their own voices. The video says so in its first sentence, and the README notes it. The project itself, and every word below, was written by the team and Claude for this project.
+**Draft.** Shreram and Sankalp each read their own parts; the final wording is fixed after the demo recording exists, so the demo parts (D1–D5) can be timed to it. Record each part as its own file in this folder, named after the part: `S01.m4a`, `S02.m4a`, … (QuickTime Player → **File → New Audio Recording**).
 
-`scripts/build_video.py --tts Daniel` turns each part below into audio and lays it over the matching slide. The text is written for the speech engine: some terms are spelled the way they should be pronounced (for example "A U R O C", "M V Tec").
+`scripts/build_video.py` lays each recording over its slide, and the demo parts over the demo screen recording (`DEMO.mov`) at the times in `demo_timing.json`.
 
 - **Parts S01–S15b** are shown over the slides.
-- **Parts D1–D5** are spoken over the demo screen recording, `media/narration/DEMO.mov`, starting at the times in `demo_timing.json`.
+- **Parts D1–D5** are spoken over the demo screen recording.
 
 ---
 
 **S01 · Title**
-> This is DefectLens, an automated visual inspection system built by Shreram Palanisamy and Sankalp Wahane. The narration in this video is computer-generated. DefectLens inspects factory product photos, finds defects, shows where they are, and writes an inspection report with repair steps, which a second A I then checks. Shreram led the data, the detectors and the cloud pipeline. Sankalp led the A I agents, their evaluation, and the live demo.
+> This is DefectLens, an automated visual inspection system built by Shreram Palanisamy and Sankalp Wahane. DefectLens inspects factory product photos, finds defects, shows where they are, and writes an inspection report with repair steps, which a second A I then checks. Shreram led the data, the detectors and the cloud pipeline. Sankalp led the A I agents, their evaluation, and the live demo.
 
 **S02 · Problem and approach**
 > Many factories still check products by eye. It is slow and inconsistent. For machine learning, the hard part is that defects are rare: you cannot collect thousands of labelled examples of every scratch or crack. So we treat inspection as anomaly detection. The model only ever sees good products, learns what normal looks like, and flags anything that does not fit, with a heatmap showing where. A heatmap alone does not tell a worker what to do, so four steps follow: spot, describe, fix, using retrieved repair guides, and check, where an independent judge model scores the report.
@@ -46,7 +46,7 @@ The team chose a **computer-generated narrator** (macOS text-to-speech, voice "D
 > We evaluated the agents against the dataset's labels, which give the true defect type. With the heatmap, the describe agent names the right defect sixty-eight percent of the time, against sixty-one percent from the photo alone. Chance is about twenty percent. The heatmap matters most on screws, from forty-four to sixty-six percent, because the defects are small and the heatmap points to them. Retrieval puts the correct guide in the top three ninety percent of the time. And whenever the description is right, the top guide is always right.
 
 **S13 · RAG and the judge**
-> We also tested each part on its own. With retrieval, seventy-two percent of reports cite the correct repair guide, against none without it, and reports carry more concrete actions, which the judge rewards. To test the judge itself, we paired twenty reports with the wrong photo, and its accuracy score dropped every single time, so it really looks at the image. Finally, the team graded fifteen reports by hand without seeing the judge's scores, to measure how closely the judge agrees with people.
+> We also tested each part on its own. With retrieval, seventy-two percent of reports cite the correct repair guide, against none without it, and reports carry more concrete actions, which the judge rewards. To test the judge itself, we paired twenty reports with the wrong photo, and its accuracy score dropped every single time, so it really looks at the image. Finally, we graded fifteen reports by hand without seeing the judge's scores. The judge was within one point of us almost every time, but stricter. And neither we nor the judge noticed when a report named the wrong defect type, which is why we measure accuracy against the true labels.
 
 **D1 · Demo: inspect a defect**
 > Here is the live demo, running on Streamlit Community Cloud. We pick an example: a screw with a damaged tip. The detector is PatchCore, and the agents are on. We press Inspect. The score is above the threshold chosen on validation, so the screw is flagged, and the heatmap lands right on the defect.

@@ -1,6 +1,6 @@
 # Report outline: DefectLens
 
-**For the authors.** This outline gives the structure, the facts and the figures. **You write the prose in your own words**: the course checks originality with Turnitin. The numbers below come from `results/` (final runs, 9 Dec 2026); ⟨…⟩ marks the one value still pending (judge–human agreement). Figure paths are relative to the repository root.
+**For the authors.** This outline gives the structure, the facts and the figures. **You write the prose in your own words**: the course checks originality with Turnitin. The numbers below come from `results/` (final runs, 9 Dec 2026); Figure paths are relative to the repository root.
 
 **Title:** DefectLens: Unsupervised Visual Defect Detection with Agentic Inspection Reports
 **Authors:** Shreram Palanisamy, Sankalp Wahane
@@ -16,7 +16,7 @@ Cover these five points, one or two sentences each:
    - a leak-free validation/test split;
    - a multimodal four-agent workflow (describe → retrieve → report → judge) built on Gemini, using RAG over repair guides.
 3. **Detection results:** mean held-out test image AUROC 0.985 (PatchCore) vs. 0.965 (EfficientAD); AUPRO 0.931 vs. 0.911; PatchCore reproduces the paper (0.986 vs. 0.982–0.984 on the full test folder); EfficientAD is 8× smaller (32 vs. 268 MB) but under-trained on screw (0.880).
-4. **Agent results:** describe accuracy 68% with the heatmap vs. 61% without (screw 66% vs. 44%); retrieval hit@3 90%; the judge lowers its accuracy score for 20/20 mismatched reports; judge–human agreement (weighted κ) ⟨…⟩.
+4. **Agent results:** describe accuracy 68% with the heatmap vs. 61% without (screw 66% vs. 44%); retrieval hit@3 90%; the judge lowers its accuracy score for 20/20 mismatched reports; on 15 hand-graded reports the judge is within ±1 point of the team 87–100% of the time but stricter, and κ ≈ 0 because the team's scores sit at the ceiling.
 5. **Deployment:** a public Streamlit demo (https://defectlens-demo.streamlit.app/), models on the Hugging Face Hub, and an automated Databricks pipeline with a quality gate and model registry.
 
 ## 1. Introduction (10%)
@@ -133,7 +133,8 @@ Figures: `results/figures/03_evaluate/` and `results/figures/05_agent_eval/`.
     - retrieval hit@1/@3: `retrieval_hit_rate.png`;
     - RAG ablation: `e2e_rag_ablation.png`;
     - judge mismatched-report test: accuracy 4.3 → 2.35 on 20 swapped pairs (drops for 20/20);
-    - judge–human agreement table on 15 hand-scored reports: ⟨…⟩;
+    - judge–human agreement on 15 hand-scored reports (`results/agent_eval/judge_agreement.csv`): judge within ±1 point of our scores in 100% / 93% / 87% of reports (accuracy / completeness / actionability); judge stricter by 0.6–0.8 points; weighted κ −0.29 / −0.06 / 0.10 (uninformative: we gave 5/5 accuracy to 13 of 15);
+    - discuss the ceiling effect (κ needs spread; with almost all 5s it cannot show agreement) and the finding that **neither the team nor the judge, grading from the photo alone, marked down the 7 of 15 reports whose defect type differs from the folder label** (human accuracy 4.86 vs. 4.88, judge 4.29 vs. 4.25). Fine-grained type names (thread_top vs. thread_side) are hard to verify by eye, which is why describe accuracy is measured against the labels and the judge serves as a sanity check, not ground truth;
     - RAG ablation: same defect-type correctness (72%, set by the describe step), but correct guide cited 72% vs. 0%, 4.05 vs. 2.9 actions, judge actionability 4.0 vs. 3.7 (accuracy 4.22 vs. 4.30: discuss);
     - false alarms: the describe agent answered "none" for 3 of 4 detector false alarms;
     - tokens and latency per report: ~6,500 tokens, ~11 s API time (judge ~9 s).

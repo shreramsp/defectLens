@@ -69,7 +69,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.1295552920018963,
+  "wall_s": 0.1277323329995852,
   "id": "bottle__contamination__014",
   "true": "contamination",
   "with_rag": true
@@ -143,7 +143,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.13772254200011957,
+  "wall_s": 0.13229750000027707,
   "id": "bottle__broken_small__012",
   "true": "broken_small",
   "with_rag": true
@@ -218,7 +218,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.13343104199884692,
+  "wall_s": 0.12020124999980908,
   "id": "bottle__contamination__006",
   "true": "contamination",
   "with_rag": true
@@ -291,7 +291,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.1309142080026504,
+  "wall_s": 0.1369747080025263,
   "id": "bottle__broken_small__014",
   "true": "broken_small",
   "with_rag": true
@@ -365,7 +365,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.12622620799811557,
+  "wall_s": 0.12492083299730439,
   "id": "bottle__broken_large__017",
   "true": "broken_large",
   "with_rag": true
@@ -439,7 +439,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.14024329200037755,
+  "wall_s": 0.12288195799919777,
   "id": "bottle__broken_large__019",
   "true": "broken_large",
   "with_rag": true
@@ -510,7 +510,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.03788662500301143,
+  "wall_s": 0.04179387500334997,
   "id": "bottle__contamination__016",
   "true": "contamination",
   "with_rag": true
@@ -585,7 +585,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.04117799999949057,
+  "wall_s": 0.03926016599871218,
   "id": "bottle__contamination__007",
   "true": "contamination",
   "with_rag": true
@@ -658,7 +658,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.03837504200055264,
+  "wall_s": 0.0363341250049416,
   "id": "bottle__broken_small__006",
   "true": "broken_small",
   "with_rag": true
@@ -732,7 +732,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.03269808299955912,
+  "wall_s": 0.04171962499822257,
   "id": "bottle__broken_large__002",
   "true": "broken_large",
   "with_rag": true
@@ -806,7 +806,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.03295954199711559,
+  "wall_s": 0.040124291997926775,
   "id": "bottle__broken_large__009",
   "true": "broken_large",
   "with_rag": true
@@ -879,7 +879,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.034586082998430356,
+  "wall_s": 0.0351556250025169,
   "id": "bottle__broken_small__013",
   "true": "broken_small",
   "with_rag": true
@@ -953,7 +953,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.028630249998968793,
+  "wall_s": 0.030189875003998168,
   "id": "bottle__broken_large__010",
   "true": "broken_large",
   "with_rag": true
@@ -1027,7 +1027,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.03741754200018477,
+  "wall_s": 0.03439858299680054,
   "id": "bottle__broken_small__008",
   "true": "broken_small",
   "with_rag": true
@@ -1102,7 +1102,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.031241000000591157,
+  "wall_s": 0.030527208000421524,
   "id": "bottle__broken_small__004",
   "true": "broken_small",
   "with_rag": true
@@ -1177,7 +1177,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.03717516699907719,
+  "wall_s": 0.03456591600115644,
   "id": "carpet__hole__009",
   "true": "hole",
   "with_rag": true
@@ -1253,7 +1253,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.03799441599767306,
+  "wall_s": 0.03158587499638088,
   "id": "carpet__color__000",
   "true": "color",
   "with_rag": true
@@ -1330,7 +1330,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.03623899999729474,
+  "wall_s": 0.026609166998241562,
   "id": "carpet__hole__014",
   "true": "hole",
   "with_rag": true
@@ -1404,7 +1404,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.03790304100039066,
+  "wall_s": 0.02666437500010943,
   "id": "carpet__color__006",
   "true": "color",
   "with_rag": true
@@ -1478,7 +1478,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.027481666998937726,
+  "wall_s": 0.02853004099597456,
   "id": "carpet__metal_contamination__005",
   "true": "metal_contamination",
   "with_rag": true
@@ -1554,7 +1554,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02904241700161947,
+  "wall_s": 0.026357458002166823,
   "id": "carpet__cut__016",
   "true": "cut",
   "with_rag": true
@@ -1629,7 +1629,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.027872750000824453,
+  "wall_s": 0.030837375001283363,
   "id": "carpet__cut__001",
   "true": "cut",
   "with_rag": true
@@ -1703,7 +1703,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02602320900041377,
+  "wall_s": 0.022905624995473772,
   "id": "carpet__metal_contamination__007",
   "true": "metal_contamination",
   "with_rag": true
@@ -1776,7 +1776,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.029313374998309882,
+  "wall_s": 0.02282879199628951,
   "id": "carpet__thread__014",
   "true": "thread",
   "with_rag": true
@@ -1849,7 +1849,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.030252583001129096,
+  "wall_s": 0.02289329100312898,
   "id": "carpet__cut__004",
   "true": "cut",
   "with_rag": true
@@ -1923,7 +1923,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02422087500235648,
+  "wall_s": 0.023447500003385358,
   "id": "carpet__metal_contamination__003",
   "true": "metal_contamination",
   "with_rag": true
@@ -2000,7 +2000,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.029178000000683824,
+  "wall_s": 0.02885637500003213,
   "id": "carpet__color__017",
   "true": "color",
   "with_rag": true
@@ -2074,7 +2074,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.030946167000365676,
+  "wall_s": 0.02261466700292658,
   "id": "carpet__hole__010",
   "true": "hole",
   "with_rag": true
@@ -2151,7 +2151,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02488170899960096,
+  "wall_s": 0.02415008300158661,
   "id": "carpet__color__007",
   "true": "color",
   "with_rag": true
@@ -2226,7 +2226,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.030826874997728737,
+  "wall_s": 0.02691449999838369,
   "id": "carpet__hole__008",
   "true": "hole",
   "with_rag": true
@@ -2299,7 +2299,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.029321417001483496,
+  "wall_s": 0.02380999999877531,
   "id": "grid__bent__002",
   "true": "bent",
   "with_rag": true
@@ -2374,7 +2374,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.023220041999593377,
+  "wall_s": 0.029833833999873605,
   "id": "grid__broken__006",
   "true": "broken",
   "with_rag": true
@@ -2447,7 +2447,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.028458542001317255,
+  "wall_s": 0.025742290999914985,
   "id": "grid__bent__006",
   "true": "bent",
   "with_rag": true
@@ -2522,7 +2522,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02132625000012922,
+  "wall_s": 0.027905167000426445,
   "id": "grid__broken__004",
   "true": "broken",
   "with_rag": true
@@ -2595,7 +2595,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02617074999943725,
+  "wall_s": 0.02842433399928268,
   "id": "grid__bent__008",
   "true": "bent",
   "with_rag": true
@@ -2668,7 +2668,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.023605499998666346,
+  "wall_s": 0.032193459002883174,
   "id": "grid__bent__003",
   "true": "bent",
   "with_rag": true
@@ -2743,7 +2743,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02306312500149943,
+  "wall_s": 0.025223541997547727,
   "id": "grid__bent__004",
   "true": "bent",
   "with_rag": true
@@ -2817,7 +2817,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.01831879199744435,
+  "wall_s": 0.025037083003553562,
   "id": "grid__thread__003",
   "true": "thread",
   "with_rag": true
@@ -2892,7 +2892,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.022834499999589752,
+  "wall_s": 0.029048083997622598,
   "id": "grid__metal_contamination__009",
   "true": "metal_contamination",
   "with_rag": true
@@ -2967,7 +2967,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.023148042000684654,
+  "wall_s": 0.025260499998694286,
   "id": "grid__broken__008",
   "true": "broken",
   "with_rag": true
@@ -3042,7 +3042,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02980366699921433,
+  "wall_s": 0.03023908300383482,
   "id": "grid__broken__000",
   "true": "broken",
   "with_rag": true
@@ -3115,7 +3115,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.030407334001210984,
+  "wall_s": 0.024652416999742854,
   "id": "grid__glue__005",
   "true": "glue",
   "with_rag": true
@@ -3186,7 +3186,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.031158082998445025,
+  "wall_s": 0.02514954099751776,
   "id": "grid__bent__001",
   "true": "bent",
   "with_rag": true
@@ -3259,7 +3259,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.033588291000342,
+  "wall_s": 0.026535290999163408,
   "id": "grid__metal_contamination__005",
   "true": "metal_contamination",
   "with_rag": true
@@ -3333,7 +3333,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.0343623340013437,
+  "wall_s": 0.02686237500165589,
   "id": "grid__metal_contamination__000",
   "true": "metal_contamination",
   "with_rag": true
@@ -3406,7 +3406,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.029557792000559857,
+  "wall_s": 0.02364816699991934,
   "id": "screw__thread_top__005",
   "true": "thread_top",
   "with_rag": true
@@ -3483,7 +3483,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02961608400073601,
+  "wall_s": 0.022084915995947085,
   "id": "screw__thread_side__018",
   "true": "thread_side",
   "with_rag": true
@@ -3558,7 +3558,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.024294875001942273,
+  "wall_s": 0.020648583995352965,
   "id": "screw__thread_top__001",
   "true": "thread_top",
   "with_rag": true
@@ -3629,7 +3629,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.023021666002023267,
+  "wall_s": 0.022811333001300227,
   "id": "screw__thread_top__012",
   "true": "thread_top",
   "with_rag": true
@@ -3704,7 +3704,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.022314167003059993,
+  "wall_s": 0.02423350000026403,
   "id": "screw__scratch_head__012",
   "true": "scratch_head",
   "with_rag": true
@@ -3777,7 +3777,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.023132458998588845,
+  "wall_s": 0.03069054200022947,
   "id": "screw__scratch_neck__010",
   "true": "scratch_neck",
   "with_rag": true
@@ -3850,7 +3850,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.022761291002098005,
+  "wall_s": 0.0261529579947819,
   "id": "screw__manipulated_front__001",
   "true": "manipulated_front",
   "with_rag": true
@@ -3920,7 +3920,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02145241700054612,
+  "wall_s": 0.030203499998606276,
   "id": "screw__thread_top__003",
   "true": "thread_top",
   "with_rag": true
@@ -3993,7 +3993,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.021242625000013504,
+  "wall_s": 0.033057291999284644,
   "id": "screw__manipulated_front__008",
   "true": "manipulated_front",
   "with_rag": true
@@ -4066,7 +4066,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.023531582999567036,
+  "wall_s": 0.030508000003464986,
   "id": "screw__thread_side__000",
   "true": "thread_side",
   "with_rag": true
@@ -4140,7 +4140,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02198783299900242,
+  "wall_s": 0.02929204200336244,
   "id": "screw__scratch_head__016",
   "true": "scratch_head",
   "with_rag": true
@@ -4213,7 +4213,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.021801916998811066,
+  "wall_s": 0.026336540999182034,
   "id": "screw__thread_top__018",
   "true": "thread_top",
   "with_rag": true
@@ -4287,7 +4287,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02318941699923016,
+  "wall_s": 0.026856708995183,
   "id": "screw__scratch_head__008",
   "true": "scratch_head",
   "with_rag": true
@@ -4363,7 +4363,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02482554200105369,
+  "wall_s": 0.0237840830013738,
   "id": "screw__manipulated_front__022",
   "true": "manipulated_front",
   "with_rag": true
@@ -4436,7 +4436,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.027485749997140374,
+  "wall_s": 0.023292833000596147,
   "id": "screw__scratch_neck__000",
   "true": "scratch_neck",
   "with_rag": true
@@ -4507,7 +4507,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.024931542000558693,
+  "wall_s": 0.021735125003033318,
   "id": "bottle__contamination__014",
   "true": "contamination",
   "with_rag": false
@@ -4579,7 +4579,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.028024000002915272,
+  "wall_s": 0.026391833001980558,
   "id": "bottle__broken_small__012",
   "true": "broken_small",
   "with_rag": false
@@ -4650,7 +4650,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.027813791999506066,
+  "wall_s": 0.026453958002093714,
   "id": "bottle__contamination__006",
   "true": "contamination",
   "with_rag": false
@@ -4720,7 +4720,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.028649916999711422,
+  "wall_s": 0.023890709002444055,
   "id": "bottle__broken_small__014",
   "true": "broken_small",
   "with_rag": false
@@ -4793,7 +4793,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.028446833999623777,
+  "wall_s": 0.02509858400298981,
   "id": "bottle__broken_large__017",
   "true": "broken_large",
   "with_rag": false
@@ -4865,7 +4865,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02810358400165569,
+  "wall_s": 0.022281958001258317,
   "id": "bottle__broken_large__019",
   "true": "broken_large",
   "with_rag": false
@@ -4938,7 +4938,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.03362750000087544,
+  "wall_s": 0.02633225000317907,
   "id": "bottle__contamination__016",
   "true": "contamination",
   "with_rag": false
@@ -5009,7 +5009,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.026077333001012448,
+  "wall_s": 0.02357645899610361,
   "id": "bottle__contamination__007",
   "true": "contamination",
   "with_rag": false
@@ -5080,7 +5080,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.028984624997974606,
+  "wall_s": 0.022724832997482736,
   "id": "bottle__broken_small__006",
   "true": "broken_small",
   "with_rag": false
@@ -5150,7 +5150,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.029073959001834737,
+  "wall_s": 0.023433084003045224,
   "id": "bottle__broken_large__002",
   "true": "broken_large",
   "with_rag": false
@@ -5222,7 +5222,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02826029199786717,
+  "wall_s": 0.024621666998427827,
   "id": "bottle__broken_large__009",
   "true": "broken_large",
   "with_rag": false
@@ -5291,7 +5291,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.024904874997446314,
+  "wall_s": 0.021489124999789055,
   "id": "bottle__broken_small__013",
   "true": "broken_small",
   "with_rag": false
@@ -5362,7 +5362,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.030495874998450745,
+  "wall_s": 0.025227583006198984,
   "id": "bottle__broken_large__010",
   "true": "broken_large",
   "with_rag": false
@@ -5431,7 +5431,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02736962500057416,
+  "wall_s": 0.02435608400264755,
   "id": "bottle__broken_small__008",
   "true": "broken_small",
   "with_rag": false
@@ -5500,7 +5500,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.03157695799745852,
+  "wall_s": 0.02757783400011249,
   "id": "bottle__broken_small__004",
   "true": "broken_small",
   "with_rag": false
@@ -5571,7 +5571,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.024355458001082297,
+  "wall_s": 0.026205082998785656,
   "id": "carpet__hole__009",
   "true": "hole",
   "with_rag": false
@@ -5642,7 +5642,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.025594834001822164,
+  "wall_s": 0.025529459002427757,
   "id": "carpet__color__000",
   "true": "color",
   "with_rag": false
@@ -5712,7 +5712,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.028894667000713525,
+  "wall_s": 0.02769554199767299,
   "id": "carpet__hole__014",
   "true": "hole",
   "with_rag": false
@@ -5783,7 +5783,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02600325000094017,
+  "wall_s": 0.02718779099814128,
   "id": "carpet__color__006",
   "true": "color",
   "with_rag": false
@@ -5853,7 +5853,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02813774999958696,
+  "wall_s": 0.026172834004682954,
   "id": "carpet__metal_contamination__005",
   "true": "metal_contamination",
   "with_rag": false
@@ -5924,7 +5924,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.030773791997489752,
+  "wall_s": 0.027845124997838866,
   "id": "carpet__cut__016",
   "true": "cut",
   "with_rag": false
@@ -5995,7 +5995,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.030205417002434842,
+  "wall_s": 0.025928042006853502,
   "id": "carpet__cut__001",
   "true": "cut",
   "with_rag": false
@@ -6067,7 +6067,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.025133750001259614,
+  "wall_s": 0.02650816700042924,
   "id": "carpet__metal_contamination__007",
   "true": "metal_contamination",
   "with_rag": false
@@ -6136,7 +6136,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02760058399871923,
+  "wall_s": 0.029768207998131402,
   "id": "carpet__thread__014",
   "true": "thread",
   "with_rag": false
@@ -6205,7 +6205,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.027950540999881923,
+  "wall_s": 0.03786641600163421,
   "id": "carpet__cut__004",
   "true": "cut",
   "with_rag": false
@@ -6273,7 +6273,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02405991599880508,
+  "wall_s": 0.03137125000648666,
   "id": "carpet__metal_contamination__003",
   "true": "metal_contamination",
   "with_rag": false
@@ -6343,7 +6343,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.021753458997409325,
+  "wall_s": 0.03466541699890513,
   "id": "carpet__color__017",
   "true": "color",
   "with_rag": false
@@ -6414,7 +6414,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02857666699856054,
+  "wall_s": 0.030227666000428144,
   "id": "carpet__hole__010",
   "true": "hole",
   "with_rag": false
@@ -6485,7 +6485,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.028983667001739377,
+  "wall_s": 0.03307858400512487,
   "id": "carpet__color__007",
   "true": "color",
   "with_rag": false
@@ -6554,7 +6554,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02862325000023702,
+  "wall_s": 0.031963749999704305,
   "id": "carpet__hole__008",
   "true": "hole",
   "with_rag": false
@@ -6625,7 +6625,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02812633299981826,
+  "wall_s": 0.026472958001249935,
   "id": "grid__bent__002",
   "true": "bent",
   "with_rag": false
@@ -6697,7 +6697,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.030536665999534307,
+  "wall_s": 0.027840957998705562,
   "id": "grid__broken__006",
   "true": "broken",
   "with_rag": false
@@ -6768,7 +6768,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.0251213329975144,
+  "wall_s": 0.02655520800180966,
   "id": "grid__bent__006",
   "true": "bent",
   "with_rag": false
@@ -6838,7 +6838,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02727954199872329,
+  "wall_s": 0.030557332996977493,
   "id": "grid__broken__004",
   "true": "broken",
   "with_rag": false
@@ -6909,7 +6909,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02580583300004946,
+  "wall_s": 0.026730707999377046,
   "id": "grid__bent__008",
   "true": "bent",
   "with_rag": false
@@ -6980,7 +6980,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.022265750001679407,
+  "wall_s": 0.02830533299857052,
   "id": "grid__bent__003",
   "true": "bent",
   "with_rag": false
@@ -7052,7 +7052,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.027739624998503132,
+  "wall_s": 0.031247250000888016,
   "id": "grid__bent__004",
   "true": "bent",
   "with_rag": false
@@ -7121,7 +7121,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.023725708000711165,
+  "wall_s": 0.026384124998003244,
   "id": "grid__thread__003",
   "true": "thread",
   "with_rag": false
@@ -7192,7 +7192,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.022693375001836102,
+  "wall_s": 0.029516167000110727,
   "id": "grid__metal_contamination__009",
   "true": "metal_contamination",
   "with_rag": false
@@ -7264,7 +7264,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.024606582999695092,
+  "wall_s": 0.02573783300613286,
   "id": "grid__broken__008",
   "true": "broken",
   "with_rag": false
@@ -7336,7 +7336,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.029470583001966588,
+  "wall_s": 0.02500766599405324,
   "id": "grid__broken__000",
   "true": "broken",
   "with_rag": false
@@ -7405,7 +7405,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.030360042001120746,
+  "wall_s": 0.019951999995100778,
   "id": "grid__glue__005",
   "true": "glue",
   "with_rag": false
@@ -7475,7 +7475,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02915387499888311,
+  "wall_s": 0.024748584000917617,
   "id": "grid__bent__001",
   "true": "bent",
   "with_rag": false
@@ -7543,7 +7543,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.024820667000312824,
+  "wall_s": 0.02769412499765167,
   "id": "grid__metal_contamination__005",
   "true": "metal_contamination",
   "with_rag": false
@@ -7612,7 +7612,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.024693082999874605,
+  "wall_s": 0.02410345899988897,
   "id": "grid__metal_contamination__000",
   "true": "metal_contamination",
   "with_rag": false
@@ -7681,7 +7681,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.024543249997805106,
+  "wall_s": 0.025161208999634255,
   "id": "screw__thread_top__005",
   "true": "thread_top",
   "with_rag": false
@@ -7753,7 +7753,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02357616699737264,
+  "wall_s": 0.023750665997795295,
   "id": "screw__thread_side__018",
   "true": "thread_side",
   "with_rag": false
@@ -7823,7 +7823,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02596958399954019,
+  "wall_s": 0.027339708001818508,
   "id": "screw__thread_top__001",
   "true": "thread_top",
   "with_rag": false
@@ -7895,7 +7895,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.025016166000568774,
+  "wall_s": 0.028792958000849467,
   "id": "screw__thread_top__012",
   "true": "thread_top",
   "with_rag": false
@@ -7966,7 +7966,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.029003167001064867,
+  "wall_s": 0.02714291700249305,
   "id": "screw__scratch_head__012",
   "true": "scratch_head",
   "with_rag": false
@@ -8037,7 +8037,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02723208300085389,
+  "wall_s": 0.02401829099835595,
   "id": "screw__scratch_neck__010",
   "true": "scratch_neck",
   "with_rag": false
@@ -8108,7 +8108,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.02210854200166068,
+  "wall_s": 0.026089416998729575,
   "id": "screw__manipulated_front__001",
   "true": "manipulated_front",
   "with_rag": false
@@ -8179,7 +8179,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.03088591599953361,
+  "wall_s": 0.02707104099681601,
   "id": "screw__thread_top__003",
   "true": "thread_top",
   "with_rag": false
@@ -8251,7 +8251,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.032622541999444366,
+  "wall_s": 0.024831750000885222,
   "id": "screw__manipulated_front__008",
   "true": "manipulated_front",
   "with_rag": false
@@ -8321,7 +8321,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.025391582999873208,
+  "wall_s": 0.02387595800246345,
   "id": "screw__thread_side__000",
   "true": "thread_side",
   "with_rag": false
@@ -8393,7 +8393,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.028667208000115352,
+  "wall_s": 0.025420291000045836,
   "id": "screw__scratch_head__016",
   "true": "scratch_head",
   "with_rag": false
@@ -8465,7 +8465,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.025770958000066457,
+  "wall_s": 0.023842749993491452,
   "id": "screw__thread_top__018",
   "true": "thread_top",
   "with_rag": false
@@ -8536,7 +8536,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.027044292000937276,
+  "wall_s": 0.021215708999079652,
   "id": "screw__scratch_head__008",
   "true": "scratch_head",
   "with_rag": false
@@ -8607,7 +8607,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.01588724999965052,
+  "wall_s": 0.017394165995938238,
   "id": "screw__manipulated_front__022",
   "true": "manipulated_front",
   "with_rag": false
@@ -8677,7 +8677,7 @@
    "latency_s": 0.0,
    "cached_calls": 3
   },
-  "wall_s": 0.014195415998983663,
+  "wall_s": 0.016848290993948467,
   "id": "screw__scratch_neck__000",
   "true": "scratch_neck",
   "with_rag": false

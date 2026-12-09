@@ -12,7 +12,7 @@ DefectLens inspects factory product photos. Two anomaly detectors, **PatchCore**
 | 📦 Trained models (8 detectors) | https://huggingface.co/Shreram/defectlens-models |
 | ☁️ Cloud pipeline (Databricks) | [`pipelines/databricks/`](pipelines/databricks/) · screenshots in [`media/screenshots/`](media/screenshots/) |
 | 🎞️ Presentation deck | [`deliverables/DefectLens_slides.pptx`](deliverables/DefectLens_slides.pptx) |
-| 🎬 Presentation video (about 13 min; narration by a computer-generated voice) | ⟨video link, added after recording⟩ |
+| 🎬 Presentation video (about 13 min) | ⟨video link, added after recording⟩ |
 
 *Course final project (group of two): Shreram Palanisamy and Sankalp Wahane.*
 
@@ -95,7 +95,7 @@ Every figure is in [`results/figures/03_evaluate/`](results/figures/03_evaluate/
 | Reports citing the correct guide | 72% with RAG vs. 0% without |
 | Recommended actions per report | 4.05 with RAG vs. 2.9 without; judge actionability 4.0 vs. 3.7 |
 | Judge sanity test: report paired with the wrong photo | accuracy score drops for **20 of 20** (4.3 → 2.35 / 5) |
-| Judge vs. human scores (15 reports) | ⟨weighted κ and Spearman ρ, after hand scoring⟩ |
+| Judge vs. human scores (15 reports) | Within ±1 point: 100% / 93% / 87% (accuracy / completeness / actionability). The judge is stricter (mean 4.2 vs. 4.8). Weighted κ ≈ 0 (−0.29 / −0.06 / 0.10), because our own scores were nearly all 5s; see notebook 05. |
 | Tokens per full report (3 model calls) | ~6,500; API latency ~11 s (judge ~9 s) |
 
 Details: [`notebooks/05_agent_eval.ipynb`](notebooks/05_agent_eval.ipynb) and [`results/agent_eval/`](results/agent_eval/).

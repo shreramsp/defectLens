@@ -2,9 +2,9 @@
 
 **Format:** about 8.5 minutes over the slides ([`deliverables/DefectLens_slides.pptx`](../deliverables/DefectLens_slides.pptx)), including two Databricks screenshots, plus about 3.5 minutes of product demo and 1 minute of wrap-up.
 
-**Narration:** a computer-generated voice (macOS text-to-speech, voice "Daniel"), chosen by the team instead of recording their own voices. The first sentence of the video and an on-screen caption say so. The script is in [`media/narration/README.md`](../media/narration/README.md). The "Who" column below is the team member whose work each part covers.
+**Narration:** Shreram and Sankalp each read their own parts from the script in [`media/narration/README.md`](../media/narration/README.md), one audio file per part. The script is finalised after the demo is recorded, so the demo narration matches it.
 
-**Assembly:** `python scripts/build_video.py --slides media/build/slides --tts Daniel` turns the script into audio, lays it over the slide images, cuts the demo recording at the times in `media/narration/demo_timing.json`, and writes `media/recordings/DefectLens_video.mp4`. When narration is longer than a stretch of demo video, the last frame is held until it ends.
+**Assembly:** `python scripts/build_video.py --slides media/build/slides` lays each recorded part over the slide images, cuts the demo recording at the times in `media/narration/demo_timing.json`, and writes `media/recordings/DefectLens_video.mp4`. When narration is longer than a stretch of demo video, the last frame is held until it ends.
 
 ## Timeline
 
@@ -26,11 +26,11 @@
 | 8:35–12:05 | 14 Live demo | Sankalp | Silent screen recording, narrated by parts D1–D5 (see below) | Production demo, "showing it works" |
 | 12:05–13:00 | 15 Wrap-up | Both | Learned, next, who built what | Contributions |
 
-The slide times above are the plan; with the synthetic voice the slide part runs to about 8:35. Total **≈ 13:00** with a 3.5-minute demo. If it runs long, shorten the demo, not the evaluation slides.
+At a slow reading pace the slide part runs to about 8:35. Total **≈ 13:00** with a 3.5-minute demo. If it runs long, shorten the demo, not the evaluation slides.
 
 ## Demo screen recording (slide 14, about 3–3.5 minutes, no sound)
 
-Record the screen only, with **no microphone**: the narrator speaks over it. Pause **3–5 seconds** after each result appears, so the narration has time to describe it.
+Record the screen only, with **no microphone**: the narration is recorded separately and laid over it. Pause **3–5 seconds** after each result appears, so the narration has time to describe it.
 
 **Before recording:**
 - Open https://defectlens-demo.streamlit.app/ and run one example, so the models are already loaded and the app is awake.

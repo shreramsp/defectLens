@@ -1,8 +1,8 @@
 """Assemble the presentation video: slides + Databricks screenshots + demo recording + synthetic narration.
 
 The narration text lives in media/narration/README.md (parts S01 … S15b over the slides, D1 … D5 over the demo).
-``--tts VOICE`` speaks each part with macOS text-to-speech (``say``). The video opens by stating that the
-narration is computer-generated.
+Each part is read by a team member and saved as media/narration/<part>.m4a (or .wav / .mp3 / .aiff). For a
+preview before the recordings exist, ``--tts VOICE`` fills the missing parts with macOS text-to-speech.
 
 Demo: media/narration/DEMO.(mov|mp4) is a silent screen recording. media/narration/demo_timing.json gives the
 second at which each demo part starts, e.g. {"D1": 0, "D2": 38, "D3": 95, "D4": 120, "D5": 150}. When a part's
@@ -11,7 +11,7 @@ recording, the demo parts are spoken over the "Live demo" slide (useful as a pre
 
 Output: media/recordings/DefectLens_video.mp4 (1920x1080, H.264, AAC).
 
-Usage:  python scripts/build_video.py --slides media/build/slides --tts Daniel [--rate 150]
+Usage:  python scripts/build_video.py --slides media/build/slides [--tts Daniel --rate 150]
 """
 
 from __future__ import annotations
@@ -84,15 +84,23 @@ def script_parts() -> dict[str, str]:
     }
 
 
-def speak(parts: dict[str, str], voice: str, rate: int) -> dict[str, Path]:
+def collect_audio(parts: dict[str, str], voice: str | None, rate: int) -> tuple[dict[str, Path], list[str]]:
+    """Use each part's recording; fill missing parts with text-to-speech if a voice is given."""
     out = BUILD / "tts"
     out.mkdir(parents=True, exist_ok=True)
-    audio = {}
+    audio, synthetic = {}, []
     for name, text in parts.items():
-        f = out / f"{name}.aiff"
-        run(["say", "-v", voice, "-r", str(rate), "-o", str(f), text])
-        audio[name] = f
-    return audio
+        rec = next(
+            (NARR / f"{name}{e}" for e in (".m4a", ".wav", ".mp3", ".aiff") if (NARR / f"{name}{e}").exists()), None
+        )
+        if rec is None:
+            if voice is None:
+                raise SystemExit(f"No recording for {name} (media/narration/{name}.m4a); pass --tts for a preview.")
+            rec = out / f"{name}.aiff"
+            run(["say", "-v", voice, "-r", str(rate), "-o", str(rec), text])
+            synthetic.append(name)
+        audio[name] = rec
+    return audio, synthetic
 
 
 def image_path(name: str, slides: Path) -> Path:
@@ -203,7 +211,7 @@ def demo_segment(src: Path, start: float, end: float | None, audio: Path, out: P
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--slides", type=Path, required=True, help="folder with slide-01.png … rendered from the deck")
-    ap.add_argument("--tts", default="Daniel", help="macOS voice for the narration")
+    ap.add_argument("--tts", default=None, help="macOS voice for parts not yet recorded (preview only)")
     ap.add_argument("--rate", type=int, default=150, help="speaking rate, words per minute")
     ap.add_argument("--out", type=Path, default=ROOT / "media" / "recordings" / "DefectLens_video.mp4")
     args = ap.parse_args()
@@ -217,7 +225,7 @@ def main() -> None:
     ]
     if missing:
         raise SystemExit(f"Missing narration parts in media/narration/README.md: {missing}")
-    audio = speak(parts, args.tts, args.rate)
+    audio, synthetic = collect_audio(parts, args.tts, args.rate)
 
     demo_src = next((NARR / f"DEMO{e}" for e in (".mov", ".mp4", ".m4v") if (NARR / f"DEMO{e}").exists()), None)
     timing_file = NARR / "demo_timing.json"
@@ -249,7 +257,7 @@ def main() -> None:
             still_clip(images, None, secs, args.slides, out)
         else:
             secs = duration(audio[part]) + TAIL
-            caption = "Narration by a computer-generated voice" if part == "S01" else None
+            caption = "PREVIEW - placeholder voice" if synthetic else None
             still_clip(images, audio[part], secs, args.slides, out, caption)
         clips.append(out)
         timeline.append((part, t, secs))
@@ -283,6 +291,8 @@ def main() -> None:
         f"\nWrote {args.out.relative_to(ROOT)}: {int(total // 60)} min {total % 60:.0f} s, "
         f"{args.out.stat().st_size / 1e6:.0f} MB"
     )
+    if synthetic:
+        print(f"Placeholder voice used for: {', '.join(synthetic)}")
     if not 600 <= total <= 900:
         print("NOTE: the course requires 10–15 minutes in total.")
 
