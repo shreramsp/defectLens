@@ -1,0 +1,186 @@
+{
+  "dataset": "MVTec AD",
+  "license": "CC BY-NC-SA 4.0",
+  "source_page": "https://www.mvtec.com/company/research/datasets/mvtec-ad",
+  "archive_sha256": {
+    "carpet.tar.xz": "d9dd5064515a20bd75cf24d223c570579141abd72388beef892780b74dbaa85d",
+    "grid.tar.xz": "d94a9a651cbfaee22c94d06cf8fa8204a590c872362de0489eb34f1645328de8",
+    "bottle.tar.xz": "726512129cb3b1f47d4f6cd7c7fc9170db7fc209132249c788fec06029cb5dc3",
+    "screw.tar.xz": "0a27a365a21e472d19b9fb48cb8e4002b49fabe083bff7f4c16fa57d78154f10"
+  },
+  "categories": [
+    "carpet",
+    "grid",
+    "bottle",
+    "screw"
+  ],
+  "seed": 42,
+  "val_fraction": 0.5,
+  "n_images": 1511,
+  "per_category_split": {
+    "carpet": {
+      "train": 280,
+      "val": 56,
+      "test": 61
+    },
+    "grid": {
+      "train": 264,
+      "val": 37,
+      "test": 41
+    },
+    "bottle": {
+      "train": 209,
+      "val": 41,
+      "test": 42
+    },
+    "screw": {
+      "train": 320,
+      "val": 78,
+      "test": 82
+    }
+  },
+  "per_defect_split": {
+    "bottle/broken_large": {
+      "train": 0,
+      "val": 10,
+      "test": 10
+    },
+    "bottle/broken_small": {
+      "train": 0,
+      "val": 11,
+      "test": 11
+    },
+    "bottle/contamination": {
+      "train": 0,
+      "val": 10,
+      "test": 11
+    },
+    "bottle/good": {
+      "train": 209,
+      "val": 10,
+      "test": 10
+    },
+    "carpet/color": {
+      "train": 0,
+      "val": 9,
+      "test": 10
+    },
+    "carpet/cut": {
+      "train": 0,
+      "val": 8,
+      "test": 9
+    },
+    "carpet/good": {
+      "train": 280,
+      "val": 14,
+      "test": 14
+    },
+    "carpet/hole": {
+      "train": 0,
+      "val": 8,
+      "test": 9
+    },
+    "carpet/metal_contamination": {
+      "train": 0,
+      "val": 8,
+      "test": 9
+    },
+    "carpet/thread": {
+      "train": 0,
+      "val": 9,
+      "test": 10
+    },
+    "grid/bent": {
+      "train": 0,
+      "val": 6,
+      "test": 6
+    },
+    "grid/broken": {
+      "train": 0,
+      "val": 6,
+      "test": 6
+    },
+    "grid/glue": {
+      "train": 0,
+      "val": 5,
+      "test": 6
+    },
+    "grid/good": {
+      "train": 264,
+      "val": 10,
+      "test": 11
+    },
+    "grid/metal_contamination": {
+      "train": 0,
+      "val": 5,
+      "test": 6
+    },
+    "grid/thread": {
+      "train": 0,
+      "val": 5,
+      "test": 6
+    },
+    "screw/good": {
+      "train": 320,
+      "val": 20,
+      "test": 21
+    },
+    "screw/manipulated_front": {
+      "train": 0,
+      "val": 12,
+      "test": 12
+    },
+    "screw/scratch_head": {
+      "train": 0,
+      "val": 12,
+      "test": 12
+    },
+    "screw/scratch_neck": {
+      "train": 0,
+      "val": 12,
+      "test": 13
+    },
+    "screw/thread_side": {
+      "train": 0,
+      "val": 11,
+      "test": 12
+    },
+    "screw/thread_top": {
+      "train": 0,
+      "val": 11,
+      "test": 12
+    }
+  },
+  "image_info": {
+    "carpet": {
+      "category": "carpet",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGB"
+    },
+    "grid": {
+      "category": "grid",
+      "width": 1024,
+      "height": 1024,
+      "mode": "L"
+    },
+    "bottle": {
+      "category": "bottle",
+      "width": 900,
+      "height": 900,
+      "mode": "RGB"
+    },
+    "screw": {
+      "category": "screw",
+      "width": 1024,
+      "height": 1024,
+      "mode": "L"
+    }
+  },
+  "defect_area_pct_median": {
+    "bottle": 5.7178,
+    "carpet": 1.4757,
+    "grid": 0.6015,
+    "screw": 0.2879
+  }
+}

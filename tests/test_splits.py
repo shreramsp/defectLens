@@ -128,9 +128,7 @@ def test_prepare_from_per_category_archives(fake_mvtec, tmp_path):
     out = tmp_path / "data"
     prints = prepare_mvtec_subset(["bottle", "carpet"], out, raw)
     assert set(prints) == {"bottle.tar.xz", "carpet.tar.xz"}
-    assert len(list_mvtec_images(out, ["bottle", "carpet"])) == len(
-        list_mvtec_images(fake_mvtec, ["bottle", "carpet"])
-    )
+    assert len(list_mvtec_images(out, ["bottle", "carpet"])) == len(list_mvtec_images(fake_mvtec, ["bottle", "carpet"]))
     assert prepare_mvtec_subset(["bottle"], out, raw) == {}  # already extracted: nothing to do
 
 
