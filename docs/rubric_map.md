@@ -75,10 +75,10 @@ Figures in [`results/figures/03_evaluate/`](../results/figures/03_evaluate/) unl
 
 | # | Section | Artifact | Owner | Status |
 |---|---|---|---|---|
-| R1–R9 | Abstract, Introduction, Related work, Data, Methods, Experiments and results, Conclusion, formatting, supplementary | Outline with every number and figure in [`docs/report_outline.md`](report_outline.md) | S + K | 🟡 the team writes the prose |
+| R1–R9 | Abstract, Introduction, Related work, Data, Methods, Experiments and results, Conclusion, formatting, supplementary | [`deliverables/DefectLens_report.pdf`](../deliverables/DefectLens_report.pdf) (Markdown: [`DefectLens_report.md`](../deliverables/DefectLens_report.md)); facts in [`docs/report_outline.md`](report_outline.md) | S + K | ✅ |
 
 ## Remaining team actions
 
 1. ✅ Hand scores (15 reports) done; agreement filled in.
 2. ✅ Video recorded and uploaded: https://youtu.be/9qgrB7kG2-U
-3. Write the report prose from the outline.
+3. ✅ Report written and reviewed by the team: `deliverables/DefectLens_report.pdf`.

@@ -6,7 +6,7 @@
   <img src="https://img.youtube.com/vi/9qgrB7kG2-U/maxresdefault.jpg" alt="DefectLens presentation and demo video on YouTube" width="720">
 </a>
 
-▶️ **[Watch the presentation and live demo on YouTube (12 min)](https://youtu.be/9qgrB7kG2-U)**
+▶️ **[Watch the presentation and live demo on YouTube (12 min)](https://youtu.be/9qgrB7kG2-U)** · 📄 **[Read the project report](deliverables/DefectLens_report.pdf)**
 
 DefectLens inspects factory product photos. Two anomaly detectors, **PatchCore** and **EfficientAD**, learn what a *good* product looks like from defect-free photos only. They then flag defective items and show **where** the defect is with a heatmap. For each flagged item, a chain of multimodal **AI agents**:
 1. **describes** the defect;
@@ -19,6 +19,7 @@ DefectLens inspects factory product photos. Two anomaly detectors, **PatchCore**
 | 🌐 **Live demo** (no login needed) | **https://defectlens-demo.streamlit.app/** |
 | 📦 Trained models (8 detectors) | https://huggingface.co/Shreram/defectlens-models |
 | ☁️ Cloud pipeline (Databricks) | [`pipelines/databricks/`](pipelines/databricks/) · screenshots in [`media/screenshots/`](media/screenshots/) |
+| 📄 **Project report** (PDF, 18 pages) | **[`deliverables/DefectLens_report.pdf`](deliverables/DefectLens_report.pdf)** · [read on GitHub](deliverables/DefectLens_report.md) |
 | 🎞️ Presentation deck | [`deliverables/DefectLens_slides.pptx`](deliverables/DefectLens_slides.pptx) |
 | 🎬 Presentation video (12 min) | https://youtu.be/9qgrB7kG2-U |
 
