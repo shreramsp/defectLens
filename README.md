@@ -1,5 +1,13 @@
 # DefectLens: automated visual inspection with anomaly detection and AI agents
 
+**Shreram Palanisamy · Sankalp Wahane**
+
+<a href="https://youtu.be/9qgrB7kG2-U" title="Watch the DefectLens presentation and demo on YouTube">
+  <img src="https://img.youtube.com/vi/9qgrB7kG2-U/maxresdefault.jpg" alt="DefectLens presentation and demo video on YouTube" width="720">
+</a>
+
+▶️ **[Watch the presentation and live demo on YouTube (12 min)](https://youtu.be/9qgrB7kG2-U)**
+
 DefectLens inspects factory product photos. Two anomaly detectors, **PatchCore** and **EfficientAD**, learn what a *good* product looks like from defect-free photos only. They then flag defective items and show **where** the defect is with a heatmap. For each flagged item, a chain of multimodal **AI agents**:
 1. **describes** the defect;
 2. **retrieves** repair steps from a guide library (RAG);
@@ -14,7 +22,7 @@ DefectLens inspects factory product photos. Two anomaly detectors, **PatchCore**
 | 🎞️ Presentation deck | [`deliverables/DefectLens_slides.pptx`](deliverables/DefectLens_slides.pptx) |
 | 🎬 Presentation video (12 min) | https://youtu.be/9qgrB7kG2-U |
 
-*Course final project (group of two): Shreram Palanisamy and Sankalp Wahane.*
+*Course final project (group of two). Who built what: see [Team contributions](#8-team-contributions).*
 
 ---
 
