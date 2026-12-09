@@ -1,16 +1,17 @@
-"""Assemble the presentation video from slide images, the team's narration and the demo recording.
+"""Assemble the presentation video: slides + Databricks screenshots + demo recording + synthetic narration.
 
-Inputs (see media/narration/README.md):
-- slide images rendered from deliverables/DefectLens_slides.pptx (``--slides``: a folder with slide-01.png …);
-- one audio file per narration part in media/narration/ (S01 … S13, S15a, S15b; .m4a/.wav/.mp3);
-- the demo screen recording with voice, media/narration/DEMO.(mov|mp4).
+The narration text lives in media/narration/README.md (parts S01 … S15b over the slides, D1 … D5 over the demo).
+``--tts VOICE`` speaks each part with macOS text-to-speech (``say``). The video opens by stating that the
+narration is computer-generated.
 
-Each slide is shown for exactly as long as its narration lasts. During S09 the Databricks screenshots are shown full
-screen after the slide. Output: media/recordings/DefectLens_video.mp4 (1920x1080, H.264, AAC).
+Demo: media/narration/DEMO.(mov|mp4) is a silent screen recording. media/narration/demo_timing.json gives the
+second at which each demo part starts, e.g. {"D1": 0, "D2": 38, "D3": 95, "D4": 120, "D5": 150}. When a part's
+narration is longer than its stretch of video, the last frame is held until the narration ends. Without a
+recording, the demo parts are spoken over the "Live demo" slide (useful as a preview).
 
-``--preview`` builds the same video with silent placeholders timed from the script, to check the flow before recording.
+Output: media/recordings/DefectLens_video.mp4 (1920x1080, H.264, AAC).
 
-Usage:  python scripts/build_video.py --slides media/build/slides [--preview]
+Usage:  python scripts/build_video.py --slides media/build/slides --tts Daniel [--rate 150]
 """
 
 from __future__ import annotations
@@ -25,10 +26,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 NARR = ROOT / "media" / "narration"
 SHOTS = ROOT / "media" / "screenshots"
+BUILD = ROOT / "media" / "build"
 W, H, FPS = 1920, 1080, 30
-TAIL = 0.6  # seconds of silence after each part, so slides don't cut mid-breath
+TAIL = 0.7  # seconds of silence after each part
+FONT = "/System/Library/Fonts/Supplemental/Arial.ttf"
+VSCALE = (
+    f"scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=white,"
+    f"setsar=1,fps={FPS},format=yuv420p"
+)
 
-# (audio part, [(image, share of the part's duration), ...])
+# (narration part, [(image, share of the part's duration), ...]); "DEMO" is the screen recording with D1–D5.
 PLAN = [
     ("S01", [("slide-01", 1.0)]),
     ("S02", [("slide-02", 1.0)]),
@@ -38,135 +45,246 @@ PLAN = [
     ("S06", [("slide-06", 1.0)]),
     ("S07", [("slide-07", 1.0)]),
     ("S08", [("slide-08", 1.0)]),
-    ("S09", [("slide-09", 0.45), ("shot:databricks_job_graph_success", 0.3),
-             ("shot:databricks_registry_smoke_test", 0.25)]),
+    (
+        "S09",
+        [("slide-09", 0.45), ("shot:databricks_job_graph_success", 0.3), ("shot:databricks_registry_smoke_test", 0.25)],
+    ),
     ("S10", [("slide-10", 1.0)]),
     ("S11", [("slide-11", 1.0)]),
     ("S12", [("slide-12", 1.0)]),
     ("S13", [("slide-13", 1.0)]),
-    ("SILENT:3", [("slide-14", 1.0)]),  # "Live demo" title card
+    ("SILENT:2.5", [("slide-14", 1.0)]),
     ("DEMO", []),
     ("S15a", [("slide-15", 1.0)]),
     ("S15b", [("slide-15", 1.0)]),
 ]
+DEMO_PARTS = ["D1", "D2", "D3", "D4", "D5"]
 
 
 def run(cmd: list[str]) -> None:
-    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    if res.returncode:
+        raise RuntimeError(f"{cmd[0]} failed:\n{res.stderr[-2000:]}")
 
 
 def duration(path: Path) -> float:
-    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(path)],
-                         check=True, capture_output=True, text=True).stdout
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(path)],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
     return float(json.loads(out)["format"]["duration"])
 
 
-def find(part: str, exts: tuple[str, ...]) -> Path | None:
-    for ext in exts:
-        p = NARR / f"{part}{ext}"
-        if p.exists():
-            return p
-    return None
-
-
-def script_words() -> dict[str, int]:
-    """Word count of each part in the narration script (for --preview timing)."""
+def script_parts() -> dict[str, str]:
     text = (NARR / "README.md").read_text()
-    words = {}
-    for m in re.finditer(r"\*\*(S\d+[ab]?) ·[^*]*\*\*\n> (.+?)\n", text):
-        words[m.group(1)] = len(m.group(2).split())
-    return words
+    return {
+        m.group(1): m.group(2).strip() for m in re.finditer(r"\*\*((?:S\d+[ab]?)|(?:D\d)) ·[^*]*\*\*\n> (.+?)\n", text)
+    }
+
+
+def speak(parts: dict[str, str], voice: str, rate: int) -> dict[str, Path]:
+    out = BUILD / "tts"
+    out.mkdir(parents=True, exist_ok=True)
+    audio = {}
+    for name, text in parts.items():
+        f = out / f"{name}.aiff"
+        run(["say", "-v", voice, "-r", str(rate), "-o", str(f), text])
+        audio[name] = f
+    return audio
 
 
 def image_path(name: str, slides: Path) -> Path:
-    if name.startswith("shot:"):
-        return SHOTS / f"{name[5:]}.png"
-    return slides / f"{name}.png"
+    return SHOTS / f"{name[5:]}.png" if name.startswith("shot:") else slides / f"{name}.png"
 
 
-def still_clip(images: list[tuple[str, float]], audio: Path | None, seconds: float, slides: Path, out: Path) -> None:
+def still_clip(images, audio: Path | None, seconds: float, slides: Path, out: Path, caption: str | None = None) -> None:
     """Show the images for their shares of ``seconds`` with the audio (or silence) underneath."""
     inputs, filters, labels = [], [], []
     for i, (name, share) in enumerate(images):
-        img = image_path(name, slides)
-        inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{seconds * share:.3f}", "-i", str(img)]
-        filters.append(f"[{i}:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=white,"
-                       f"setsar=1,fps={FPS},format=yuv420p[v{i}]")
+        inputs += [
+            "-loop",
+            "1",
+            "-framerate",
+            str(FPS),
+            "-t",
+            f"{seconds * share:.3f}",
+            "-i",
+            str(image_path(name, slides)),
+        ]
+        filters.append(f"[{i}:v]{VSCALE}[v{i}]")
         labels.append(f"[v{i}]")
-    filters.append("".join(labels) + f"concat=n={len(images)}:v=1:a=0[v]")
+    vout = "[vc]" if caption else "[v]"
+    filters.append("".join(labels) + f"concat=n={len(images)}:v=1:a=0{vout}")
+    if caption:
+        filters.append(
+            f"[vc]drawtext=fontfile={FONT}:text='{caption}':fontsize=26:fontcolor=white:"
+            f"box=1:boxcolor=black@0.55:boxborderw=12:x=(w-text_w)/2:y=h-70[v]"
+        )
+    n = len(images)
     if audio is not None:
         inputs += ["-i", str(audio)]
-        a = f"[{len(images)}:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur={seconds:.3f}[a]"
+        filters.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur={seconds:.3f}[a]")
     else:
         inputs += ["-f", "lavfi", "-t", f"{seconds:.3f}", "-i", "anullsrc=r=48000:cl=stereo"]
-        a = f"[{len(images)}:a]anull[a]"
-    filters.append(a)
-    run(["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(filters), "-map", "[v]", "-map", "[a]",
-         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-tune", "stillimage", "-c:a", "aac", "-b:a", "160k",
-         "-t", f"{seconds:.3f}", str(out)])
+        filters.append(f"[{n}:a]anull[a]")
+    run(
+        [
+            "ffmpeg",
+            "-y",
+            *inputs,
+            "-filter_complex",
+            ";".join(filters),
+            "-map",
+            "[v]",
+            "-map",
+            "[a]",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "medium",
+            "-crf",
+            "20",
+            "-tune",
+            "stillimage",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "160k",
+            "-t",
+            f"{seconds:.3f}",
+            str(out),
+        ]
+    )
 
 
-def demo_clip(src: Path, out: Path) -> None:
-    run(["ffmpeg", "-y", "-i", str(src), "-vf",
-         f"scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1,fps={FPS},format=yuv420p",
-         "-af", "aresample=48000,aformat=channel_layouts=stereo", "-c:v", "libx264", "-preset", "medium", "-crf", "23",
-         "-c:a", "aac", "-b:a", "160k", str(out)])
+def demo_segment(src: Path, start: float, end: float | None, audio: Path, out: Path) -> float:
+    """Cut [start, end) from the silent demo, hold the last frame if the narration runs longer, add the narration."""
+    narr = duration(audio) + TAIL
+    seg = (end - start) if end is not None else max(duration(src) - start, 0.1)
+    total = max(seg, narr)
+    hold = total - seg
+    vf = f"{VSCALE.replace('color=white', 'color=black')},tpad=stop_mode=clone:stop_duration={hold:.3f}"
+    cut = ["-ss", f"{start:.3f}"] + (["-t", f"{seg:.3f}"] if end is not None else [])
+    run(
+        [
+            "ffmpeg",
+            "-y",
+            *cut,
+            "-i",
+            str(src),
+            "-i",
+            str(audio),
+            "-filter_complex",
+            f"[0:v]{vf}[v];[1:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur={total:.3f}[a]",
+            "-map",
+            "[v]",
+            "-map",
+            "[a]",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "medium",
+            "-crf",
+            "23",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "160k",
+            "-t",
+            f"{total:.3f}",
+            str(out),
+        ]
+    )
+    return total
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--slides", type=Path, required=True, help="folder with slide-01.png … rendered from the deck")
-    ap.add_argument("--preview", action="store_true", help="silent placeholders timed from the script")
+    ap.add_argument("--tts", default="Daniel", help="macOS voice for the narration")
+    ap.add_argument("--rate", type=int, default=150, help="speaking rate, words per minute")
     ap.add_argument("--out", type=Path, default=ROOT / "media" / "recordings" / "DefectLens_video.mp4")
     args = ap.parse_args()
 
-    build = ROOT / "media" / "build" / "clips"
-    shutil.rmtree(build, ignore_errors=True)
-    build.mkdir(parents=True)
-    words = script_words()
-    clips, missing, timeline, t = [], [], [], 0.0
+    clips_dir = BUILD / "clips"
+    shutil.rmtree(clips_dir, ignore_errors=True)
+    clips_dir.mkdir(parents=True)
+    parts = script_parts()
+    missing = [p for p, _ in PLAN if p[0] == "S" and not p.startswith("SILENT") and p not in parts] + [
+        d for d in DEMO_PARTS if d not in parts
+    ]
+    if missing:
+        raise SystemExit(f"Missing narration parts in media/narration/README.md: {missing}")
+    audio = speak(parts, args.tts, args.rate)
+
+    demo_src = next((NARR / f"DEMO{e}" for e in (".mov", ".mp4", ".m4v") if (NARR / f"DEMO{e}").exists()), None)
+    timing_file = NARR / "demo_timing.json"
+    clips, timeline, t = [], [], 0.0
     for k, (part, images) in enumerate(PLAN):
-        out = build / f"{k:02d}_{part.replace(':', '')}.mp4"
         if part == "DEMO":
-            src = find("DEMO", (".mov", ".mp4", ".m4v"))
-            if src is None:
-                missing.append("DEMO")
-                secs = 240.0
-                still_clip([("slide-14", 1.0)], None, secs, args.slides, out)  # stand-in so the timing still adds up
+            if demo_src and timing_file.exists():
+                timing = json.loads(timing_file.read_text())
+                starts = [float(timing[d]) for d in DEMO_PARTS]
+                for j, d in enumerate(DEMO_PARTS):
+                    out = clips_dir / f"{k:02d}_{d}.mp4"
+                    end = starts[j + 1] if j + 1 < len(starts) else None
+                    secs = demo_segment(demo_src, starts[j], end, audio[d], out)
+                    clips.append(out)
+                    timeline.append((d, t, secs))
+                    t += secs
             else:
-                demo_clip(src, out)
-                secs = duration(out)
-        elif part.startswith("SILENT:"):
+                for d in DEMO_PARTS:  # preview: demo narration over the "Live demo" slide
+                    out = clips_dir / f"{k:02d}_{d}.mp4"
+                    secs = duration(audio[d]) + TAIL
+                    still_clip([("slide-14", 1.0)], audio[d], secs, args.slides, out)
+                    clips.append(out)
+                    timeline.append((d + " (no recording yet)", t, secs))
+                    t += secs
+            continue
+        out = clips_dir / f"{k:02d}_{part.replace(':', '')}.mp4"
+        if part.startswith("SILENT:"):
             secs = float(part.split(":")[1])
             still_clip(images, None, secs, args.slides, out)
         else:
-            audio = None if args.preview else find(part, (".m4a", ".wav", ".mp3", ".aiff"))
-            if audio is None:
-                if not args.preview:
-                    missing.append(part)
-                secs = words.get(part, 60) / 2.2 + TAIL  # ~130 words per minute
-            else:
-                secs = duration(audio) + TAIL
-            still_clip(images, audio, secs, args.slides, out)
+            secs = duration(audio[part]) + TAIL
+            caption = "Narration by a computer-generated voice" if part == "S01" else None
+            still_clip(images, audio[part], secs, args.slides, out, caption)
         clips.append(out)
         timeline.append((part, t, secs))
         t += secs
 
-    lst = build / "list.txt"
+    lst = clips_dir / "list.txt"
     lst.write_text("".join(f"file '{c.as_posix()}'\n" for c in clips))
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", "-movflags", "+faststart",
-         str(args.out)])
+    run(
+        [
+            "ffmpeg",
+            "-y",
+            "-f",
+            "concat",
+            "-safe",
+            "0",
+            "-i",
+            str(lst),
+            "-c",
+            "copy",
+            "-movflags",
+            "+faststart",
+            str(args.out),
+        ]
+    )
 
     for part, start, secs in timeline:
-        print(f"{int(start // 60):2d}:{start % 60:04.1f}  {part:9s} {secs:5.1f} s")
+        print(f"{int(start // 60):2d}:{start % 60:04.1f}  {part:24s} {secs:5.1f} s")
     total = duration(args.out)
-    print(f"\nWrote {args.out.relative_to(ROOT)}: {int(total // 60)} min {total % 60:.0f} s, "
-          f"{args.out.stat().st_size / 1e6:.0f} MB")
-    if missing:
-        print("Missing (silent placeholders used):", ", ".join(missing))
+    print(
+        f"\nWrote {args.out.relative_to(ROOT)}: {int(total // 60)} min {total % 60:.0f} s, "
+        f"{args.out.stat().st_size / 1e6:.0f} MB"
+    )
     if not 600 <= total <= 900:
-        print("WARNING: the course requires 10–15 minutes.")
+        print("NOTE: the course requires 10–15 minutes in total.")
 
 
 if __name__ == "__main__":

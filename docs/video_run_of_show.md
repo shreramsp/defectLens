@@ -1,8 +1,10 @@
 # Video run-of-show (target 12–13 minutes, hard limits 10–15)
 
-**Format:** about 8 minutes presented from the slides ([`deliverables/DefectLens_slides.pptx`](../deliverables/DefectLens_slides.pptx)) plus 4–5 minutes of live product demo. Every slide has speaker notes with what to say: in PowerPoint, choose **View → Notes**, or use Presenter View while recording.
+**Format:** about 8.5 minutes over the slides ([`deliverables/DefectLens_slides.pptx`](../deliverables/DefectLens_slides.pptx)), including two Databricks screenshots, plus about 3.5 minutes of product demo and 1 minute of wrap-up.
 
-**Recording:** Zoom, or QuickTime (**File → New Screen Recording**), with both of you visible or audible. Share the whole screen so switching between PowerPoint and the browser is recorded.
+**Narration:** a computer-generated voice (macOS text-to-speech, voice "Daniel"), chosen by the team instead of recording their own voices. The first sentence of the video and an on-screen caption say so. The script is in [`media/narration/README.md`](../media/narration/README.md). The "Who" column below is the team member whose work each part covers.
+
+**Assembly:** `python scripts/build_video.py --slides media/build/slides --tts Daniel` turns the script into audio, lays it over the slide images, cuts the demo recording at the times in `media/narration/demo_timing.json`, and writes `media/recordings/DefectLens_video.mp4`. When narration is longer than a stretch of demo video, the last frame is held until it ends.
 
 ## Timeline
 
@@ -21,34 +23,35 @@
 | 5:35–6:20 | 11 Agent workflow | Sankalp | Describe → retrieve → report → judge; AgentOps | Multimodal, multi-agent, RAG, AgentOps |
 | 6:20–6:55 | 12 Agent evaluation | Sankalp | Heatmap ablation 68% vs. 61%; hit@3 90% | Evaluation methodology |
 | 6:55–7:35 | 13 RAG + judge | Sankalp | RAG ablation; judge sanity test; judge vs. human κ | Auto-evaluation |
-| 7:35–11:50 | 14 Live demo | Sankalp (Shreram drives the mouse if easier) | See the demo script below | Production demo, "showing it works" |
-| 11:50–12:35 | 15 Wrap-up | Both | Learned, next, who built what | Contributions |
+| 8:35–12:05 | 14 Live demo | Sankalp | Silent screen recording, narrated by parts D1–D5 (see below) | Production demo, "showing it works" |
+| 12:05–13:00 | 15 Wrap-up | Both | Learned, next, who built what | Contributions |
 
-Total **≈ 12:35**. If you run long, shorten the demo (skip step 4), not the evaluation slides.
+The slide times above are the plan; with the synthetic voice the slide part runs to about 8:35. Total **≈ 13:00** with a 3.5-minute demo. If it runs long, shorten the demo, not the evaluation slides.
 
-## Live demo script (slide 14, about 4 minutes)
+## Demo screen recording (slide 14, about 3–3.5 minutes, no sound)
+
+Record the screen only, with **no microphone**: the narrator speaks over it. Pause **3–5 seconds** after each result appears, so the narration has time to describe it.
 
 **Before recording:**
 - Open https://defectlens-demo.streamlit.app/ and run one example, so the models are already loaded and the app is awake.
-- Keep one *good* MVTec photo on the desktop for step 4, for example any image from `datasets/MVTecAD/screw/test/good/`.
+- Keep one *good* screw photo on the desktop for step 4, for example any image from `datasets/MVTecAD/screw/test/good/`.
+- Close other tabs and notifications; zoom the browser so the page fills the screen.
 
-1. **Inspect a defect (≈ 60 s).**
-   - Choose **Example image → screw · manipulated front** (or scratch neck), **Detector: PatchCore**, agents on, then **Inspect**.
-   - Say: "the score is above the validation threshold, so it's flagged; the heatmap lands on the defect".
-2. **The report (≈ 70 s).**
-   - Read the decision and severity, two of the numbered actions, and the cited guide.
-   - Point at the three judge scores.
-   - Open **Agent details**: the structured description, the retrieved guides with similarity scores, and the judge's JSON.
-   - Say: "example images use cached agent results; uploads run live".
-3. **Switch the detector (≈ 30 s).** Choose **EfficientAD** for the same photo, then **Inspect**. Compare the heatmaps and say: "8× smaller, slightly less accurate".
-4. **A good product (≈ 30 s).** Choose **Upload my own**, category **screw**, and upload the good photo. It shows **Looks good**, and the agents are skipped.
-5. **Metrics and Monitoring tabs (≈ 40 s).**
-   - **Metrics:** the held-out test table and the evaluation figures.
-   - **Monitoring:** the drift check (KS test) on the requests you just made, and the score histogram.
+**Record:** QuickTime Player → **File → New Screen Recording** → **Options → Microphone: None** → **Record Entire Screen**. Stop with the ■ button in the menu bar. Save it as `media/narration/DEMO.mov`.
+
+| Step | Narration part | What to do on screen | About |
+|---|---|---|---|
+| 1 | D1 | **Example image → screw · manipulated front** (or scratch neck), **Detector: PatchCore**, agents on, **Inspect**. Wait for the score and heatmap. | 40 s |
+| 2 | D2 | Scroll slowly through the report: decision, severity, actions, cited guide, the three judge scores. Open **Agent details** and scroll through it. | 60 s |
+| 3 | D3 | Choose **EfficientAD**, same photo, **Inspect**. Let the new heatmap show. | 30 s |
+| 4 | D4 | **Upload my own**, category **screw**, upload the good photo, **Inspect**. It shows **Looks good**. | 30 s |
+| 5 | D5 | Open the **Metrics** tab and scroll; then the **Monitoring** tab. | 40 s |
+
+After recording, Claude reads the video, finds the second each step starts, writes `demo_timing.json` and builds the final video.
 
 ## Checklist after recording
 
-- [ ] Length between 10:00 and 15:00, with both voices in it.
+- [ ] Length between 10:00 and 15:00 (the build script prints the total).
 - [ ] Upload the video: GitHub's file limit is 100 MB, so use YouTube (unlisted) or Google Drive set to "anyone with the link".
 - [ ] Paste the link into `README.md`, replacing "⟨video link, added after recording⟩", and into `deliverables/README.md`.
 - [ ] Check that the link opens in a logged-out (private) browser window.

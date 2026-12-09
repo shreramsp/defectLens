@@ -66,3 +66,4 @@ media/narration/*.mp3
 media/narration/*.mov
 media/narration/*.mp4
 media/build/
+~$*

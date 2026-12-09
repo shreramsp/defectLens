@@ -12,7 +12,7 @@ DefectLens inspects factory product photos. Two anomaly detectors, **PatchCore**
 | 📦 Trained models (8 detectors) | https://huggingface.co/Shreram/defectlens-models |
 | ☁️ Cloud pipeline (Databricks) | [`pipelines/databricks/`](pipelines/databricks/) · screenshots in [`media/screenshots/`](media/screenshots/) |
 | 🎞️ Presentation deck | [`deliverables/DefectLens_slides.pptx`](deliverables/DefectLens_slides.pptx) |
-| 🎬 Presentation video (15 min) | ⟨video link, added after recording⟩ |
+| 🎬 Presentation video (about 13 min; narration by a computer-generated voice) | ⟨video link, added after recording⟩ |
 
 *Course final project (group of two): Shreram Palanisamy and Sankalp Wahane.*
 
