@@ -58,3 +58,11 @@ results/agent_eval/*.html
 
 # screen recordings are large: keep them local, publish the final video separately
 media/recordings/
+
+# Narration audio and demo recordings (large, personal voices): kept local, only the final video is shared
+media/narration/*.m4a
+media/narration/*.wav
+media/narration/*.mp3
+media/narration/*.mov
+media/narration/*.mp4
+media/build/

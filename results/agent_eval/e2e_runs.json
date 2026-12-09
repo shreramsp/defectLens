@@ -66,10 +66,10 @@
    "prompt_tokens": 6255,
    "output_tokens": 416,
    "thinking_tokens": 0,
-   "latency_s": 6.702989458997763,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 6.806749291001324,
+  "wall_s": 0.1295552920018963,
   "id": "bottle__contamination__014",
   "true": "contamination",
   "with_rag": true
@@ -140,10 +140,10 @@
    "prompt_tokens": 6304,
    "output_tokens": 452,
    "thinking_tokens": 0,
-   "latency_s": 10.491333500001929,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 10.592967249998765,
+  "wall_s": 0.13772254200011957,
   "id": "bottle__broken_small__012",
   "true": "broken_small",
   "with_rag": true
@@ -215,10 +215,10 @@
    "prompt_tokens": 6261,
    "output_tokens": 437,
    "thinking_tokens": 0,
-   "latency_s": 4.059057124999526,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 4.1601317079985165,
+  "wall_s": 0.13343104199884692,
   "id": "bottle__contamination__006",
   "true": "contamination",
   "with_rag": true
@@ -288,10 +288,10 @@
    "prompt_tokens": 6249,
    "output_tokens": 428,
    "thinking_tokens": 0,
-   "latency_s": 3.9438995420023275,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 4.043407875000412,
+  "wall_s": 0.1309142080026504,
   "id": "bottle__broken_small__014",
   "true": "broken_small",
   "with_rag": true
@@ -362,10 +362,10 @@
    "prompt_tokens": 6305,
    "output_tokens": 462,
    "thinking_tokens": 0,
-   "latency_s": 14.861825791998854,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 14.970872875001078,
+  "wall_s": 0.12622620799811557,
   "id": "bottle__broken_large__017",
   "true": "broken_large",
   "with_rag": true
@@ -436,10 +436,10 @@
    "prompt_tokens": 6303,
    "output_tokens": 441,
    "thinking_tokens": 0,
-   "latency_s": 15.684547707998718,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 15.790429709002638,
+  "wall_s": 0.14024329200037755,
   "id": "bottle__broken_large__019",
   "true": "broken_large",
   "with_rag": true
@@ -507,10 +507,10 @@
    "prompt_tokens": 6181,
    "output_tokens": 343,
    "thinking_tokens": 0,
-   "latency_s": 16.55976983399887,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 16.587640375000774,
+  "wall_s": 0.03788662500301143,
   "id": "bottle__contamination__016",
   "true": "contamination",
   "with_rag": true
@@ -582,10 +582,10 @@
    "prompt_tokens": 6242,
    "output_tokens": 421,
    "thinking_tokens": 0,
-   "latency_s": 11.23306204099572,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 11.247063375001744,
+  "wall_s": 0.04117799999949057,
   "id": "bottle__contamination__007",
   "true": "contamination",
   "with_rag": true
@@ -655,10 +655,10 @@
    "prompt_tokens": 6230,
    "output_tokens": 412,
    "thinking_tokens": 0,
-   "latency_s": 4.679339708000043,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 4.704053875000682,
+  "wall_s": 0.03837504200055264,
   "id": "bottle__broken_small__006",
   "true": "broken_small",
   "with_rag": true
@@ -729,10 +729,10 @@
    "prompt_tokens": 6304,
    "output_tokens": 461,
    "thinking_tokens": 0,
-   "latency_s": 10.615851209000539,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 10.633303708000312,
+  "wall_s": 0.03269808299955912,
   "id": "bottle__broken_large__002",
   "true": "broken_large",
   "with_rag": true
@@ -803,10 +803,10 @@
    "prompt_tokens": 6299,
    "output_tokens": 460,
    "thinking_tokens": 0,
-   "latency_s": 9.972646000995155,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 9.991408582998702,
+  "wall_s": 0.03295954199711559,
   "id": "bottle__broken_large__009",
   "true": "broken_large",
   "with_rag": true
@@ -876,10 +876,10 @@
    "prompt_tokens": 6254,
    "output_tokens": 428,
    "thinking_tokens": 0,
-   "latency_s": 3.688598249998904,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 3.710043624996615,
+  "wall_s": 0.034586082998430356,
   "id": "bottle__broken_small__013",
   "true": "broken_small",
   "with_rag": true
@@ -950,10 +950,10 @@
    "prompt_tokens": 6315,
    "output_tokens": 478,
    "thinking_tokens": 0,
-   "latency_s": 13.804450458996143,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 13.82334633299979,
+  "wall_s": 0.028630249998968793,
   "id": "bottle__broken_large__010",
   "true": "broken_large",
   "with_rag": true
@@ -1024,10 +1024,10 @@
    "prompt_tokens": 6295,
    "output_tokens": 481,
    "thinking_tokens": 0,
-   "latency_s": 3.80079650100015,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 3.8150182079989463,
+  "wall_s": 0.03741754200018477,
   "id": "bottle__broken_small__008",
   "true": "broken_small",
   "with_rag": true
@@ -1099,10 +1099,10 @@
    "prompt_tokens": 6251,
    "output_tokens": 422,
    "thinking_tokens": 0,
-   "latency_s": 11.9543531240015,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 11.981807291998848,
+  "wall_s": 0.031241000000591157,
   "id": "bottle__broken_small__004",
   "true": "broken_small",
   "with_rag": true
@@ -1174,10 +1174,10 @@
    "prompt_tokens": 6178,
    "output_tokens": 479,
    "thinking_tokens": 0,
-   "latency_s": 4.1851180419980665,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 4.204435208001087,
+  "wall_s": 0.03717516699907719,
   "id": "carpet__hole__009",
   "true": "hole",
   "with_rag": true
@@ -1250,10 +1250,10 @@
    "prompt_tokens": 6205,
    "output_tokens": 425,
    "thinking_tokens": 0,
-   "latency_s": 12.9739327089992,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 12.995363499998348,
+  "wall_s": 0.03799441599767306,
   "id": "carpet__color__000",
   "true": "color",
   "with_rag": true
@@ -1327,10 +1327,10 @@
    "prompt_tokens": 6183,
    "output_tokens": 465,
    "thinking_tokens": 0,
-   "latency_s": 13.39496408299965,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 13.410061291997408,
+  "wall_s": 0.03623899999729474,
   "id": "carpet__hole__014",
   "true": "hole",
   "with_rag": true
@@ -1401,10 +1401,10 @@
    "prompt_tokens": 6202,
    "output_tokens": 408,
    "thinking_tokens": 0,
-   "latency_s": 13.315993791999063,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 13.332483375001175,
+  "wall_s": 0.03790304100039066,
   "id": "carpet__color__006",
   "true": "color",
   "with_rag": true
@@ -1475,10 +1475,10 @@
    "prompt_tokens": 6185,
    "output_tokens": 420,
    "thinking_tokens": 0,
-   "latency_s": 11.714332458996068,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 11.739914666999539,
+  "wall_s": 0.027481666998937726,
   "id": "carpet__metal_contamination__005",
   "true": "metal_contamination",
   "with_rag": true
@@ -1551,10 +1551,10 @@
    "prompt_tokens": 6181,
    "output_tokens": 512,
    "thinking_tokens": 0,
-   "latency_s": 3.7366215830043075,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 3.754200250001304,
+  "wall_s": 0.02904241700161947,
   "id": "carpet__cut__016",
   "true": "cut",
   "with_rag": true
@@ -1626,10 +1626,10 @@
    "prompt_tokens": 6154,
    "output_tokens": 404,
    "thinking_tokens": 0,
-   "latency_s": 13.181145332997403,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 13.200889209001616,
+  "wall_s": 0.027872750000824453,
   "id": "carpet__cut__001",
   "true": "cut",
   "with_rag": true
@@ -1700,10 +1700,10 @@
    "prompt_tokens": 6193,
    "output_tokens": 335,
    "thinking_tokens": 0,
-   "latency_s": 10.273493749999034,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 10.284856416001276,
+  "wall_s": 0.02602320900041377,
   "id": "carpet__metal_contamination__007",
   "true": "metal_contamination",
   "with_rag": true
@@ -1773,10 +1773,10 @@
    "prompt_tokens": 6174,
    "output_tokens": 394,
    "thinking_tokens": 0,
-   "latency_s": 15.48054295899783,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 15.516287917002046,
+  "wall_s": 0.029313374998309882,
   "id": "carpet__thread__014",
   "true": "thread",
   "with_rag": true
@@ -1846,10 +1846,10 @@
    "prompt_tokens": 6186,
    "output_tokens": 371,
    "thinking_tokens": 0,
-   "latency_s": 3.9553010010022263,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 3.9807248340002843,
+  "wall_s": 0.030252583001129096,
   "id": "carpet__cut__004",
   "true": "cut",
   "with_rag": true
@@ -1920,10 +1920,10 @@
    "prompt_tokens": 6210,
    "output_tokens": 363,
    "thinking_tokens": 0,
-   "latency_s": 9.846288834000006,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 9.868617249998351,
+  "wall_s": 0.02422087500235648,
   "id": "carpet__metal_contamination__003",
   "true": "metal_contamination",
   "with_rag": true
@@ -1997,10 +1997,10 @@
    "prompt_tokens": 6191,
    "output_tokens": 451,
    "thinking_tokens": 0,
-   "latency_s": 11.829288707995147,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 11.8553595830017,
+  "wall_s": 0.029178000000683824,
   "id": "carpet__color__017",
   "true": "color",
   "with_rag": true
@@ -2071,10 +2071,10 @@
    "prompt_tokens": 6201,
    "output_tokens": 460,
    "thinking_tokens": 0,
-   "latency_s": 4.655649832999188,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 4.674194167000678,
+  "wall_s": 0.030946167000365676,
   "id": "carpet__hole__010",
   "true": "hole",
   "with_rag": true
@@ -2148,10 +2148,10 @@
    "prompt_tokens": 6211,
    "output_tokens": 378,
    "thinking_tokens": 0,
-   "latency_s": 13.571913959000085,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 13.586637208998582,
+  "wall_s": 0.02488170899960096,
   "id": "carpet__color__007",
   "true": "color",
   "with_rag": true
@@ -2223,10 +2223,10 @@
    "prompt_tokens": 6181,
    "output_tokens": 450,
    "thinking_tokens": 0,
-   "latency_s": 12.427967916999478,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 12.448326957997779,
+  "wall_s": 0.030826874997728737,
   "id": "carpet__hole__008",
   "true": "hole",
   "with_rag": true
@@ -2296,10 +2296,10 @@
    "prompt_tokens": 6113,
    "output_tokens": 379,
    "thinking_tokens": 0,
-   "latency_s": 4.163614458004304,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 4.189838459002203,
+  "wall_s": 0.029321417001483496,
   "id": "grid__bent__002",
   "true": "bent",
   "with_rag": true
@@ -2371,10 +2371,10 @@
    "prompt_tokens": 6092,
    "output_tokens": 456,
    "thinking_tokens": 0,
-   "latency_s": 5.410913624000386,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 5.4322767079975165,
+  "wall_s": 0.023220041999593377,
   "id": "grid__broken__006",
   "true": "broken",
   "with_rag": true
@@ -2444,10 +2444,10 @@
    "prompt_tokens": 6105,
    "output_tokens": 365,
    "thinking_tokens": 0,
-   "latency_s": 5.044896833001985,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 5.0590652499995485,
+  "wall_s": 0.028458542001317255,
   "id": "grid__bent__006",
   "true": "bent",
   "with_rag": true
@@ -2519,10 +2519,10 @@
    "prompt_tokens": 6066,
    "output_tokens": 415,
    "thinking_tokens": 0,
-   "latency_s": 11.94465991600373,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 11.965636707998783,
+  "wall_s": 0.02132625000012922,
   "id": "grid__broken__004",
   "true": "broken",
   "with_rag": true
@@ -2592,10 +2592,10 @@
    "prompt_tokens": 6017,
    "output_tokens": 381,
    "thinking_tokens": 0,
-   "latency_s": 15.942809751002642,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 15.970005333998415,
+  "wall_s": 0.02617074999943725,
   "id": "grid__bent__008",
   "true": "bent",
   "with_rag": true
@@ -2665,10 +2665,10 @@
    "prompt_tokens": 6087,
    "output_tokens": 424,
    "thinking_tokens": 0,
-   "latency_s": 3.3220731250003155,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 3.3378645830016467,
+  "wall_s": 0.023605499998666346,
   "id": "grid__bent__003",
   "true": "bent",
   "with_rag": true
@@ -2740,10 +2740,10 @@
    "prompt_tokens": 6058,
    "output_tokens": 425,
    "thinking_tokens": 0,
-   "latency_s": 16.94898141700105,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 16.967440042000817,
+  "wall_s": 0.02306312500149943,
   "id": "grid__bent__004",
   "true": "bent",
   "with_rag": true
@@ -2814,10 +2814,10 @@
    "prompt_tokens": 6047,
    "output_tokens": 341,
    "thinking_tokens": 0,
-   "latency_s": 9.091742165997857,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 9.1094086660014,
+  "wall_s": 0.01831879199744435,
   "id": "grid__thread__003",
   "true": "thread",
   "with_rag": true
@@ -2889,10 +2889,10 @@
    "prompt_tokens": 6084,
    "output_tokens": 335,
    "thinking_tokens": 0,
-   "latency_s": 11.541851499998302,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 11.563272792001953,
+  "wall_s": 0.022834499999589752,
   "id": "grid__metal_contamination__009",
   "true": "metal_contamination",
   "with_rag": true
@@ -2964,10 +2964,10 @@
    "prompt_tokens": 6035,
    "output_tokens": 410,
    "thinking_tokens": 0,
-   "latency_s": 15.476442209001107,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 15.49266279099902,
+  "wall_s": 0.023148042000684654,
   "id": "grid__broken__008",
   "true": "broken",
   "with_rag": true
@@ -3039,10 +3039,10 @@
    "prompt_tokens": 6073,
    "output_tokens": 388,
    "thinking_tokens": 0,
-   "latency_s": 13.826567416999751,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 13.843376957996952,
+  "wall_s": 0.02980366699921433,
   "id": "grid__broken__000",
   "true": "broken",
   "with_rag": true
@@ -3112,10 +3112,10 @@
    "prompt_tokens": 6066,
    "output_tokens": 382,
    "thinking_tokens": 0,
-   "latency_s": 4.908943292000913,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 4.922453582999879,
+  "wall_s": 0.030407334001210984,
   "id": "grid__glue__005",
   "true": "glue",
   "with_rag": true
@@ -3183,10 +3183,10 @@
    "prompt_tokens": 6027,
    "output_tokens": 372,
    "thinking_tokens": 0,
-   "latency_s": 4.107766334000189,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 4.125297041999147,
+  "wall_s": 0.031158082998445025,
   "id": "grid__bent__001",
   "true": "bent",
   "with_rag": true
@@ -3256,10 +3256,10 @@
    "prompt_tokens": 6086,
    "output_tokens": 412,
    "thinking_tokens": 0,
-   "latency_s": 14.77774720900561,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 14.79440141699888,
+  "wall_s": 0.033588291000342,
   "id": "grid__metal_contamination__005",
   "true": "metal_contamination",
   "with_rag": true
@@ -3330,10 +3330,10 @@
    "prompt_tokens": 6039,
    "output_tokens": 383,
    "thinking_tokens": 0,
-   "latency_s": 15.750628916997812,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 15.774079292001261,
+  "wall_s": 0.0343623340013437,
   "id": "grid__metal_contamination__000",
   "true": "metal_contamination",
   "with_rag": true
@@ -3403,10 +3403,10 @@
    "prompt_tokens": 6036,
    "output_tokens": 362,
    "thinking_tokens": 0,
-   "latency_s": 15.055783499996323,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 15.06611991599857,
+  "wall_s": 0.029557792000559857,
   "id": "screw__thread_top__005",
   "true": "thread_top",
   "with_rag": true
@@ -3480,10 +3480,10 @@
    "prompt_tokens": 6029,
    "output_tokens": 480,
    "thinking_tokens": 0,
-   "latency_s": 13.376066415999958,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 13.402464499999041,
+  "wall_s": 0.02961608400073601,
   "id": "screw__thread_side__018",
   "true": "thread_side",
   "with_rag": true
@@ -3555,10 +3555,10 @@
    "prompt_tokens": 6055,
    "output_tokens": 382,
    "thinking_tokens": 0,
-   "latency_s": 13.82175358299719,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 13.832518957999127,
+  "wall_s": 0.024294875001942273,
   "id": "screw__thread_top__001",
   "true": "thread_top",
   "with_rag": true
@@ -3626,10 +3626,10 @@
    "prompt_tokens": 6009,
    "output_tokens": 367,
    "thinking_tokens": 0,
-   "latency_s": 13.490689040998404,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 13.506489041999885,
+  "wall_s": 0.023021666002023267,
   "id": "screw__thread_top__012",
   "true": "thread_top",
   "with_rag": true
@@ -3701,10 +3701,10 @@
    "prompt_tokens": 6074,
    "output_tokens": 397,
    "thinking_tokens": 0,
-   "latency_s": 4.867994749001809,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 4.8907506659998035,
+  "wall_s": 0.022314167003059993,
   "id": "screw__scratch_head__012",
   "true": "scratch_head",
   "with_rag": true
@@ -3774,10 +3774,10 @@
    "prompt_tokens": 6042,
    "output_tokens": 319,
    "thinking_tokens": 0,
-   "latency_s": 14.538483500997245,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 14.561896291997982,
+  "wall_s": 0.023132458998588845,
   "id": "screw__scratch_neck__010",
   "true": "scratch_neck",
   "with_rag": true
@@ -3847,10 +3847,10 @@
    "prompt_tokens": 6046,
    "output_tokens": 360,
    "thinking_tokens": 0,
-   "latency_s": 14.872273375000077,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 14.887176833999547,
+  "wall_s": 0.022761291002098005,
   "id": "screw__manipulated_front__001",
   "true": "manipulated_front",
   "with_rag": true
@@ -3917,10 +3917,10 @@
    "prompt_tokens": 6009,
    "output_tokens": 314,
    "thinking_tokens": 0,
-   "latency_s": 16.814101833002496,
-   "cached_calls": 0
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 17.006517124998936,
+  "wall_s": 0.02145241700054612,
   "id": "screw__thread_top__003",
   "true": "thread_top",
   "with_rag": true
@@ -3990,10 +3990,10 @@
    "prompt_tokens": 6035,
    "output_tokens": 364,
    "thinking_tokens": 0,
-   "latency_s": 13.37526512399927,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 13.389702791002492,
+  "wall_s": 0.021242625000013504,
   "id": "screw__manipulated_front__008",
   "true": "manipulated_front",
   "with_rag": true
@@ -4063,10 +4063,10 @@
    "prompt_tokens": 6043,
    "output_tokens": 377,
    "thinking_tokens": 0,
-   "latency_s": 4.763958998999442,
-   "cached_calls": 0
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 4.7805522909984575,
+  "wall_s": 0.023531582999567036,
   "id": "screw__thread_side__000",
   "true": "thread_side",
   "with_rag": true
@@ -4137,10 +4137,10 @@
    "prompt_tokens": 6072,
    "output_tokens": 338,
    "thinking_tokens": 0,
-   "latency_s": 15.644853876001434,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 15.659788665998349,
+  "wall_s": 0.02198783299900242,
   "id": "screw__scratch_head__016",
   "true": "scratch_head",
   "with_rag": true
@@ -4210,10 +4210,10 @@
    "prompt_tokens": 6026,
    "output_tokens": 390,
    "thinking_tokens": 0,
-   "latency_s": 14.020359166999697,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 14.038676875003148,
+  "wall_s": 0.021801916998811066,
   "id": "screw__thread_top__018",
   "true": "thread_top",
   "with_rag": true
@@ -4284,10 +4284,10 @@
    "prompt_tokens": 6060,
    "output_tokens": 413,
    "thinking_tokens": 0,
-   "latency_s": 6.753490499999316,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 6.765047875000164,
+  "wall_s": 0.02318941699923016,
   "id": "screw__scratch_head__008",
   "true": "scratch_head",
   "with_rag": true
@@ -4360,10 +4360,10 @@
    "prompt_tokens": 6049,
    "output_tokens": 400,
    "thinking_tokens": 0,
-   "latency_s": 13.830399998998473,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 13.84426708400133,
+  "wall_s": 0.02482554200105369,
   "id": "screw__manipulated_front__022",
   "true": "manipulated_front",
   "with_rag": true
@@ -4433,10 +4433,10 @@
    "prompt_tokens": 6053,
    "output_tokens": 427,
    "thinking_tokens": 0,
-   "latency_s": 4.822154583001975,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 4.836565207999229,
+  "wall_s": 0.027485749997140374,
   "id": "screw__scratch_neck__000",
   "true": "scratch_neck",
   "with_rag": true
@@ -4504,10 +4504,10 @@
    "prompt_tokens": 5261,
    "output_tokens": 324,
    "thinking_tokens": 0,
-   "latency_s": 4.913597082995693,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 4.9276448330019775,
+  "wall_s": 0.024931542000558693,
   "id": "bottle__contamination__014",
   "true": "contamination",
   "with_rag": false
@@ -4576,10 +4576,10 @@
    "prompt_tokens": 5287,
    "output_tokens": 383,
    "thinking_tokens": 0,
-   "latency_s": 3.545802584001649,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 3.558425666997209,
+  "wall_s": 0.028024000002915272,
   "id": "bottle__broken_small__012",
   "true": "broken_small",
   "with_rag": false
@@ -4647,10 +4647,10 @@
    "prompt_tokens": 5284,
    "output_tokens": 347,
    "thinking_tokens": 0,
-   "latency_s": 13.575973041999532,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 13.59375208399797,
+  "wall_s": 0.027813791999506066,
   "id": "bottle__contamination__006",
   "true": "contamination",
   "with_rag": false
@@ -4717,10 +4717,10 @@
    "prompt_tokens": 5263,
    "output_tokens": 380,
    "thinking_tokens": 0,
-   "latency_s": 5.6992237490012485,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 5.710558457998559,
+  "wall_s": 0.028649916999711422,
   "id": "bottle__broken_small__014",
   "true": "broken_small",
   "with_rag": false
@@ -4790,10 +4790,10 @@
    "prompt_tokens": 5277,
    "output_tokens": 360,
    "thinking_tokens": 0,
-   "latency_s": 15.43590345800476,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 15.44850787500036,
+  "wall_s": 0.028446833999623777,
   "id": "bottle__broken_large__017",
   "true": "broken_large",
   "with_rag": false
@@ -4862,10 +4862,10 @@
    "prompt_tokens": 5281,
    "output_tokens": 324,
    "thinking_tokens": 0,
-   "latency_s": 18.448127583003952,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 18.463676999999734,
+  "wall_s": 0.02810358400165569,
   "id": "bottle__broken_large__019",
   "true": "broken_large",
   "with_rag": false
@@ -4935,10 +4935,10 @@
    "prompt_tokens": 5280,
    "output_tokens": 460,
    "thinking_tokens": 0,
-   "latency_s": 5.416431000001467,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 5.441449040998123,
+  "wall_s": 0.03362750000087544,
   "id": "bottle__contamination__016",
   "true": "contamination",
   "with_rag": false
@@ -5006,10 +5006,10 @@
    "prompt_tokens": 5254,
    "output_tokens": 277,
    "thinking_tokens": 0,
-   "latency_s": 11.71101295799599,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 11.722271916001773,
+  "wall_s": 0.026077333001012448,
   "id": "bottle__contamination__007",
   "true": "contamination",
   "with_rag": false
@@ -5077,10 +5077,10 @@
    "prompt_tokens": 5269,
    "output_tokens": 323,
    "thinking_tokens": 0,
-   "latency_s": 14.05057270800171,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 14.063851124999928,
+  "wall_s": 0.028984624997974606,
   "id": "bottle__broken_small__006",
   "true": "broken_small",
   "with_rag": false
@@ -5147,10 +5147,10 @@
    "prompt_tokens": 5301,
    "output_tokens": 334,
    "thinking_tokens": 0,
-   "latency_s": 3.7864720829966245,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 3.8001820829995268,
+  "wall_s": 0.029073959001834737,
   "id": "bottle__broken_large__002",
   "true": "broken_large",
   "with_rag": false
@@ -5219,10 +5219,10 @@
    "prompt_tokens": 5291,
    "output_tokens": 295,
    "thinking_tokens": 0,
-   "latency_s": 20.68577458299842,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 20.698719041000004,
+  "wall_s": 0.02826029199786717,
   "id": "bottle__broken_large__009",
   "true": "broken_large",
   "with_rag": false
@@ -5288,10 +5288,10 @@
    "prompt_tokens": 5280,
    "output_tokens": 322,
    "thinking_tokens": 0,
-   "latency_s": 11.780804498997895,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 11.791941958999814,
+  "wall_s": 0.024904874997446314,
   "id": "bottle__broken_small__013",
   "true": "broken_small",
   "with_rag": false
@@ -5359,10 +5359,10 @@
    "prompt_tokens": 5276,
    "output_tokens": 300,
    "thinking_tokens": 0,
-   "latency_s": 16.376364209001622,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 16.391127165999933,
+  "wall_s": 0.030495874998450745,
   "id": "bottle__broken_large__010",
   "true": "broken_large",
   "with_rag": false
@@ -5428,10 +5428,10 @@
    "prompt_tokens": 5294,
    "output_tokens": 302,
    "thinking_tokens": 0,
-   "latency_s": 9.800410333002219,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 9.813081958000112,
+  "wall_s": 0.02736962500057416,
   "id": "bottle__broken_small__008",
   "true": "broken_small",
   "with_rag": false
@@ -5497,10 +5497,10 @@
    "prompt_tokens": 5269,
    "output_tokens": 318,
    "thinking_tokens": 0,
-   "latency_s": 5.964034458000242,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 5.973036791998311,
+  "wall_s": 0.03157695799745852,
   "id": "bottle__broken_small__004",
   "true": "broken_small",
   "with_rag": false
@@ -5568,10 +5568,10 @@
    "prompt_tokens": 5323,
    "output_tokens": 312,
    "thinking_tokens": 0,
-   "latency_s": 15.235384999999951,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 15.241816749999998,
+  "wall_s": 0.024355458001082297,
   "id": "carpet__hole__009",
   "true": "hole",
   "with_rag": false
@@ -5639,10 +5639,10 @@
    "prompt_tokens": 5314,
    "output_tokens": 398,
    "thinking_tokens": 0,
-   "latency_s": 3.893398915995931,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 3.899158999996871,
+  "wall_s": 0.025594834001822164,
   "id": "carpet__color__000",
   "true": "color",
   "with_rag": false
@@ -5709,10 +5709,10 @@
    "prompt_tokens": 5317,
    "output_tokens": 302,
    "thinking_tokens": 0,
-   "latency_s": 5.467331916996045,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 5.473861250000482,
+  "wall_s": 0.028894667000713525,
   "id": "carpet__hole__014",
   "true": "hole",
   "with_rag": false
@@ -5780,10 +5780,10 @@
    "prompt_tokens": 5318,
    "output_tokens": 268,
    "thinking_tokens": 0,
-   "latency_s": 15.624568749997707,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 15.634704708001664,
+  "wall_s": 0.02600325000094017,
   "id": "carpet__color__006",
   "true": "color",
   "with_rag": false
@@ -5850,10 +5850,10 @@
    "prompt_tokens": 5304,
    "output_tokens": 330,
    "thinking_tokens": 0,
-   "latency_s": 4.064722543003882,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 4.080600208002579,
+  "wall_s": 0.02813774999958696,
   "id": "carpet__metal_contamination__005",
   "true": "metal_contamination",
   "with_rag": false
@@ -5921,10 +5921,10 @@
    "prompt_tokens": 5323,
    "output_tokens": 306,
    "thinking_tokens": 0,
-   "latency_s": 12.518568333001895,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 12.544639374998951,
+  "wall_s": 0.030773791997489752,
   "id": "carpet__cut__016",
   "true": "cut",
   "with_rag": false
@@ -5992,10 +5992,10 @@
    "prompt_tokens": 5296,
    "output_tokens": 269,
    "thinking_tokens": 0,
-   "latency_s": 10.093484167002316,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 10.108199041998887,
+  "wall_s": 0.030205417002434842,
   "id": "carpet__cut__001",
   "true": "cut",
   "with_rag": false
@@ -6064,10 +6064,10 @@
    "prompt_tokens": 5318,
    "output_tokens": 364,
    "thinking_tokens": 0,
-   "latency_s": 16.95496795800136,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 16.97290625000096,
+  "wall_s": 0.025133750001259614,
   "id": "carpet__metal_contamination__007",
   "true": "metal_contamination",
   "with_rag": false
@@ -6133,10 +6133,10 @@
    "prompt_tokens": 5320,
    "output_tokens": 332,
    "thinking_tokens": 0,
-   "latency_s": 3.4350246250032797,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 3.446899624999787,
+  "wall_s": 0.02760058399871923,
   "id": "carpet__thread__014",
   "true": "thread",
   "with_rag": false
@@ -6202,10 +6202,10 @@
    "prompt_tokens": 5329,
    "output_tokens": 306,
    "thinking_tokens": 0,
-   "latency_s": 3.8395664160016167,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 3.857154082998022,
+  "wall_s": 0.027950540999881923,
   "id": "carpet__cut__004",
   "true": "cut",
   "with_rag": false
@@ -6270,10 +6270,10 @@
    "prompt_tokens": 5337,
    "output_tokens": 328,
    "thinking_tokens": 0,
-   "latency_s": 4.500845458002004,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 4.514586458000849,
+  "wall_s": 0.02405991599880508,
   "id": "carpet__metal_contamination__003",
   "true": "metal_contamination",
   "with_rag": false
@@ -6340,10 +6340,10 @@
    "prompt_tokens": 5311,
    "output_tokens": 322,
    "thinking_tokens": 0,
-   "latency_s": 3.6368334170037997,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 3.652876208001544,
+  "wall_s": 0.021753458997409325,
   "id": "carpet__color__017",
   "true": "color",
   "with_rag": false
@@ -6411,10 +6411,10 @@
    "prompt_tokens": 5306,
    "output_tokens": 313,
    "thinking_tokens": 0,
-   "latency_s": 15.340023501004907,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 15.357871917000011,
+  "wall_s": 0.02857666699856054,
   "id": "carpet__hole__010",
   "true": "hole",
   "with_rag": false
@@ -6482,10 +6482,10 @@
    "prompt_tokens": 5330,
    "output_tokens": 318,
    "thinking_tokens": 0,
-   "latency_s": 9.906799082997168,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 9.922297790999437,
+  "wall_s": 0.028983667001739377,
   "id": "carpet__color__007",
   "true": "color",
   "with_rag": false
@@ -6551,10 +6551,10 @@
    "prompt_tokens": 5317,
    "output_tokens": 351,
    "thinking_tokens": 0,
-   "latency_s": 11.958294875003048,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 11.972536624998611,
+  "wall_s": 0.02862325000023702,
   "id": "carpet__hole__008",
   "true": "hole",
   "with_rag": false
@@ -6622,10 +6622,10 @@
    "prompt_tokens": 5349,
    "output_tokens": 420,
    "thinking_tokens": 0,
-   "latency_s": 3.458013834002486,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 3.475210500000685,
+  "wall_s": 0.02812633299981826,
   "id": "grid__bent__002",
   "true": "bent",
   "with_rag": false
@@ -6694,10 +6694,10 @@
    "prompt_tokens": 5348,
    "output_tokens": 398,
    "thinking_tokens": 0,
-   "latency_s": 13.466360374997748,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 13.47757449999699,
+  "wall_s": 0.030536665999534307,
   "id": "grid__broken__006",
   "true": "broken",
   "with_rag": false
@@ -6765,10 +6765,10 @@
    "prompt_tokens": 5328,
    "output_tokens": 361,
    "thinking_tokens": 0,
-   "latency_s": 3.746361875997536,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 3.7575176669997745,
+  "wall_s": 0.0251213329975144,
   "id": "grid__bent__006",
   "true": "bent",
   "with_rag": false
@@ -6835,10 +6835,10 @@
    "prompt_tokens": 5305,
    "output_tokens": 319,
    "thinking_tokens": 0,
-   "latency_s": 10.262072332996468,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 10.275999666999269,
+  "wall_s": 0.02727954199872329,
   "id": "grid__broken__004",
   "true": "broken",
   "with_rag": false
@@ -6906,10 +6906,10 @@
    "prompt_tokens": 5326,
    "output_tokens": 359,
    "thinking_tokens": 0,
-   "latency_s": 3.5215395419982087,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 3.536341833001643,
+  "wall_s": 0.02580583300004946,
   "id": "grid__bent__008",
   "true": "bent",
   "with_rag": false
@@ -6977,10 +6977,10 @@
    "prompt_tokens": 5327,
    "output_tokens": 297,
    "thinking_tokens": 0,
-   "latency_s": 13.04927116700128,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 13.06335562499953,
+  "wall_s": 0.022265750001679407,
   "id": "grid__bent__003",
   "true": "bent",
   "with_rag": false
@@ -7049,10 +7049,10 @@
    "prompt_tokens": 5308,
    "output_tokens": 330,
    "thinking_tokens": 0,
-   "latency_s": 13.140088832999027,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 13.160149084000295,
+  "wall_s": 0.027739624998503132,
   "id": "grid__bent__004",
   "true": "bent",
   "with_rag": false
@@ -7118,10 +7118,10 @@
    "prompt_tokens": 5322,
    "output_tokens": 323,
    "thinking_tokens": 0,
-   "latency_s": 4.211785915995279,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 4.222846332999325,
+  "wall_s": 0.023725708000711165,
   "id": "grid__thread__003",
   "true": "thread",
   "with_rag": false
@@ -7189,10 +7189,10 @@
    "prompt_tokens": 5327,
    "output_tokens": 375,
    "thinking_tokens": 0,
-   "latency_s": 4.6223900000004505,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 4.636743667000701,
+  "wall_s": 0.022693375001836102,
   "id": "grid__metal_contamination__009",
   "true": "metal_contamination",
   "with_rag": false
@@ -7261,10 +7261,10 @@
    "prompt_tokens": 5339,
    "output_tokens": 335,
    "thinking_tokens": 0,
-   "latency_s": 13.42097912600002,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 13.437118249999912,
+  "wall_s": 0.024606582999695092,
   "id": "grid__broken__008",
   "true": "broken",
   "with_rag": false
@@ -7333,10 +7333,10 @@
    "prompt_tokens": 5324,
    "output_tokens": 335,
    "thinking_tokens": 0,
-   "latency_s": 12.279445248997945,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 12.294951416999538,
+  "wall_s": 0.029470583001966588,
   "id": "grid__broken__000",
   "true": "broken",
   "with_rag": false
@@ -7402,10 +7402,10 @@
    "prompt_tokens": 5318,
    "output_tokens": 301,
    "thinking_tokens": 0,
-   "latency_s": 3.3568678330011608,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 3.366563250001491,
+  "wall_s": 0.030360042001120746,
   "id": "grid__glue__005",
   "true": "glue",
   "with_rag": false
@@ -7472,10 +7472,10 @@
    "prompt_tokens": 5327,
    "output_tokens": 344,
    "thinking_tokens": 0,
-   "latency_s": 3.6218785000019125,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 3.635089291998156,
+  "wall_s": 0.02915387499888311,
   "id": "grid__bent__001",
   "true": "bent",
   "with_rag": false
@@ -7540,10 +7540,10 @@
    "prompt_tokens": 5315,
    "output_tokens": 274,
    "thinking_tokens": 0,
-   "latency_s": 10.501551624998683,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 10.51493920899884,
+  "wall_s": 0.024820667000312824,
   "id": "grid__metal_contamination__005",
   "true": "metal_contamination",
   "with_rag": false
@@ -7609,10 +7609,10 @@
    "prompt_tokens": 5332,
    "output_tokens": 328,
    "thinking_tokens": 0,
-   "latency_s": 10.060417833999963,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 10.077954708998732,
+  "wall_s": 0.024693082999874605,
   "id": "grid__metal_contamination__000",
   "true": "metal_contamination",
   "with_rag": false
@@ -7678,10 +7678,10 @@
    "prompt_tokens": 5318,
    "output_tokens": 380,
    "thinking_tokens": 0,
-   "latency_s": 10.212362541999028,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 10.225323040998774,
+  "wall_s": 0.024543249997805106,
   "id": "screw__thread_top__005",
   "true": "thread_top",
   "with_rag": false
@@ -7750,10 +7750,10 @@
    "prompt_tokens": 5310,
    "output_tokens": 355,
    "thinking_tokens": 0,
-   "latency_s": 12.368465206996916,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 12.376548666998133,
+  "wall_s": 0.02357616699737264,
   "id": "screw__thread_side__018",
   "true": "thread_side",
   "with_rag": false
@@ -7820,10 +7820,10 @@
    "prompt_tokens": 5311,
    "output_tokens": 278,
    "thinking_tokens": 0,
-   "latency_s": 15.21322508299636,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 15.22973487499985,
+  "wall_s": 0.02596958399954019,
   "id": "screw__thread_top__001",
   "true": "thread_top",
   "with_rag": false
@@ -7892,10 +7892,10 @@
    "prompt_tokens": 5316,
    "output_tokens": 307,
    "thinking_tokens": 0,
-   "latency_s": 10.698065541997494,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 10.711275542002113,
+  "wall_s": 0.025016166000568774,
   "id": "screw__thread_top__012",
   "true": "thread_top",
   "with_rag": false
@@ -7963,10 +7963,10 @@
    "prompt_tokens": 5327,
    "output_tokens": 360,
    "thinking_tokens": 0,
-   "latency_s": 4.0650667910013,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 4.081398665999586,
+  "wall_s": 0.029003167001064867,
   "id": "screw__scratch_head__012",
   "true": "scratch_head",
   "with_rag": false
@@ -8034,10 +8034,10 @@
    "prompt_tokens": 5321,
    "output_tokens": 305,
    "thinking_tokens": 0,
-   "latency_s": 14.239630666997982,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 14.256028625000909,
+  "wall_s": 0.02723208300085389,
   "id": "screw__scratch_neck__010",
   "true": "scratch_neck",
   "with_rag": false
@@ -8105,10 +8105,10 @@
    "prompt_tokens": 5304,
    "output_tokens": 327,
    "thinking_tokens": 0,
-   "latency_s": 12.115267041997868,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 12.122714666998945,
+  "wall_s": 0.02210854200166068,
   "id": "screw__manipulated_front__001",
   "true": "manipulated_front",
   "with_rag": false
@@ -8176,10 +8176,10 @@
    "prompt_tokens": 5315,
    "output_tokens": 388,
    "thinking_tokens": 0,
-   "latency_s": 4.449976208004955,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 4.461552332999418,
+  "wall_s": 0.03088591599953361,
   "id": "screw__thread_top__003",
   "true": "thread_top",
   "with_rag": false
@@ -8248,10 +8248,10 @@
    "prompt_tokens": 5312,
    "output_tokens": 302,
    "thinking_tokens": 0,
-   "latency_s": 15.563224166999134,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 15.572303875000216,
+  "wall_s": 0.032622541999444366,
   "id": "screw__manipulated_front__008",
   "true": "manipulated_front",
   "with_rag": false
@@ -8318,10 +8318,10 @@
    "prompt_tokens": 5292,
    "output_tokens": 308,
    "thinking_tokens": 0,
-   "latency_s": 11.820967915999063,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 11.834681791002367,
+  "wall_s": 0.025391582999873208,
   "id": "screw__thread_side__000",
   "true": "thread_side",
   "with_rag": false
@@ -8390,10 +8390,10 @@
    "prompt_tokens": 5312,
    "output_tokens": 335,
    "thinking_tokens": 0,
-   "latency_s": 4.846704083996883,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 4.856205083000532,
+  "wall_s": 0.028667208000115352,
   "id": "screw__scratch_head__016",
   "true": "scratch_head",
   "with_rag": false
@@ -8462,10 +8462,10 @@
    "prompt_tokens": 5330,
    "output_tokens": 338,
    "thinking_tokens": 0,
-   "latency_s": 4.272294457998214,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 4.284394292000798,
+  "wall_s": 0.025770958000066457,
   "id": "screw__thread_top__018",
   "true": "thread_top",
   "with_rag": false
@@ -8533,10 +8533,10 @@
    "prompt_tokens": 5302,
    "output_tokens": 296,
    "thinking_tokens": 0,
-   "latency_s": 10.805918124002346,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 10.816813583001931,
+  "wall_s": 0.027044292000937276,
   "id": "screw__scratch_head__008",
   "true": "scratch_head",
   "with_rag": false
@@ -8604,10 +8604,10 @@
    "prompt_tokens": 5297,
    "output_tokens": 293,
    "thinking_tokens": 0,
-   "latency_s": 12.663872374996572,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 12.673216958999546,
+  "wall_s": 0.01588724999965052,
   "id": "screw__manipulated_front__022",
   "true": "manipulated_front",
   "with_rag": false
@@ -8674,10 +8674,10 @@
    "prompt_tokens": 5302,
    "output_tokens": 328,
    "thinking_tokens": 0,
-   "latency_s": 3.1623477089997323,
-   "cached_calls": 1
+   "latency_s": 0.0,
+   "cached_calls": 3
   },
-  "wall_s": 3.175922583999636,
+  "wall_s": 0.014195415998983663,
   "id": "screw__scratch_neck__000",
   "true": "scratch_neck",
   "with_rag": false

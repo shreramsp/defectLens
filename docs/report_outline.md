@@ -133,7 +133,7 @@ Figures: `results/figures/03_evaluate/` and `results/figures/05_agent_eval/`.
     - retrieval hit@1/@3: `retrieval_hit_rate.png`;
     - RAG ablation: `e2e_rag_ablation.png`;
     - judge mismatched-report test: accuracy 4.3 → 2.35 on 20 swapped pairs (drops for 20/20);
-    - judge–human agreement table on 30 hand-scored reports: ⟨…⟩;
+    - judge–human agreement table on 15 hand-scored reports: ⟨…⟩;
     - RAG ablation: same defect-type correctness (72%, set by the describe step), but correct guide cited 72% vs. 0%, 4.05 vs. 2.9 actions, judge actionability 4.0 vs. 3.7 (accuracy 4.22 vs. 4.30: discuss);
     - false alarms: the describe agent answered "none" for 3 of 4 detector false alarms;
     - tokens and latency per report: ~6,500 tokens, ~11 s API time (judge ~9 s).

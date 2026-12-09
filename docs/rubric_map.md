@@ -79,6 +79,6 @@ Figures in [`results/figures/03_evaluate/`](../results/figures/03_evaluate/) unl
 
 ## Remaining team actions
 
-1. Hand-score the 30 reports (`results/agent_eval/hand_scoring.html` → `human_scores.csv`); Claude then re-runs the agreement cell and fills κ into the README, deck and report outline.
+1. Hand-score the 15 reports (`results/agent_eval/hand_scoring.html` → `human_scores.csv`); Claude then re-runs the agreement cell and fills κ into the README, deck and report outline.
 2. Record the video using [`video_run_of_show.md`](video_run_of_show.md), upload it, and put the link in the README.
 3. Write the report prose from the outline.

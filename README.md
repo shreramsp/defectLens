@@ -95,7 +95,7 @@ Every figure is in [`results/figures/03_evaluate/`](results/figures/03_evaluate/
 | Reports citing the correct guide | 72% with RAG vs. 0% without |
 | Recommended actions per report | 4.05 with RAG vs. 2.9 without; judge actionability 4.0 vs. 3.7 |
 | Judge sanity test: report paired with the wrong photo | accuracy score drops for **20 of 20** (4.3 → 2.35 / 5) |
-| Judge vs. human scores (30 reports) | ⟨weighted κ and Spearman ρ, after hand scoring⟩ |
+| Judge vs. human scores (15 reports) | ⟨weighted κ and Spearman ρ, after hand scoring⟩ |
 | Tokens per full report (3 model calls) | ~6,500; API latency ~11 s (judge ~9 s) |
 
 Details: [`notebooks/05_agent_eval.ipynb`](notebooks/05_agent_eval.ipynb) and [`results/agent_eval/`](results/agent_eval/).

@@ -51,7 +51,7 @@ DefectLens inspects factory product photos. Two anomaly detectors (**PatchCore**
 
 ## Current phase
 **Phases 0–8 built (9 Dec 2026).** All training, evaluation, agents, demo, cloud pipeline and docs are done and pushed. Open team actions:
-1. Hand-score 30 reports → `results/agent_eval/human_scores.csv`, then re-run the agreement cell of notebook 05 and fill κ into the README, the deck (`results/agent_eval/summary.json` key), the report outline and the notebook 05 Findings.
+1. Hand-score 15 reports → `results/agent_eval/human_scores.csv`, then re-run the agreement cell of notebook 05 and fill κ into the README, the deck (`results/agent_eval/summary.json` key), the report outline and the notebook 05 Findings.
 2. Record the video (`docs/video_run_of_show.md`) and add the link.
 3. The team writes the report prose from `docs/report_outline.md`.
 

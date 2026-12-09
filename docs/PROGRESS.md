@@ -34,7 +34,7 @@ Dated log of what was done and what came out of it. Newest entries at the top.
 | Judge mismatch test | score drops for 20/20 swapped pairs (4.3 → 2.35) |
 | False alarms | "none" for 3/4 detector false alarms |
 
-- 30-report hand-scoring page generated; waiting on the team's scores.
+- 15-report hand-scoring page generated; waiting on the team's scores.
 
 **Demo.**
 - Hugging Face Spaces now requires a paid plan for Gradio apps (HTTP 402).
