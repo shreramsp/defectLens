@@ -1,6 +1,6 @@
 # Video run-of-show (target 12–13 minutes, hard limits 10–15)
 
-**Format:** about 8.5 minutes over the slides ([`deliverables/DefectLens_slides.pptx`](../deliverables/DefectLens_slides.pptx)), including two Databricks screenshots, plus about 3.5 minutes of product demo and 1 minute of wrap-up.
+**Format:** the story goes from the big picture to the details: the problem, then how the whole system fits together with its tools, then each part (data, detectors, results, cloud pipeline, MLOps, agents, their evaluation), the key decisions and alternatives, the recorded demo, and the wrap-up. About 9 minutes of slides ([`deliverables/DefectLens_slides.pptx`](../deliverables/DefectLens_slides.pptx), 17 slides, including two Databricks screenshots), 3.5 minutes of demo and 1 minute of wrap-up.
 
 **Narration:** Shreram and Sankalp each read their own parts from the script in [`media/narration/README.md`](../media/narration/README.md), one audio file per part. The script is finalised after the demo is recorded, so the demo narration matches it.
 
@@ -8,25 +8,29 @@
 
 ## Timeline
 
-| Time | Slide(s) | Who | Content | Rubric item covered |
-|---|---|---|---|---|
-| 0:00–0:15 | 1 Title | Shreram | Who we are, what DefectLens does, who presents what | All members present |
-| 0:15–0:50 | 2 Problem → approach | Shreram | Why inspection is hard; anomaly detection plus agents; the 4 steps | Purpose |
-| 0:50–1:20 | 3 Data | Shreram | MVTec AD, 4 categories, 18 defect types, 1,073 / 212 / 226 | Data |
-| 1:20–1:50 | 4 Split + augmentation | Shreram | Leak-free validation split; why no augmentation | Split and augmentation principles |
-| 1:50–2:35 | 5 Two detectors | Shreram | PatchCore vs. EfficientAD; losses; why PatchCore has none | Alternatives explored; parameter choices |
-| 2:35–3:05 | 6 Tuning | Shreram | Sweep A–E on screw, validation only; the 6k vs. 70k trade-off | How we tuned |
-| 3:05–3:50 | 7 Results | Shreram | 0.985 vs. 0.965; paper comparison; size trade-off | Core metrics, evaluation |
-| 3:50–4:20 | 8 Failure cases | Shreram | Tiny defects, normal-looking defects, screw poses | Visualization, failure modes |
-| 4:20–5:05 | 9 Databricks | Shreram | 3-task job, quality gate, registry; the repair-run story | Cloud production pipeline, deployment |
-| 5:05–5:35 | 10 MLOps practices | Shreram → hands over | Book practices mapped to files | MLOps (Ben Wilson) |
-| 5:35–6:20 | 11 Agent workflow | Sankalp | Describe → retrieve → report → judge; AgentOps | Multimodal, multi-agent, RAG, AgentOps |
-| 6:20–6:55 | 12 Agent evaluation | Sankalp | Heatmap ablation 68% vs. 61%; hit@3 90% | Evaluation methodology |
-| 6:55–7:35 | 13 RAG + judge | Sankalp | RAG ablation; judge sanity test; judge vs. human κ | Auto-evaluation |
-| 8:35–12:05 | 14 Live demo | Sankalp | Silent screen recording, narrated by parts D1–D5 (see below) | Production demo, "showing it works" |
-| 12:05–13:00 | 15 Wrap-up | Both | Learned, next, who built what | Contributions |
+Times come from a test build read at a slow pace (150 words per minute); the real recordings will shift them a little.
 
-At a slow reading pace the slide part runs to about 8:35. Total **≈ 13:00** with a 3.5-minute demo. If it runs long, shorten the demo, not the evaluation slides.
+| Time | Slide | Who | Content | Rubric item covered |
+|---|---|---|---|---|
+| 0:00 | 1 Title | Shreram | Who we are, what DefectLens does, who presents what | All members present |
+| 0:29 | 2 Problem → approach | Shreram | Why inspection is hard; anomaly detection plus agents; the 4 steps | Purpose |
+| 1:08 | 3 How it fits together | Shreram | The five stages and the tools behind each | Architecture, inputs and outputs, tools |
+| 1:40 | 4 Data | Shreram | MVTec AD, 4 categories, 18 defect types | Data |
+| 2:15 | 5 Split + augmentation | Shreram | Leak-free validation split; why no augmentation | Split and augmentation principles |
+| 2:55 | 6 Two detectors | Shreram | PatchCore vs. EfficientAD; losses; why PatchCore has none | Alternatives; parameter choices |
+| 3:35 | 7 Tuning | Shreram | Sweep on screw, validation only; 6k vs. 70k steps | How we tuned |
+| 4:10 | 8 Results | Shreram | 0.985 vs. 0.965; paper comparison; size trade-off | Core metrics |
+| 4:50 | 9 Failure cases | Shreram | Tiny defects, normal-looking defects, screw poses | Visualization, failure modes |
+| 5:20 | 10 Databricks (+ 2 screenshots) | Shreram | 3-task job, quality gate, registry, repair run | Cloud production pipeline |
+| 6:00 | 11 MLOps practices | Shreram → Sankalp | Book practices mapped to files | MLOps (Ben Wilson) |
+| 6:30 | 12 Agent workflow | Sankalp | Describe → retrieve → report → judge; AgentOps | Multimodal, multi-agent, RAG, AgentOps |
+| 7:15 | 13 Agent evaluation | Sankalp | Heatmap ablation; retrieval hit rate | Evaluation methodology |
+| 7:50 | 14 RAG + judge | Sankalp | RAG ablation; judge tests; human grading | Auto-evaluation |
+| 8:35 | 15 Key decisions | Sankalp | Decisions and the alternatives weighed | Alternatives explored |
+| 9:10 | 16 Live demo (D1–D7) | Sankalp | Recorded demo, narrated | Production demo, "showing it works" |
+| 12:45 | 17 Wrap-up | Sankalp, then Shreram | Lessons; next steps; who built what | Contributions |
+
+Total **≈ 13:35**. If the recordings run long, the demo's idle stretches are cut first (`cuts` in `media/narration/demo_timing.json`), not the evaluation slides.
 
 ## Demo screen recording (slide 14, about 3–3.5 minutes, no sound)
 

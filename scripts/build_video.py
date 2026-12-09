@@ -4,10 +4,11 @@ The narration text lives in media/narration/README.md (parts S01 … S15b over t
 Each part is read by a team member and saved as media/narration/<part>.m4a (or .wav / .mp3 / .aiff). For a
 preview before the recordings exist, ``--tts VOICE`` fills the missing parts with macOS text-to-speech.
 
-Demo: media/narration/DEMO.(mov|mp4) is a silent screen recording. media/narration/demo_timing.json gives the
-second at which each demo part starts, e.g. {"D1": 0, "D2": 38, "D3": 95, "D4": 120, "D5": 150}. When a part's
-narration is longer than its stretch of video, the last frame is held until the narration ends. Without a
-recording, the demo parts are spoken over the "Live demo" slide (useful as a preview).
+Demo: media/narration/DEMO.(mov|mp4) is a silent screen recording. media/narration/demo_timing.json gives, in the
+recording's own seconds: "parts" (when each demo part starts), "cuts" (idle stretches to drop), "crop" (w, h, x, y:
+removes the browser's address and bookmarks bars) and "blur" (t0, t1, x, y, w, h: hides private details such as a
+file picker). When a part's narration is longer than its stretch of video, the last frame is held until it ends.
+Without a recording, the demo parts are spoken over the "Live demo" slide (useful as a preview).
 
 Output: media/recordings/DefectLens_video.mp4 (1920x1080, H.264, AAC).
 
@@ -39,26 +40,27 @@ VSCALE = (
 PLAN = [
     ("S01", [("slide-01", 1.0)]),
     ("S02", [("slide-02", 1.0)]),
-    ("S03", [("slide-03", 1.0)]),
-    ("S04", [("slide-04", 1.0)]),
-    ("S05", [("slide-05", 1.0)]),
-    ("S06", [("slide-06", 1.0)]),
-    ("S07", [("slide-07", 1.0)]),
-    ("S08", [("slide-08", 1.0)]),
+    ("S02b", [("slide-03", 1.0)]),
+    ("S03", [("slide-04", 1.0)]),
+    ("S04", [("slide-05", 1.0)]),
+    ("S05", [("slide-06", 1.0)]),
+    ("S06", [("slide-07", 1.0)]),
+    ("S07", [("slide-08", 1.0)]),
+    ("S08", [("slide-09", 1.0)]),
     (
         "S09",
-        [("slide-09", 0.45), ("shot:databricks_job_graph_success", 0.3), ("shot:databricks_registry_smoke_test", 0.25)],
+        [("slide-10", 0.45), ("shot:databricks_job_graph_success", 0.3), ("shot:databricks_registry_smoke_test", 0.25)],
     ),
-    ("S10", [("slide-10", 1.0)]),
-    ("S11", [("slide-11", 1.0)]),
-    ("S12", [("slide-12", 1.0)]),
-    ("S13", [("slide-13", 1.0)]),
-    ("SILENT:2.5", [("slide-14", 1.0)]),
+    ("S10", [("slide-11", 1.0)]),
+    ("S11", [("slide-12", 1.0)]),
+    ("S12", [("slide-13", 1.0)]),
+    ("S13", [("slide-14", 1.0)]),
+    ("S13b", [("slide-15", 1.0)]),
+    ("SILENT:2.5", [("slide-16", 1.0)]),
     ("DEMO", []),
-    ("S15a", [("slide-15", 1.0)]),
-    ("S15b", [("slide-15", 1.0)]),
+    ("S15a", [("slide-17", 1.0)]),
+    ("S15b", [("slide-17", 1.0)]),
 ]
-DEMO_PARTS = ["D1", "D2", "D3", "D4", "D5"]
 
 
 def run(cmd: list[str]) -> None:
@@ -79,6 +81,7 @@ def duration(path: Path) -> float:
 
 def script_parts() -> dict[str, str]:
     text = (NARR / "README.md").read_text()
+    text = text.replace("[", "").replace("]", "")
     return {
         m.group(1): m.group(2).strip() for m in re.finditer(r"\*\*((?:S\d+[ab]?)|(?:D\d)) ·[^*]*\*\*\n> (.+?)\n", text)
     }
@@ -167,25 +170,79 @@ def still_clip(images, audio: Path | None, seconds: float, slides: Path, out: Pa
     )
 
 
-def demo_segment(src: Path, start: float, end: float | None, audio: Path, out: Path) -> float:
-    """Cut [start, end) from the silent demo, hold the last frame if the narration runs longer, add the narration."""
-    narr = duration(audio) + TAIL
-    seg = (end - start) if end is not None else max(duration(src) - start, 0.1)
-    total = max(seg, narr)
-    hold = total - seg
-    vf = f"{VSCALE.replace('color=white', 'color=black')},tpad=stop_mode=clone:stop_duration={hold:.3f}"
-    cut = ["-ss", f"{start:.3f}"] + (["-t", f"{seg:.3f}"] if end is not None else [])
+def prepare_demo(src: Path, cfg: dict) -> Path:
+    """Crop, blur and re-encode the raw recording once (1920x1080, 30 fps); cached in media/build/."""
+    out = BUILD / "demo_clean.mp4"
+    if out.exists() and out.stat().st_mtime > max(src.stat().st_mtime, (NARR / "demo_timing.json").stat().st_mtime):
+        return out
+    w, h, x, y = cfg["crop"]
+    chain = f"[0:v]crop={w}:{h}:{x}:{y}"
+    blurs = cfg.get("blur", [])
+    if blurs:
+        chain += f",split={len(blurs) + 1}[base]" + "".join(f"[b{i}]" for i in range(len(blurs))) + ";"
+        cur = "[base]"
+        for i, (t0, t1, bx, by, bw, bh) in enumerate(blurs):
+            chain += f"[b{i}]crop={bw}:{bh}:{bx}:{by},boxblur=40:4[bl{i}];"
+            chain += f"{cur}[bl{i}]overlay={bx}:{by}:enable='between(t,{t0},{t1})'[o{i}];"
+            cur = f"[o{i}]"
+        chain += f"{cur}"
+    chain += f"scale={W}:{H},setsar=1,fps={FPS},format=yuv420p[v]"
     run(
         [
             "ffmpeg",
             "-y",
-            *cut,
+            "-i",
+            str(src),
+            "-filter_complex",
+            chain,
+            "-map",
+            "[v]",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "medium",
+            "-crf",
+            "20",
+            str(out),
+        ]
+    )
+    return out
+
+
+def keep_intervals(start: float, end: float, cuts: list) -> list[tuple[float, float]]:
+    """[start, end) minus the cut ranges."""
+    pieces, t = [], start
+    for a, b in sorted(cuts):
+        if b <= t or a >= end:
+            continue
+        if a > t:
+            pieces.append((t, a))
+        t = max(t, b)
+    if t < end:
+        pieces.append((t, end))
+    return pieces
+
+
+def demo_segment(src: Path, pieces: list[tuple[float, float]], audio: Path, out: Path) -> float:
+    """Join the kept pieces, hold the last frame if the narration runs longer, and add the narration."""
+    narr = duration(audio) + TAIL
+    seg = sum(b - a for a, b in pieces)
+    total = max(seg, narr)
+    hold = total - seg
+    trims = "".join(f"[0:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS[p{i}];" for i, (a, b) in enumerate(pieces))
+    joined = "".join(f"[p{i}]" for i in range(len(pieces))) + f"concat=n={len(pieces)}:v=1:a=0"
+    run(
+        [
+            "ffmpeg",
+            "-y",
             "-i",
             str(src),
             "-i",
             str(audio),
             "-filter_complex",
-            f"[0:v]{vf}[v];[1:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur={total:.3f}[a]",
+            f"{trims}{joined},tpad=stop_mode=clone:stop_duration={hold:.3f}[v];"
+            f"[1:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur={total:.3f}[a]",
             "-map",
             "[v]",
             "-map",
@@ -195,7 +252,7 @@ def demo_segment(src: Path, start: float, end: float | None, audio: Path, out: P
             "-preset",
             "medium",
             "-crf",
-            "23",
+            "21",
             "-c:a",
             "aac",
             "-b:a",
@@ -220,8 +277,12 @@ def main() -> None:
     shutil.rmtree(clips_dir, ignore_errors=True)
     clips_dir.mkdir(parents=True)
     parts = script_parts()
+    demo_parts = sorted(p for p in parts if p.startswith("D"))
+    timing_path = NARR / "demo_timing.json"
+    if timing_path.exists():
+        demo_parts = sorted(json.loads(timing_path.read_text())["parts"])
     missing = [p for p, _ in PLAN if p[0] == "S" and not p.startswith("SILENT") and p not in parts] + [
-        d for d in DEMO_PARTS if d not in parts
+        d for d in demo_parts if d not in parts
     ]
     if missing:
         raise SystemExit(f"Missing narration parts in media/narration/README.md: {missing}")
@@ -233,20 +294,22 @@ def main() -> None:
     for k, (part, images) in enumerate(PLAN):
         if part == "DEMO":
             if demo_src and timing_file.exists():
-                timing = json.loads(timing_file.read_text())
-                starts = [float(timing[d]) for d in DEMO_PARTS]
-                for j, d in enumerate(DEMO_PARTS):
+                cfg = json.loads(timing_file.read_text())
+                clean = prepare_demo(demo_src, cfg)
+                order = sorted(cfg["parts"], key=cfg["parts"].get)
+                starts = [float(cfg["parts"][d]) for d in order] + [duration(demo_src)]
+                for j, d in enumerate(order):
                     out = clips_dir / f"{k:02d}_{d}.mp4"
-                    end = starts[j + 1] if j + 1 < len(starts) else None
-                    secs = demo_segment(demo_src, starts[j], end, audio[d], out)
+                    pieces = keep_intervals(starts[j], starts[j + 1], cfg.get("cuts", []))
+                    secs = demo_segment(clean, pieces, audio[d], out)
                     clips.append(out)
                     timeline.append((d, t, secs))
                     t += secs
             else:
-                for d in DEMO_PARTS:  # preview: demo narration over the "Live demo" slide
+                for d in demo_parts:  # preview: demo narration over the "Live demo" slide
                     out = clips_dir / f"{k:02d}_{d}.mp4"
                     secs = duration(audio[d]) + TAIL
-                    still_clip([("slide-14", 1.0)], audio[d], secs, args.slides, out)
+                    still_clip([("slide-16", 1.0)], audio[d], secs, args.slides, out)
                     clips.append(out)
                     timeline.append((d + " (no recording yet)", t, secs))
                     t += secs

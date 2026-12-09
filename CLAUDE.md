@@ -52,7 +52,7 @@ DefectLens inspects factory product photos. Two anomaly detectors (**PatchCore**
 ## Current phase
 **Phases 0–8 built (9 Dec 2026).** All training, evaluation, agents, demo, cloud pipeline and docs are done and pushed. Open team actions:
 1. ✅ Hand scores done (15 reports, 9 Dec): judge within ±1 point 87–100%, stricter; κ ≈ 0 (ceiling effect). Filled into README, deck, report outline, nb05 Findings.
-2. Video, in the team's own voices (the user rejected the synthetic voice): user records a silent demo → `media/narration/DEMO.mov`; Claude times it (`demo_timing.json`), finalises the script per part, the team records one audio file per part (`media/narration/S01.m4a` …), Claude assembles with `scripts/build_video.py`, then the link goes in the README.
+2. Video, in the team's own voices (the user rejected the synthetic voice): demo recorded and timed (`media/narration/DEMO.mov`, `demo_timing.json`; browser bars cropped, file picker blurred, idle stretches cut). Script final in `media/narration/README.md` (22 parts). Next: the team records one audio file per part (`S01.m4a` …), Claude checks and assembles with `scripts/build_video.py`, then the link goes in the README. Deck now 17 slides (added 'How it fits together' and 'Key decisions').
 3. The team writes the report prose from `docs/report_outline.md`.
 
 ## What's next
