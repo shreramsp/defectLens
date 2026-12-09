@@ -1,0 +1,722 @@
+[
+ {
+  "guide_id": "bottle__broken_large",
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "title": "Bottle \u2014 large break at the rim or mouth",
+  "section": "What it looks like",
+  "text": "Bottle \u2014 large break at the rim or mouth\nWhat it looks like\nA large piece of glass is missing from the bottle's rim or neck opening, seen from above as a big gap or jagged edge in the bright ring of the mouth."
+ },
+ {
+  "guide_id": "bottle__broken_large",
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "title": "Bottle \u2014 large break at the rim or mouth",
+  "section": "Likely causes",
+  "text": "Bottle \u2014 large break at the rim or mouth\nLikely causes\n- Impact during conveying or palletising (bottle-to-bottle collision at transfer points)\n- Thermal shock when hot glass meets a cold surface or cold rinse water\n- Misaligned capping or filling head striking the rim"
+ },
+ {
+  "guide_id": "bottle__broken_large",
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "title": "Bottle \u2014 large break at the rim or mouth",
+  "section": "Severity",
+  "text": "Bottle \u2014 large break at the rim or mouth\nSeverity\n**Critical.** Sharp glass fragments can fall into the product and the bottle cannot be sealed. Safety risk to consumers and line staff."
+ },
+ {
+  "guide_id": "bottle__broken_large",
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "title": "Bottle \u2014 large break at the rim or mouth",
+  "section": "Handling and repair steps",
+  "text": "Bottle \u2014 large break at the rim or mouth\nHandling and repair steps\n1. Stop the line section and isolate the bottle with cut-resistant gloves.\n2. Scrap the bottle; never rework broken glass.\n3. Inspect the surrounding 2 m of conveyor and the filling/capping station for glass fragments and clean them up following the glass-breakage procedure.\n4. Quarantine all bottles produced since the last good inspection at that station for re-inspection.\n5. Check transfer-point guides and capping-head alignment; log the event with time and station."
+ },
+ {
+  "guide_id": "bottle__broken_large",
+  "category": "bottle",
+  "defect_type": "broken_large",
+  "title": "Bottle \u2014 large break at the rim or mouth",
+  "section": "Quick inspection checks",
+  "text": "Bottle \u2014 large break at the rim or mouth\nQuick inspection checks\n- Is the gap larger than 2 mm along the rim? \u2192 large break.\n- Are fragments visible inside the bottle? \u2192 treat the whole batch as contaminated."
+ },
+ {
+  "guide_id": "bottle__broken_small",
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "title": "Bottle \u2014 small chip at the rim",
+  "section": "What it looks like",
+  "text": "Bottle \u2014 small chip at the rim\nWhat it looks like\nA small chip or nick in the bottle's rim: a short dark notch or irregularity in the otherwise smooth bright ring of the mouth."
+ },
+ {
+  "guide_id": "bottle__broken_small",
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "title": "Bottle \u2014 small chip at the rim",
+  "section": "Likely causes",
+  "text": "Bottle \u2014 small chip at the rim\nLikely causes\n- Light knocks between bottles at accumulation tables\n- Worn star-wheels or guide rails rubbing the rim\n- Handling with metal tools during manual inspection"
+ },
+ {
+  "guide_id": "bottle__broken_small",
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "title": "Bottle \u2014 small chip at the rim",
+  "section": "Severity",
+  "text": "Bottle \u2014 small chip at the rim\nSeverity\n**High.** The bottle may not seal correctly (leaks, loss of carbonation or sterility) and tiny glass particles may detach."
+ },
+ {
+  "guide_id": "bottle__broken_small",
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "title": "Bottle \u2014 small chip at the rim",
+  "section": "Handling and repair steps",
+  "text": "Bottle \u2014 small chip at the rim\nHandling and repair steps\n1. Reject the bottle from the line; small chips are not repairable.\n2. Check whether chips repeat at the same rim position across bottles, which points to a specific star-wheel pocket or guide.\n3. Inspect and replace worn star-wheel pockets or guide rails.\n4. Increase sampling at the upstream accumulation table for the next hour."
+ },
+ {
+  "guide_id": "bottle__broken_small",
+  "category": "bottle",
+  "defect_type": "broken_small",
+  "title": "Bottle \u2014 small chip at the rim",
+  "section": "Quick inspection checks",
+  "text": "Bottle \u2014 small chip at the rim\nQuick inspection checks\n- Is the chip under 2 mm and limited to the rim surface? \u2192 small chip.\n- Several bottles with chips at the same angle \u2192 mechanical cause upstream."
+ },
+ {
+  "guide_id": "bottle__contamination",
+  "category": "bottle",
+  "defect_type": "contamination",
+  "title": "Bottle \u2014 foreign material inside or on the base",
+  "section": "What it looks like",
+  "text": "Bottle \u2014 foreign material inside or on the base\nWhat it looks like\nForeign material visible through the mouth: dark particles, fibres, dried residue or a film on the inner base of the bottle."
+ },
+ {
+  "guide_id": "bottle__contamination",
+  "category": "bottle",
+  "defect_type": "contamination",
+  "title": "Bottle \u2014 foreign material inside or on the base",
+  "section": "Likely causes",
+  "text": "Bottle \u2014 foreign material inside or on the base\nLikely causes\n- Incomplete rinsing or blocked rinse nozzles\n- Airborne debris entering open bottles before filling\n- Residue from returnable bottles not removed by washing\n- Fragments from damaged packaging (cardboard, labels)"
+ },
+ {
+  "guide_id": "bottle__contamination",
+  "category": "bottle",
+  "defect_type": "contamination",
+  "title": "Bottle \u2014 foreign material inside or on the base",
+  "section": "Severity",
+  "text": "Bottle \u2014 foreign material inside or on the base\nSeverity\n**High to critical.** Product hygiene failure. Critical if the material could be glass, metal or biological; high for loose dust or fibres."
+ },
+ {
+  "guide_id": "bottle__contamination",
+  "category": "bottle",
+  "defect_type": "contamination",
+  "title": "Bottle \u2014 foreign material inside or on the base",
+  "section": "Handling and repair steps",
+  "text": "Bottle \u2014 foreign material inside or on the base\nHandling and repair steps\n1. Reject the bottle and keep it as a sample, labelled with time and line.\n2. Check rinse and air-blow nozzles for blockage and correct pressure.\n3. Inspect covers over open-bottle conveyors and the area above them.\n4. If the material is unknown, send the sample for lab identification and hold the batch.\n5. Increase visual sampling until three consecutive checks are clean."
+ },
+ {
+  "guide_id": "bottle__contamination",
+  "category": "bottle",
+  "defect_type": "contamination",
+  "title": "Bottle \u2014 foreign material inside or on the base",
+  "section": "Quick inspection checks",
+  "text": "Bottle \u2014 foreign material inside or on the base\nQuick inspection checks\n- Small, isolated particle \u2192 likely airborne or rinse issue.\n- Film or residue across the base \u2192 washing or rinsing failure; hold the batch."
+ },
+ {
+  "guide_id": "carpet__color",
+  "category": "carpet",
+  "defect_type": "color",
+  "title": "Carpet \u2014 colour spot or stain",
+  "section": "What it looks like",
+  "text": "Carpet \u2014 colour spot or stain\nWhat it looks like\nA patch whose colour differs from the surrounding weave: a stain, a dye spot or a discoloured area, while the texture itself is intact."
+ },
+ {
+  "guide_id": "carpet__color",
+  "category": "carpet",
+  "defect_type": "color",
+  "title": "Carpet \u2014 colour spot or stain",
+  "section": "Likely causes",
+  "text": "Carpet \u2014 colour spot or stain\nLikely causes\n- Uneven dye uptake or dye droplets during dyeing\n- Oil or lubricant dripping from machinery\n- Contact with contaminated rollers or hands"
+ },
+ {
+  "guide_id": "carpet__color",
+  "category": "carpet",
+  "defect_type": "color",
+  "title": "Carpet \u2014 colour spot or stain",
+  "section": "Severity",
+  "text": "Carpet \u2014 colour spot or stain\nSeverity\n**Medium.** Cosmetic, but clearly visible to customers; usually not a functional failure."
+ },
+ {
+  "guide_id": "carpet__color",
+  "category": "carpet",
+  "defect_type": "color",
+  "title": "Carpet \u2014 colour spot or stain",
+  "section": "Handling and repair steps",
+  "text": "Carpet \u2014 colour spot or stain\nHandling and repair steps\n1. Mark the area and measure its size.\n2. Try spot cleaning with an approved solvent on a test patch first; if the colour lifts, clean, dry and re-inspect.\n3. If the stain stays, grade the roll as second quality or cut the section out.\n4. Check machinery above that position for leaks and clean the rollers.\n5. If dye spots repeat, notify the dye house with the lot number."
+ },
+ {
+  "guide_id": "carpet__color",
+  "category": "carpet",
+  "defect_type": "color",
+  "title": "Carpet \u2014 colour spot or stain",
+  "section": "Quick inspection checks",
+  "text": "Carpet \u2014 colour spot or stain\nQuick inspection checks\n- Texture intact but colour different \u2192 colour defect, not a cut or hole.\n- Regular repeat along the roll \u2192 roller contamination."
+ },
+ {
+  "guide_id": "carpet__cut",
+  "category": "carpet",
+  "defect_type": "cut",
+  "title": "Carpet \u2014 cut in the pile",
+  "section": "What it looks like",
+  "text": "Carpet \u2014 cut in the pile\nWhat it looks like\nA straight or curved slit through the carpet's pile or backing, visible as a dark line where the weave is severed."
+ },
+ {
+  "guide_id": "carpet__cut",
+  "category": "carpet",
+  "defect_type": "cut",
+  "title": "Carpet \u2014 cut in the pile",
+  "section": "Likely causes",
+  "text": "Carpet \u2014 cut in the pile\nLikely causes\n- Knife or cutter contact during trimming or handling\n- Sharp edges on conveyors or cutting tables\n- Accidental contact with box cutters during packing"
+ },
+ {
+  "guide_id": "carpet__cut",
+  "category": "carpet",
+  "defect_type": "cut",
+  "title": "Carpet \u2014 cut in the pile",
+  "section": "Severity",
+  "text": "Carpet \u2014 cut in the pile\nSeverity\n**High.** The cut weakens the material and can grow; not acceptable for first-quality goods."
+ },
+ {
+  "guide_id": "carpet__cut",
+  "category": "carpet",
+  "defect_type": "cut",
+  "title": "Carpet \u2014 cut in the pile",
+  "section": "Handling and repair steps",
+  "text": "Carpet \u2014 cut in the pile\nHandling and repair steps\n1. Stop and remove the section from first-quality output.\n2. Measure the cut length and whether it reaches the backing.\n3. Small pile-only cuts can be re-tufted or invisibly mended by a trained operator; cuts through the backing require cutting the section out.\n4. Inspect trimming knives and table edges; dull or chipped blades cause ragged cuts.\n5. Review handling procedures with packing staff if cuts appear after trimming."
+ },
+ {
+  "guide_id": "carpet__cut",
+  "category": "carpet",
+  "defect_type": "cut",
+  "title": "Carpet \u2014 cut in the pile",
+  "section": "Quick inspection checks",
+  "text": "Carpet \u2014 cut in the pile\nQuick inspection checks\n- Clean line through the fibres \u2192 cut.\n- Missing material with an open area \u2192 hole instead."
+ },
+ {
+  "guide_id": "carpet__hole",
+  "category": "carpet",
+  "defect_type": "hole",
+  "title": "Carpet \u2014 hole",
+  "section": "What it looks like",
+  "text": "Carpet \u2014 hole\nWhat it looks like\nA spot where carpet material is missing so the backing or a gap shows through: a dark, roughly round opening in the pattern."
+ },
+ {
+  "guide_id": "carpet__hole",
+  "category": "carpet",
+  "defect_type": "hole",
+  "title": "Carpet \u2014 hole",
+  "section": "Likely causes",
+  "text": "Carpet \u2014 hole\nLikely causes\n- Missing tufts from broken yarn during tufting\n- Burn or abrasion damage\n- Snagging on a protruding object during transport"
+ },
+ {
+  "guide_id": "carpet__hole",
+  "category": "carpet",
+  "defect_type": "hole",
+  "title": "Carpet \u2014 hole",
+  "section": "Severity",
+  "text": "Carpet \u2014 hole\nSeverity\n**High.** Functional and visual failure; holes grow with use."
+ },
+ {
+  "guide_id": "carpet__hole",
+  "category": "carpet",
+  "defect_type": "hole",
+  "title": "Carpet \u2014 hole",
+  "section": "Handling and repair steps",
+  "text": "Carpet \u2014 hole\nHandling and repair steps\n1. Remove the section from first-quality output and mark the hole.\n2. Holes under 1 cm in the pile can be repaired by re-tufting with matching yarn; inspect the repair under the same lighting.\n3. Larger holes or holes through the backing: cut out the section.\n4. Check the tufting machine for broken needles or yarn-feed problems at that width position.\n5. Check transport routes for snag points."
+ },
+ {
+  "guide_id": "carpet__hole",
+  "category": "carpet",
+  "defect_type": "hole",
+  "title": "Carpet \u2014 hole",
+  "section": "Quick inspection checks",
+  "text": "Carpet \u2014 hole\nQuick inspection checks\n- Material missing and backing visible \u2192 hole.\n- Repeated holes in a line \u2192 tufting needle problem."
+ },
+ {
+  "guide_id": "carpet__metal_contamination",
+  "category": "carpet",
+  "defect_type": "metal_contamination",
+  "title": "Carpet \u2014 metal contamination",
+  "section": "What it looks like",
+  "text": "Carpet \u2014 metal contamination\nWhat it looks like\nA small foreign metallic object (wire, staple, shaving) embedded in or lying on the carpet surface, often a shiny or dark compact spot."
+ },
+ {
+  "guide_id": "carpet__metal_contamination",
+  "category": "carpet",
+  "defect_type": "metal_contamination",
+  "title": "Carpet \u2014 metal contamination",
+  "section": "Likely causes",
+  "text": "Carpet \u2014 metal contamination\nLikely causes\n- Staples or wire from packaging or repairs\n- Shavings from worn machine parts\n- Debris from maintenance work near the line"
+ },
+ {
+  "guide_id": "carpet__metal_contamination",
+  "category": "carpet",
+  "defect_type": "metal_contamination",
+  "title": "Carpet \u2014 metal contamination",
+  "section": "Severity",
+  "text": "Carpet \u2014 metal contamination\nSeverity\n**Critical.** Sharp metal is a safety hazard for installers and end users and can damage downstream machinery."
+ },
+ {
+  "guide_id": "carpet__metal_contamination",
+  "category": "carpet",
+  "defect_type": "metal_contamination",
+  "title": "Carpet \u2014 metal contamination",
+  "section": "Handling and repair steps",
+  "text": "Carpet \u2014 metal contamination\nHandling and repair steps\n1. Stop the line and remove the object with pliers; never by hand.\n2. Run the roll section through a metal detector to check for further pieces.\n3. Keep the object and inspect the machines upstream for missing or worn parts.\n4. Review the last maintenance log for that area.\n5. Release the roll only after a clean metal-detector pass."
+ },
+ {
+  "guide_id": "carpet__metal_contamination",
+  "category": "carpet",
+  "defect_type": "metal_contamination",
+  "title": "Carpet \u2014 metal contamination",
+  "section": "Quick inspection checks",
+  "text": "Carpet \u2014 metal contamination\nQuick inspection checks\n- Compact, shiny or very dark spot unlike the yarn \u2192 suspect metal.\n- Any confirmed metal \u2192 metal-detector check of the whole roll."
+ },
+ {
+  "guide_id": "carpet__thread",
+  "category": "carpet",
+  "defect_type": "thread",
+  "title": "Carpet \u2014 loose or foreign thread",
+  "section": "What it looks like",
+  "text": "Carpet \u2014 loose or foreign thread\nWhat it looks like\nA stray thread or loop lying across or sticking out of the pile, different in direction or colour from the regular weave."
+ },
+ {
+  "guide_id": "carpet__thread",
+  "category": "carpet",
+  "defect_type": "thread",
+  "title": "Carpet \u2014 loose or foreign thread",
+  "section": "Likely causes",
+  "text": "Carpet \u2014 loose or foreign thread\nLikely causes\n- Loose yarn ends not trimmed after tufting\n- Foreign fibres from the environment or packaging\n- Yarn breaks that were re-tied badly"
+ },
+ {
+  "guide_id": "carpet__thread",
+  "category": "carpet",
+  "defect_type": "thread",
+  "title": "Carpet \u2014 loose or foreign thread",
+  "section": "Severity",
+  "text": "Carpet \u2014 loose or foreign thread\nSeverity\n**Low to medium.** Mostly cosmetic and easy to fix, but loose loops can be pulled and start a run."
+ },
+ {
+  "guide_id": "carpet__thread",
+  "category": "carpet",
+  "defect_type": "thread",
+  "title": "Carpet \u2014 loose or foreign thread",
+  "section": "Handling and repair steps",
+  "text": "Carpet \u2014 loose or foreign thread\nHandling and repair steps\n1. Trim the loose thread flush with the pile using sharp scissors; never pull it.\n2. If the thread is foreign, remove it fully and check for more along the roll.\n3. Re-inspect the area under raking light.\n4. If loose ends repeat, check the tufting machine's yarn-trimming unit."
+ },
+ {
+  "guide_id": "carpet__thread",
+  "category": "carpet",
+  "defect_type": "thread",
+  "title": "Carpet \u2014 loose or foreign thread",
+  "section": "Quick inspection checks",
+  "text": "Carpet \u2014 loose or foreign thread\nQuick inspection checks\n- Single strand crossing the pattern \u2192 thread defect.\n- Area where the weave itself is broken \u2192 treat as cut or hole."
+ },
+ {
+  "guide_id": "grid__bent",
+  "category": "grid",
+  "defect_type": "bent",
+  "title": "Metal grid \u2014 bent wires",
+  "section": "What it looks like",
+  "text": "Metal grid \u2014 bent wires\nWhat it looks like\nPart of the grid mesh is deformed: the regular diamond pattern is warped or pushed out of line in one area."
+ },
+ {
+  "guide_id": "grid__bent",
+  "category": "grid",
+  "defect_type": "bent",
+  "title": "Metal grid \u2014 bent wires",
+  "section": "Likely causes",
+  "text": "Metal grid \u2014 bent wires\nLikely causes\n- Mechanical impact during handling or stacking\n- Pressure from heavy objects placed on the mesh\n- Misfeed in the expanding or flattening press"
+ },
+ {
+  "guide_id": "grid__bent",
+  "category": "grid",
+  "defect_type": "bent",
+  "title": "Metal grid \u2014 bent wires",
+  "section": "Severity",
+  "text": "Metal grid \u2014 bent wires\nSeverity\n**Medium to high.** Affects fit and strength; high if the grid is a load-bearing or safety part."
+ },
+ {
+  "guide_id": "grid__bent",
+  "category": "grid",
+  "defect_type": "bent",
+  "title": "Metal grid \u2014 bent wires",
+  "section": "Handling and repair steps",
+  "text": "Metal grid \u2014 bent wires\nHandling and repair steps\n1. Separate the part and mark the deformed area.\n2. Light bends can be straightened on a flattening press with a test on a scrap piece first; re-inspect the pattern afterwards.\n3. Severe bends with cracked strands: scrap the part.\n4. Check stacking practices and press feed alignment."
+ },
+ {
+  "guide_id": "grid__bent",
+  "category": "grid",
+  "defect_type": "bent",
+  "title": "Metal grid \u2014 bent wires",
+  "section": "Quick inspection checks",
+  "text": "Metal grid \u2014 bent wires\nQuick inspection checks\n- Pattern distorted but no wire broken \u2192 bent.\n- Gap where strands are separated \u2192 broken instead."
+ },
+ {
+  "guide_id": "grid__broken",
+  "category": "grid",
+  "defect_type": "broken",
+  "title": "Metal grid \u2014 broken strand",
+  "section": "What it looks like",
+  "text": "Metal grid \u2014 broken strand\nWhat it looks like\nOne or more strands of the mesh are snapped, leaving an open gap or a loose end in the regular pattern."
+ },
+ {
+  "guide_id": "grid__broken",
+  "category": "grid",
+  "defect_type": "broken",
+  "title": "Metal grid \u2014 broken strand",
+  "section": "Likely causes",
+  "text": "Metal grid \u2014 broken strand\nLikely causes\n- Material fatigue or weak spots in the sheet\n- Over-stretching in the expansion press\n- Impact damage"
+ },
+ {
+  "guide_id": "grid__broken",
+  "category": "grid",
+  "defect_type": "broken",
+  "title": "Metal grid \u2014 broken strand",
+  "section": "Severity",
+  "text": "Metal grid \u2014 broken strand\nSeverity\n**High.** Structural weakness; sharp loose ends are an injury risk."
+ },
+ {
+  "guide_id": "grid__broken",
+  "category": "grid",
+  "defect_type": "broken",
+  "title": "Metal grid \u2014 broken strand",
+  "section": "Handling and repair steps",
+  "text": "Metal grid \u2014 broken strand\nHandling and repair steps\n1. Remove the part from production; broken strands are not repaired.\n2. Scrap and log the position of the break.\n3. Check the press settings (stretch ratio) and the raw sheet batch for material defects.\n4. Inspect neighbouring parts from the same sheet."
+ },
+ {
+  "guide_id": "grid__broken",
+  "category": "grid",
+  "defect_type": "broken",
+  "title": "Metal grid \u2014 broken strand",
+  "section": "Quick inspection checks",
+  "text": "Metal grid \u2014 broken strand\nQuick inspection checks\n- Open gap or loose end in the mesh \u2192 broken strand.\n- Breaks in many parts of one sheet batch \u2192 material issue."
+ },
+ {
+  "guide_id": "grid__glue",
+  "category": "grid",
+  "defect_type": "glue",
+  "title": "Metal grid \u2014 glue or adhesive residue",
+  "section": "What it looks like",
+  "text": "Metal grid \u2014 glue or adhesive residue\nWhat it looks like\nA blob or smear of adhesive stuck to the mesh, usually a light or glossy patch partly filling the openings of the pattern."
+ },
+ {
+  "guide_id": "grid__glue",
+  "category": "grid",
+  "defect_type": "glue",
+  "title": "Metal grid \u2014 glue or adhesive residue",
+  "section": "Likely causes",
+  "text": "Metal grid \u2014 glue or adhesive residue\nLikely causes\n- Excess adhesive from labelling or assembly\n- Contaminated handling surfaces\n- Drips from a nearby gluing station"
+ },
+ {
+  "guide_id": "grid__glue",
+  "category": "grid",
+  "defect_type": "glue",
+  "title": "Metal grid \u2014 glue or adhesive residue",
+  "section": "Severity",
+  "text": "Metal grid \u2014 glue or adhesive residue\nSeverity\n**Low to medium.** Mainly cosmetic, but it can block airflow or the coating step and hide other defects."
+ },
+ {
+  "guide_id": "grid__glue",
+  "category": "grid",
+  "defect_type": "glue",
+  "title": "Metal grid \u2014 glue or adhesive residue",
+  "section": "Handling and repair steps",
+  "text": "Metal grid \u2014 glue or adhesive residue\nHandling and repair steps\n1. Remove the residue with an approved adhesive remover or careful scraping; avoid scratching the coating.\n2. Clean and dry, then re-inspect the area.\n3. Check the glue station for over-dosing or dripping and clean nearby surfaces.\n4. Reject the part if the residue cannot be removed without damage."
+ },
+ {
+  "guide_id": "grid__glue",
+  "category": "grid",
+  "defect_type": "glue",
+  "title": "Metal grid \u2014 glue or adhesive residue",
+  "section": "Quick inspection checks",
+  "text": "Metal grid \u2014 glue or adhesive residue\nQuick inspection checks\n- Material added on top of the mesh, openings partly filled \u2192 glue.\n- Material removed or strands deformed \u2192 broken or bent instead."
+ },
+ {
+  "guide_id": "grid__metal_contamination",
+  "category": "grid",
+  "defect_type": "metal_contamination",
+  "title": "Metal grid \u2014 foreign metal particle",
+  "section": "What it looks like",
+  "text": "Metal grid \u2014 foreign metal particle\nWhat it looks like\nA loose foreign metal piece (shaving, burr, fragment) caught in the mesh, standing out as an irregular shape inside the regular pattern."
+ },
+ {
+  "guide_id": "grid__metal_contamination",
+  "category": "grid",
+  "defect_type": "metal_contamination",
+  "title": "Metal grid \u2014 foreign metal particle",
+  "section": "Likely causes",
+  "text": "Metal grid \u2014 foreign metal particle\nLikely causes\n- Burrs and shavings from cutting or punching\n- Debris from worn tooling\n- Poor cleaning between production runs"
+ },
+ {
+  "guide_id": "grid__metal_contamination",
+  "category": "grid",
+  "defect_type": "metal_contamination",
+  "title": "Metal grid \u2014 foreign metal particle",
+  "section": "Severity",
+  "text": "Metal grid \u2014 foreign metal particle\nSeverity\n**High.** Loose metal can fall into the downstream assembly or injure handlers."
+ },
+ {
+  "guide_id": "grid__metal_contamination",
+  "category": "grid",
+  "defect_type": "metal_contamination",
+  "title": "Metal grid \u2014 foreign metal particle",
+  "section": "Handling and repair steps",
+  "text": "Metal grid \u2014 foreign metal particle\nHandling and repair steps\n1. Remove the particle with tweezers or compressed air in a contained area.\n2. Inspect the cutting and punching tools for wear or burrs.\n3. Clean the area and the conveyor; check the parts made just before and after.\n4. Release the part only after a visual re-check of the whole mesh."
+ },
+ {
+  "guide_id": "grid__metal_contamination",
+  "category": "grid",
+  "defect_type": "metal_contamination",
+  "title": "Metal grid \u2014 foreign metal particle",
+  "section": "Quick inspection checks",
+  "text": "Metal grid \u2014 foreign metal particle\nQuick inspection checks\n- Irregular foreign object inside the openings \u2192 contamination.\n- Many particles \u2192 tooling wear; schedule maintenance."
+ },
+ {
+  "guide_id": "grid__thread",
+  "category": "grid",
+  "defect_type": "thread",
+  "title": "Metal grid \u2014 thread or fibre caught in the mesh",
+  "section": "What it looks like",
+  "text": "Metal grid \u2014 thread or fibre caught in the mesh\nWhat it looks like\nA thin thread, hair or fibre lying across the grid openings, a fine line that does not follow the diamond pattern."
+ },
+ {
+  "guide_id": "grid__thread",
+  "category": "grid",
+  "defect_type": "thread",
+  "title": "Metal grid \u2014 thread or fibre caught in the mesh",
+  "section": "Likely causes",
+  "text": "Metal grid \u2014 thread or fibre caught in the mesh\nLikely causes\n- Fibres from gloves, cleaning cloths or packaging\n- Airborne fibres in the production hall"
+ },
+ {
+  "guide_id": "grid__thread",
+  "category": "grid",
+  "defect_type": "thread",
+  "title": "Metal grid \u2014 thread or fibre caught in the mesh",
+  "section": "Severity",
+  "text": "Metal grid \u2014 thread or fibre caught in the mesh\nSeverity\n**Low.** Cosmetic and easy to remove, but it indicates poor housekeeping."
+ },
+ {
+  "guide_id": "grid__thread",
+  "category": "grid",
+  "defect_type": "thread",
+  "title": "Metal grid \u2014 thread or fibre caught in the mesh",
+  "section": "Handling and repair steps",
+  "text": "Metal grid \u2014 thread or fibre caught in the mesh\nHandling and repair steps\n1. Remove the fibre with compressed air or tweezers.\n2. Check the gloves and cloths in use; switch to lint-free materials.\n3. Re-inspect the part and release it."
+ },
+ {
+  "guide_id": "grid__thread",
+  "category": "grid",
+  "defect_type": "thread",
+  "title": "Metal grid \u2014 thread or fibre caught in the mesh",
+  "section": "Quick inspection checks",
+  "text": "Metal grid \u2014 thread or fibre caught in the mesh\nQuick inspection checks\n- Thin line crossing openings, not attached to the mesh \u2192 thread.\n- Repeated fibres \u2192 review housekeeping and packaging materials."
+ },
+ {
+  "guide_id": "screw__manipulated_front",
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "title": "Screw \u2014 damaged or deformed tip",
+  "section": "What it looks like",
+  "text": "Screw \u2014 damaged or deformed tip\nWhat it looks like\nThe front (tip) of the screw is deformed: flattened, bent, blunted or missing part of the point."
+ },
+ {
+  "guide_id": "screw__manipulated_front",
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "title": "Screw \u2014 damaged or deformed tip",
+  "section": "Likely causes",
+  "text": "Screw \u2014 damaged or deformed tip\nLikely causes\n- Impact during feeding or bulk handling\n- Wrong settings in the pointing or rolling machine\n- Damaged dies"
+ },
+ {
+  "guide_id": "screw__manipulated_front",
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "title": "Screw \u2014 damaged or deformed tip",
+  "section": "Severity",
+  "text": "Screw \u2014 damaged or deformed tip\nSeverity\n**High.** A damaged tip makes the screw hard or impossible to start and can damage the workpiece."
+ },
+ {
+  "guide_id": "screw__manipulated_front",
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "title": "Screw \u2014 damaged or deformed tip",
+  "section": "Handling and repair steps",
+  "text": "Screw \u2014 damaged or deformed tip\nHandling and repair steps\n1. Reject the screw; tips are not reworked.\n2. Sample 50 screws from the same lot for tip damage.\n3. Check pointing dies and machine settings; replace worn dies.\n4. Review bulk-handling drop heights."
+ },
+ {
+  "guide_id": "screw__manipulated_front",
+  "category": "screw",
+  "defect_type": "manipulated_front",
+  "title": "Screw \u2014 damaged or deformed tip",
+  "section": "Quick inspection checks",
+  "text": "Screw \u2014 damaged or deformed tip\nQuick inspection checks\n- Tip outline irregular or blunt compared with good screws \u2192 manipulated front.\n- Damage on the thread flanks instead \u2192 thread defect."
+ },
+ {
+  "guide_id": "screw__scratch_head",
+  "category": "screw",
+  "defect_type": "scratch_head",
+  "title": "Screw \u2014 scratch on the head",
+  "section": "What it looks like",
+  "text": "Screw \u2014 scratch on the head\nWhat it looks like\nScratches or scuff marks on the screw head, visible as bright or dark lines on its otherwise uniform surface."
+ },
+ {
+  "guide_id": "screw__scratch_head",
+  "category": "screw",
+  "defect_type": "scratch_head",
+  "title": "Screw \u2014 scratch on the head",
+  "section": "Likely causes",
+  "text": "Screw \u2014 scratch on the head\nLikely causes\n- Screws rubbing against each other in vibratory feeders\n- Contact with sharp edges in chutes\n- Handling with metal tools"
+ },
+ {
+  "guide_id": "screw__scratch_head",
+  "category": "screw",
+  "defect_type": "scratch_head",
+  "title": "Screw \u2014 scratch on the head",
+  "section": "Severity",
+  "text": "Screw \u2014 scratch on the head\nSeverity\n**Low to medium.** Usually cosmetic; medium if the coating is broken (corrosion risk) or the drive recess is damaged."
+ },
+ {
+  "guide_id": "screw__scratch_head",
+  "category": "screw",
+  "defect_type": "scratch_head",
+  "title": "Screw \u2014 scratch on the head",
+  "section": "Handling and repair steps",
+  "text": "Screw \u2014 scratch on the head\nHandling and repair steps\n1. Check whether the scratch breaks the coating; if not, the screw can be accepted for non-visible uses.\n2. If the coating is broken, reject or send for re-coating according to the customer's specification.\n3. Inspect the feeder bowl and chutes for sharp edges and lower the vibration intensity."
+ },
+ {
+  "guide_id": "screw__scratch_head",
+  "category": "screw",
+  "defect_type": "scratch_head",
+  "title": "Screw \u2014 scratch on the head",
+  "section": "Quick inspection checks",
+  "text": "Screw \u2014 scratch on the head\nQuick inspection checks\n- Marks limited to the head surface \u2192 scratch_head.\n- Deformed head shape \u2192 handle as a mechanical deformation (reject)."
+ },
+ {
+  "guide_id": "screw__scratch_neck",
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "title": "Screw \u2014 scratch on the neck (shank below the head)",
+  "section": "What it looks like",
+  "text": "Screw \u2014 scratch on the neck (shank below the head)\nWhat it looks like\nScratches on the smooth neck section just below the head, appearing as fine lines across the shank."
+ },
+ {
+  "guide_id": "screw__scratch_neck",
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "title": "Screw \u2014 scratch on the neck (shank below the head)",
+  "section": "Likely causes",
+  "text": "Screw \u2014 scratch on the neck (shank below the head)\nLikely causes\n- Rubbing in transport rails or feeders\n- Burrs on gripping fingers of assembly robots"
+ },
+ {
+  "guide_id": "screw__scratch_neck",
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "title": "Screw \u2014 scratch on the neck (shank below the head)",
+  "section": "Severity",
+  "text": "Screw \u2014 scratch on the neck (shank below the head)\nSeverity\n**Medium.** Can weaken the coating where corrosion often starts under the head."
+ },
+ {
+  "guide_id": "screw__scratch_neck",
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "title": "Screw \u2014 scratch on the neck (shank below the head)",
+  "section": "Handling and repair steps",
+  "text": "Screw \u2014 scratch on the neck (shank below the head)\nHandling and repair steps\n1. Assess coating damage under magnification.\n2. Reject if the base metal is exposed; otherwise accept for non-critical uses.\n3. Check transport rails and robot grippers for burrs and polish or replace them."
+ },
+ {
+  "guide_id": "screw__scratch_neck",
+  "category": "screw",
+  "defect_type": "scratch_neck",
+  "title": "Screw \u2014 scratch on the neck (shank below the head)",
+  "section": "Quick inspection checks",
+  "text": "Screw \u2014 scratch on the neck (shank below the head)\nQuick inspection checks\n- Fine lines on the smooth neck region \u2192 scratch_neck.\n- Damage on the threaded part \u2192 thread defect."
+ },
+ {
+  "guide_id": "screw__thread_side",
+  "category": "screw",
+  "defect_type": "thread_side",
+  "title": "Screw \u2014 damaged thread on the side",
+  "section": "What it looks like",
+  "text": "Screw \u2014 damaged thread on the side\nWhat it looks like\nThe thread flanks along the side of the shank are dented, flattened or have a missing section."
+ },
+ {
+  "guide_id": "screw__thread_side",
+  "category": "screw",
+  "defect_type": "thread_side",
+  "title": "Screw \u2014 damaged thread on the side",
+  "section": "Likely causes",
+  "text": "Screw \u2014 damaged thread on the side\nLikely causes\n- Impact damage during bulk handling\n- Worn or chipped thread-rolling dies\n- Foreign particles caught in the rolling process"
+ },
+ {
+  "guide_id": "screw__thread_side",
+  "category": "screw",
+  "defect_type": "thread_side",
+  "title": "Screw \u2014 damaged thread on the side",
+  "section": "Severity",
+  "text": "Screw \u2014 damaged thread on the side\nSeverity\n**High.** Damaged threads reduce holding strength and can jam during assembly."
+ },
+ {
+  "guide_id": "screw__thread_side",
+  "category": "screw",
+  "defect_type": "thread_side",
+  "title": "Screw \u2014 damaged thread on the side",
+  "section": "Handling and repair steps",
+  "text": "Screw \u2014 damaged thread on the side\nHandling and repair steps\n1. Reject the screw.\n2. Check a sample of the lot with a thread gauge.\n3. Inspect thread-rolling dies for chips and replace them if needed.\n4. Quarantine the lot if more than 1% of the sample fails."
+ },
+ {
+  "guide_id": "screw__thread_side",
+  "category": "screw",
+  "defect_type": "thread_side",
+  "title": "Screw \u2014 damaged thread on the side",
+  "section": "Quick inspection checks",
+  "text": "Screw \u2014 damaged thread on the side\nQuick inspection checks\n- Irregular thread profile along the side \u2192 thread_side.\n- Damage only at the top of the thread near the head \u2192 thread_top."
+ },
+ {
+  "guide_id": "screw__thread_top",
+  "category": "screw",
+  "defect_type": "thread_top",
+  "title": "Screw \u2014 damaged thread near the top",
+  "section": "What it looks like",
+  "text": "Screw \u2014 damaged thread near the top\nWhat it looks like\nThe first threads near the head or at the top end of the threaded section are deformed or incomplete."
+ },
+ {
+  "guide_id": "screw__thread_top",
+  "category": "screw",
+  "defect_type": "thread_top",
+  "title": "Screw \u2014 damaged thread near the top",
+  "section": "Likely causes",
+  "text": "Screw \u2014 damaged thread near the top\nLikely causes\n- Incomplete thread rolling at the end of the stroke\n- Damage when screws hit each other head-to-thread in feeders"
+ },
+ {
+  "guide_id": "screw__thread_top",
+  "category": "screw",
+  "defect_type": "thread_top",
+  "title": "Screw \u2014 damaged thread near the top",
+  "section": "Severity",
+  "text": "Screw \u2014 damaged thread near the top\nSeverity\n**Medium to high.** Can cause cross-threading or reduced clamping force."
+ },
+ {
+  "guide_id": "screw__thread_top",
+  "category": "screw",
+  "defect_type": "thread_top",
+  "title": "Screw \u2014 damaged thread near the top",
+  "section": "Handling and repair steps",
+  "text": "Screw \u2014 damaged thread near the top\nHandling and repair steps\n1. Reject the screw.\n2. Check the stroke length and alignment on the thread-rolling machine.\n3. Sample the lot with a thread gauge and quarantine it if failures exceed the limit."
+ },
+ {
+  "guide_id": "screw__thread_top",
+  "category": "screw",
+  "defect_type": "thread_top",
+  "title": "Screw \u2014 damaged thread near the top",
+  "section": "Quick inspection checks",
+  "text": "Screw \u2014 damaged thread near the top\nQuick inspection checks\n- Deformed threads at the end of the threaded section \u2192 thread_top.\n- Damage along the middle of the shank \u2192 thread_side."
+ }
+]
