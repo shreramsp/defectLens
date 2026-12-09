@@ -1,0 +1,19 @@
+# Media for the slides, report and video
+
+- `screenshots/`: committed to GitHub. Before adding a screenshot, check it shows no email address, API key or token.
+- `recordings/`: local only (git-ignored, because recordings are large). The final presentation video is published separately and linked from the main README.
+
+## Screenshots so far
+
+| File | What it shows |
+|---|---|
+| `databricks_job_first_run_failed.png` | First cloud run: data step passed, training failed on a library version mismatch (protobuf). This is our "how we debugged it" example. |
+| `databricks_job_graph_success.png` | After the fix and **Repair run**: all three steps green (prepare_data → train_evaluate → register). |
+| `databricks_registry_smoke_test.png` | The model loaded back from the Unity Catalog registry (`@champion`) scoring three defective bottles and one good bottle correctly. |
+
+## Cloud run results (Databricks, PatchCore on bottle, serverless CPU)
+
+- validation: image AUROC 1.000 · pixel AUROC 0.985 · AUPRO 0.939
+- test: image AUROC 1.000 · pixel AUROC 0.986 · AUPRO 0.947 · F1 0.984
+- fit time 3.6 min · 486 ms per image on serverless CPU
+- quality gate passed → registered `workspace.defectlens.patchcore_bottle` version 1 → `@champion`

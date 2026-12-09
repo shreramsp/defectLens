@@ -55,3 +55,6 @@ results/agent_eval/*.html
 
 # stray local MLflow stores (tests, ad-hoc runs)
 /mlflow.db
+
+# screen recordings are large: keep them local, publish the final video separately
+media/recordings/
