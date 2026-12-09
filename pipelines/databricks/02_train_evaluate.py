@@ -35,6 +35,9 @@ if not os.environ.get("DEFECTLENS_SIMULATE"):   # the local simulator already ha
         assert pip("torch", "torchvision"), "Could not install PyTorch"
     local = (REPO_ROOT / "pyproject.toml").exists() and pip(f"{REPO_ROOT}[train]")
     assert local or pip("defectlens[train] @ git+https://github.com/shreramsp/defectLens.git"), "Could not install defectlens"
+    # TensorBoard's files are compiled with a newer protobuf than the serverless image ships (6.33.5),
+    # which fails with "VersionError: Detected incompatible Protobuf Gencode/Runtime versions".
+    assert pip("--upgrade", "protobuf>=6.33.6,<7"), "Could not upgrade protobuf"
     print("Installed defectlens from", "this Git folder" if local else "GitHub")
 
 # COMMAND ----------
