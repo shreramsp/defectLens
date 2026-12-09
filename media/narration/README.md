@@ -1,6 +1,6 @@
 # Video narration script
 
-The video is narrated by an **AI-generated voice** (Gemini text-to-speech, an Indian English voice), chosen by the team instead of recording their own voices. The video says so in its first sentence and in an on-screen caption, and the README notes it. The narration explains the project only; it does not name the team. The script below was written for this project; each heading names whose part of the work it covers.
+The video is narrated by an **AI-generated voice** (Gemini text-to-speech, an Indian English voice), chosen by the team instead of recording their own voices. The narration explains the project only; it does not name the team. The script below was written for this project; each heading names whose part of the work it covers.
 
 `python scripts/build_video.py --slides media/build/slides` turns each part into speech (cached in `media/build/tts/`) and lays it over the matching slide, or over the demo recording (`DEMO.mov`) at the times in `demo_timing.json`.
 
@@ -9,7 +9,7 @@ The video is narrated by an **AI-generated voice** (Gemini text-to-speech, an In
 ## Shreram's parts
 
 **S01 · Title · Shreram · 25 s**
-> This is DefectLens, an automated visual inspection system. The narration in this video is AI-generated. DefectLens finds defects in factory product photos, shows where they are, and writes an inspection report with repair steps, which a second AI then checks. We'll walk through the problem, how the system fits together, the data and the detectors, the cloud pipeline, the AI agents and how we evaluated them, and finally a live demo.
+> This is DefectLens, an automated visual inspection system. DefectLens finds defects in factory product photos, shows where they are, and writes an inspection report with repair steps, which a second AI then checks. We'll walk through the problem, how the system fits together, the data and the detectors, the cloud pipeline, the AI agents and how we evaluated them, and finally a live demo.
 
 **S02 · Problem and approach · Shreram · 35 s**
 > Many factories still check products by eye, which is slow and inconsistent. The hard part for machine learning is that defects are rare: you can't collect thousands of labelled examples of every scratch or crack. So we treat inspection as anomaly detection. The model only ever sees good products, learns what normal looks like, and flags anything that doesn't fit, with a heatmap showing where. But a heatmap alone doesn't tell a worker what to do, so four steps follow: spot the defect, describe it, retrieve the repair steps, and have an independent judge check the report.

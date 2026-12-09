@@ -357,7 +357,7 @@ def main() -> None:
             still_clip(images, None, secs, args.slides, out)
         else:
             secs = duration(audio[part]) + TAIL
-            caption = "Narration by an AI-generated voice" if (part == "S01" and synthetic) else None
+            caption = None
             still_clip(images, audio[part], secs, args.slides, out, caption)
         clips.append(out)
         timeline.append((part, t, secs))
