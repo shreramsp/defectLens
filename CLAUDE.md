@@ -52,7 +52,7 @@ DefectLens inspects factory product photos. Two anomaly detectors (**PatchCore**
 ## Current phase
 **Phases 0–8 built (9 Dec 2026).** All training, evaluation, agents, demo, cloud pipeline and docs are done and pushed. Open team actions:
 1. ✅ Hand scores done (15 reports, 9 Dec): judge within ±1 point 87–100%, stricter; κ ≈ 0 (ceiling effect). Filled into README, deck, report outline, nb05 Findings.
-2. ✅ Video built (9 Dec): 11:58, AI narration (Gemini TTS, voice ta-in-techagent-2), no team names in the video, file `deliverables/DefectLens_video.mp4` (git-ignored, 46 MB). The user uploads it to YouTube; then put the link in README.md and deliverables/README.md.
+2. ✅ Video on YouTube (unlisted, checked logged-out): https://youtu.be/9qgrB7kG2-U. Linked in README.md, deliverables/README.md and the rubric map.
 3. The team writes the report prose from `docs/report_outline.md`.
 
 ## What's next

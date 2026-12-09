@@ -12,7 +12,7 @@ Every rubric requirement, the artifact that covers it, and who led it. **S** = S
 | D3 | Public GitHub URL, accessible without login | https://github.com/shreramsp/defectLens | S | ✅ |
 | D4 | README with details | [`README.md`](../README.md): purpose, architecture, inputs/outputs, metrics, results, retrain/infer, links, contributions | S + K | ✅ (video link pending) |
 | D5 | Presentation deck in the repo | [`deliverables/DefectLens_slides.pptx`](../deliverables/DefectLens_slides.pptx), 15 slides with speaker notes | S + K | ✅ |
-| D6 | 15-minute video, all members present their contributions | Plan: [`docs/video_run_of_show.md`](video_run_of_show.md); link goes in the README | S + K | 🟡 record and upload |
+| D6 | 15-minute video, all members present their contributions | https://youtu.be/9qgrB7kG2-U (11:54, on YouTube, opens without signing in); plan in [`docs/video_run_of_show.md`](video_run_of_show.md); linked from the README | S + K | ✅ |
 | D7 | Video covers purpose, alternatives, tuning, deployment, it works, MLOps/AgentOps, evaluation | Run-of-show maps each item to a slide or demo step | S + K | ✅ planned |
 | D8 | Cloud MLOps lifecycle | Databricks job, prepare → train/eval → gate → register ([`pipelines/databricks/`](../pipelines/databricks/), [`media/screenshots/`](../media/screenshots/)) | S | ✅ ran green |
 | D9 | Multimodal, multi-agent, multi-step workflow | Describe (image + heatmap) → Retrieve → Report → Judge ([`workflow.py`](../src/defectlens/agents/workflow.py), [`04_agents.ipynb`](../notebooks/04_agents.ipynb)) | K | ✅ |
@@ -79,6 +79,6 @@ Figures in [`results/figures/03_evaluate/`](../results/figures/03_evaluate/) unl
 
 ## Remaining team actions
 
-1. Hand-score the 15 reports (`results/agent_eval/hand_scoring.html` → `human_scores.csv`); Claude then re-runs the agreement cell and fills κ into the README, deck and report outline.
-2. Record the video using [`video_run_of_show.md`](video_run_of_show.md), upload it, and put the link in the README.
+1. ✅ Hand scores (15 reports) done; agreement filled in.
+2. ✅ Video recorded and uploaded: https://youtu.be/9qgrB7kG2-U
 3. Write the report prose from the outline.
