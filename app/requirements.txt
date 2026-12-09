@@ -1,0 +1,7 @@
+# Hugging Face Space (CPU). CPU-only PyTorch wheels keep the image small.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+anomalib==2.9.0
+defectlens[agents] @ git+https://github.com/shreramsp/defectLens.git
+huggingface_hub
