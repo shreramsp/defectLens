@@ -67,3 +67,4 @@ media/narration/*.mov
 media/narration/*.mp4
 media/build/
 ~$*
+deliverables/*.mp4

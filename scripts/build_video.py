@@ -1,8 +1,9 @@
 """Assemble the presentation video: slides + Databricks screenshots + demo recording + synthetic narration.
 
 The narration text lives in media/narration/README.md (parts S01 … S15b over the slides, D1 … D5 over the demo).
-Each part is read by a team member and saved as media/narration/<part>.m4a (or .wav / .mp3 / .aiff). For a
-preview before the recordings exist, ``--tts VOICE`` fills the missing parts with macOS text-to-speech.
+Each part is spoken by an AI voice: ``--voice gemini:<voice id>`` (Gemini text-to-speech, needs GEMINI_API_KEY;
+each part is cached in media/build/tts/ by its text and voice) or ``--voice say:<name>`` (macOS, for quick
+previews). A recording saved as media/narration/<part>.m4a (or .wav / .mp3) takes precedence over the AI voice.
 
 Demo: media/narration/DEMO.(mov|mp4) is a silent screen recording. media/narration/demo_timing.json gives, in the
 recording's own seconds: "parts" (when each demo part starts), "cuts" (idle stretches to drop), "crop" (w, h, x, y:
@@ -12,7 +13,7 @@ Without a recording, the demo parts are spoken over the "Live demo" slide (usefu
 
 Output: media/recordings/DefectLens_video.mp4 (1920x1080, H.264, AAC).
 
-Usage:  python scripts/build_video.py --slides media/build/slides [--tts Daniel --rate 150]
+Usage:  python scripts/build_video.py --slides media/build/slides --voice gemini:en-in-podcaster-3
 """
 
 from __future__ import annotations
@@ -87,20 +88,57 @@ def script_parts() -> dict[str, str]:
     }
 
 
-def collect_audio(parts: dict[str, str], voice: str | None, rate: int) -> tuple[dict[str, Path], list[str]]:
-    """Use each part's recording; fill missing parts with text-to-speech if a voice is given."""
+def gemini_tts(text: str, voice: str, out: Path, model: str = "gemini-3.8-flash-tts") -> None:
+    """One request per part; the API returns a 24 kHz mono WAV."""
+    import base64
+    import os
+    import urllib.request
+
+    body = {
+        "contents": [{"parts": [{"text": text}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
+        },
+    }
+    req = urllib.request.Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+        data=json.dumps(body).encode(),
+        headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"], "Content-Type": "application/json"},
+    )
+    for attempt in range(3):
+        try:
+            d = json.load(urllib.request.urlopen(req, timeout=300))
+            out.write_bytes(base64.b64decode(d["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]))
+            usage = d.get("usageMetadata", {})
+            with open(BUILD / "tts" / "usage.jsonl", "a") as log:
+                log.write(json.dumps({"part": out.stem, "voice": voice, "model": model, **usage}) + "\n")
+            return
+        except Exception as err:  # noqa: BLE001 - retry transient API errors
+            if attempt == 2:
+                raise RuntimeError(f"Gemini TTS failed for {out.stem}: {err}") from err
+
+
+def collect_audio(parts: dict[str, str], voice: str | None) -> tuple[dict[str, Path], list[str]]:
+    """Use a part's recording if there is one; otherwise speak it with the AI voice (cached by text and voice)."""
+    import hashlib
+
     out = BUILD / "tts"
     out.mkdir(parents=True, exist_ok=True)
     audio, synthetic = {}, []
     for name, text in parts.items():
-        rec = next(
-            (NARR / f"{name}{e}" for e in (".m4a", ".wav", ".mp3", ".aiff") if (NARR / f"{name}{e}").exists()), None
-        )
+        rec = next((NARR / f"{name}{e}" for e in (".m4a", ".wav", ".mp3") if (NARR / f"{name}{e}").exists()), None)
         if rec is None:
             if voice is None:
-                raise SystemExit(f"No recording for {name} (media/narration/{name}.m4a); pass --tts for a preview.")
-            rec = out / f"{name}.aiff"
-            run(["say", "-v", voice, "-r", str(rate), "-o", str(rec), text])
+                raise SystemExit(f"No recording for {name}; pass --voice gemini:<id> or --voice say:<name>.")
+            engine, vid = voice.split(":", 1)
+            tag = hashlib.sha1(f"{voice}|{text}".encode()).hexdigest()[:10]
+            rec = out / f"{name}_{tag}.{'wav' if engine == 'gemini' else 'aiff'}"
+            if not rec.exists():
+                if engine == "gemini":
+                    gemini_tts(text, vid, rec)
+                else:
+                    run(["say", "-v", vid, "-r", "150", "-o", str(rec), text])
             synthetic.append(name)
         audio[name] = rec
     return audio, synthetic
@@ -268,8 +306,7 @@ def demo_segment(src: Path, pieces: list[tuple[float, float]], audio: Path, out:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--slides", type=Path, required=True, help="folder with slide-01.png … rendered from the deck")
-    ap.add_argument("--tts", default=None, help="macOS voice for parts not yet recorded (preview only)")
-    ap.add_argument("--rate", type=int, default=150, help="speaking rate, words per minute")
+    ap.add_argument("--voice", default=None, help="gemini:<voice id> or say:<macOS voice> for parts not recorded")
     ap.add_argument("--out", type=Path, default=ROOT / "media" / "recordings" / "DefectLens_video.mp4")
     args = ap.parse_args()
 
@@ -286,7 +323,7 @@ def main() -> None:
     ]
     if missing:
         raise SystemExit(f"Missing narration parts in media/narration/README.md: {missing}")
-    audio, synthetic = collect_audio(parts, args.tts, args.rate)
+    audio, synthetic = collect_audio(parts, args.voice)
 
     demo_src = next((NARR / f"DEMO{e}" for e in (".mov", ".mp4", ".m4v") if (NARR / f"DEMO{e}").exists()), None)
     timing_file = NARR / "demo_timing.json"
@@ -320,7 +357,7 @@ def main() -> None:
             still_clip(images, None, secs, args.slides, out)
         else:
             secs = duration(audio[part]) + TAIL
-            caption = "PREVIEW - placeholder voice" if synthetic else None
+            caption = "Narration by an AI-generated voice" if (part == "S01" and synthetic) else None
             still_clip(images, audio[part], secs, args.slides, out, caption)
         clips.append(out)
         timeline.append((part, t, secs))
@@ -343,6 +380,35 @@ def main() -> None:
             "copy",
             "-movflags",
             "+faststart",
+            str(BUILD / "joined.mp4"),
+        ]
+    )
+    joined_secs = duration(BUILD / "joined.mp4")
+    # Final pass: even loudness across parts (EBU R128) and a short fade in and out.
+    run(
+        [
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(BUILD / "joined.mp4"),
+            "-vf",
+            f"fade=t=in:st=0:d=0.6,fade=t=out:st={joined_secs - 1.2:.3f}:d=1.2",
+            "-af",
+            f"loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=in:st=0:d=0.4,afade=t=out:st={joined_secs - 1.2:.3f}:d=1.2",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "medium",
+            "-crf",
+            "20",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "160k",
+            "-ar",
+            "48000",
+            "-movflags",
+            "+faststart",
             str(args.out),
         ]
     )
@@ -355,7 +421,7 @@ def main() -> None:
         f"{args.out.stat().st_size / 1e6:.0f} MB"
     )
     if synthetic:
-        print(f"Placeholder voice used for: {', '.join(synthetic)}")
+        print(f"AI voice ({args.voice}) used for {len(synthetic)} parts")
     if not 600 <= total <= 900:
         print("NOTE: the course requires 10–15 minutes in total.")
 

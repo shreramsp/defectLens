@@ -2,9 +2,9 @@
 
 **Format:** the story goes from the big picture to the details: the problem, then how the whole system fits together with its tools, then each part (data, detectors, results, cloud pipeline, MLOps, agents, their evaluation), the key decisions and alternatives, the recorded demo, and the wrap-up. About 9 minutes of slides ([`deliverables/DefectLens_slides.pptx`](../deliverables/DefectLens_slides.pptx), 17 slides, including two Databricks screenshots), 3.5 minutes of demo and 1 minute of wrap-up.
 
-**Narration:** Shreram and Sankalp each read their own parts from the script in [`media/narration/README.md`](../media/narration/README.md), one audio file per part. The script is finalised after the demo is recorded, so the demo narration matches it.
+**Narration:** an AI-generated voice (Gemini text-to-speech, voice `ta-in-techagent-2`, a Tamil Nadu English voice), chosen by the team. The video says so in its first sentence and in an on-screen caption. The narration explains the project and does not name the team; the video's slides are rendered without names or presenter labels (the PowerPoint keeps them). Script: [`media/narration/README.md`](../media/narration/README.md). Every generated part was transcribed back and compared with the script.
 
-**Assembly:** `python scripts/build_video.py --slides media/build/slides` lays each recorded part over the slide images, cuts the demo recording at the times in `media/narration/demo_timing.json`, and writes `media/recordings/DefectLens_video.mp4`. When narration is longer than a stretch of demo video, the last frame is held until it ends.
+**Assembly:** `python scripts/build_video.py --slides media/build/slides --voice gemini:ta-in-techagent-2` speaks each part and lays it over the slide images, cuts the demo recording at the times in `media/narration/demo_timing.json`, and writes `media/recordings/DefectLens_video.mp4`. When narration is longer than a stretch of demo video, the last frame is held until it ends.
 
 ## Timeline
 
