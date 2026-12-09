@@ -27,13 +27,23 @@ class Detector:
         self.threshold = float(self.meta["threshold"])
         self.device = device
         self.model = load_trained_model(self.model_name, self.meta["params"], package_dir / "model.ckpt").to(device)
+        # Resize exactly as during evaluation. anomalib's datamodule resizes each image with the pre-processor's
+        # Resize (antialiased) before batching; calling the model on a full-size image would instead use the
+        # export-friendly resize inside forward() (no antialiasing) and shift scores by a few hundredths.
+        from anomalib.data.transforms.utils import extract_transforms_by_type
+        from torchvision.transforms.v2 import Resize
+
+        resizes = extract_transforms_by_type(self.model.pre_processor.transform, Resize)
+        self.resize = resizes[0] if resizes else None
 
     @torch.no_grad()
     def predict(self, image: Image.Image) -> dict:
         """Score one image. Returns the normalized score, decision, heatmap (256×256) and latency."""
         img = image.convert("RGB")
-        x = torch.from_numpy(np.asarray(img, dtype=np.float32) / 255.0).permute(2, 0, 1)[None].to(self.device)
         t0 = time.perf_counter()
+        x = torch.from_numpy(np.asarray(img, dtype=np.float32) / 255.0).permute(2, 0, 1)[None].to(self.device)
+        if self.resize is not None:
+            x = self.resize(x)
         out = self.model(x)  # pre-processing + model + post-processing (normalization)
         latency_ms = (time.perf_counter() - t0) * 1000
         score = float(out.pred_score.reshape(-1)[0])

@@ -1,0 +1,591 @@
+{
+  "sweep/A": {
+    "run_id": "patchcore-screw-168f2a90",
+    "model": "patchcore",
+    "category": "screw",
+    "stage": "sweep",
+    "params": {
+      "backbone": "wide_resnet50_2",
+      "coreset_sampling_ratio": 0.1
+    },
+    "max_steps": null,
+    "fit_seconds": 190.02851751100025,
+    "predict_seconds": 5.438557674999174,
+    "threshold": 0.5,
+    "val": {
+      "n_images": 78,
+      "n_defective": 58,
+      "image_auroc": 0.9758620689655172,
+      "pixel_auroc": 0.9899512928127291,
+      "aupro": 0.9500687121095854,
+      "f1": 0.9572649572649573,
+      "precision": 0.9491525423728814,
+      "recall": 0.9655172413793104,
+      "accuracy": 0.9358974358974359,
+      "threshold": 0.5
+    },
+    "latency_ms_cpu": 1742.980680999608,
+    "latency_ms_gpu": 51.85778150007536,
+    "size_mb": 300.939612,
+    "n_params_m": 24.862528,
+    "checkpoint_mb": 301.053669,
+    "device": "Tesla T4",
+    "mlflow_run_id": "4ae81b4670a64e26a03a0a4917604e44",
+    "test": {
+      "n_images": 82,
+      "n_defective": 61,
+      "image_auroc": 0.960967993754879,
+      "pixel_auroc": 0.9878875514297961,
+      "aupro": 0.9293781094350447,
+      "f1": 0.9344262295081968,
+      "precision": 0.9344262295081968,
+      "recall": 0.9344262295081968,
+      "accuracy": 0.9024390243902439,
+      "threshold": 0.5
+    },
+    "anomalib_test": {
+      "image_AUROC": 0.960968017578125,
+      "image_F1Score": 0.9344262480735779,
+      "pixel_AUROC": 0.9879815578460693,
+      "pixel_AUPRO": 0.9291359186172485
+    }
+  },
+  "sweep/B": {
+    "run_id": "patchcore-screw-a38059be",
+    "model": "patchcore",
+    "category": "screw",
+    "stage": "sweep",
+    "params": {
+      "backbone": "wide_resnet50_2",
+      "coreset_sampling_ratio": 0.01
+    },
+    "max_steps": null,
+    "fit_seconds": 33.929879016000086,
+    "predict_seconds": 3.5419323189998977,
+    "threshold": 0.5,
+    "val": {
+      "n_images": 78,
+      "n_defective": 58,
+      "image_auroc": 0.9612068965517242,
+      "pixel_auroc": 0.9821737581720325,
+      "aupro": 0.916982738032297,
+      "f1": 0.95,
+      "precision": 0.9193548387096774,
+      "recall": 0.9827586206896551,
+      "accuracy": 0.9230769230769231,
+      "threshold": 0.5
+    },
+    "latency_ms_cpu": 595.2101829998355,
+    "latency_ms_gpu": 18.33210799986773,
+    "size_mb": 119.740764,
+    "n_params_m": 24.862528,
+    "checkpoint_mb": 119.854821,
+    "device": "Tesla T4",
+    "mlflow_run_id": "83ece0b0f7fa4422b0c93ba36f04c22f"
+  },
+  "sweep/C": {
+    "run_id": "patchcore-screw-e8e387c3",
+    "model": "patchcore",
+    "category": "screw",
+    "stage": "sweep",
+    "params": {
+      "backbone": "resnet18",
+      "coreset_sampling_ratio": 0.1
+    },
+    "max_steps": null,
+    "fit_seconds": 185.1712852260007,
+    "predict_seconds": 3.47131477000039,
+    "threshold": 0.5,
+    "val": {
+      "n_images": 78,
+      "n_defective": 58,
+      "image_auroc": 0.9620689655172413,
+      "pixel_auroc": 0.9910733017968337,
+      "aupro": 0.9437822118084657,
+      "f1": 0.9743589743589743,
+      "precision": 0.9661016949152542,
+      "recall": 0.9827586206896551,
+      "accuracy": 0.9615384615384616,
+      "threshold": 0.5
+    },
+    "latency_ms_cpu": 585.3406500009442,
+    "latency_ms_gpu": 18.47227250073047,
+    "size_mb": 61.48518,
+    "n_params_m": 2.782784,
+    "checkpoint_mb": 61.531701,
+    "device": "Tesla T4",
+    "mlflow_run_id": "aa8657ab44eb4c9387d8c72cbe2c7c4a"
+  },
+  "sweep/D": {
+    "run_id": "efficientad-screw-a8ec2cce",
+    "model": "efficientad",
+    "category": "screw",
+    "stage": "sweep",
+    "params": {
+      "model_size": "small",
+      "imagenet_dir": "/content/datasets/imagenette"
+    },
+    "max_steps": 3000,
+    "fit_seconds": 839.6650130649996,
+    "predict_seconds": 4.593991861000177,
+    "threshold": 0.5,
+    "val": {
+      "n_images": 78,
+      "n_defective": 58,
+      "image_auroc": 0.6689655172413793,
+      "pixel_auroc": 0.9601941775561844,
+      "aupro": 0.8723037360725754,
+      "f1": 0.8656716417910447,
+      "precision": 0.7631578947368421,
+      "recall": 1.0,
+      "accuracy": 0.7692307692307693,
+      "threshold": 0.5
+    },
+    "latency_ms_cpu": 1403.6838129995886,
+    "latency_ms_gpu": 53.14280400034477,
+    "size_mb": 32.234512,
+    "n_params_m": 8.058628,
+    "checkpoint_mb": 75.200499,
+    "device": "Tesla T4",
+    "mlflow_run_id": "3221e6e3c0204ed994e9106d5e7d4534"
+  },
+  "sweep/E": {
+    "run_id": "efficientad-screw-c161e4cf",
+    "model": "efficientad",
+    "category": "screw",
+    "stage": "sweep",
+    "params": {
+      "model_size": "small",
+      "imagenet_dir": "/content/datasets/imagenette"
+    },
+    "max_steps": 6000,
+    "fit_seconds": 1588.3069457809997,
+    "predict_seconds": 4.229489676999947,
+    "threshold": 0.5,
+    "val": {
+      "n_images": 78,
+      "n_defective": 58,
+      "image_auroc": 0.8801724137931035,
+      "pixel_auroc": 0.9706172358143871,
+      "aupro": 0.8913637118358964,
+      "f1": 0.9032258064516129,
+      "precision": 0.8484848484848485,
+      "recall": 0.9655172413793104,
+      "accuracy": 0.8461538461538461,
+      "threshold": 0.5
+    },
+    "latency_ms_cpu": 1384.5514860004187,
+    "latency_ms_gpu": 52.583526000489655,
+    "size_mb": 32.234512,
+    "n_params_m": 8.058628,
+    "checkpoint_mb": 75.200499,
+    "device": "Tesla T4",
+    "mlflow_run_id": "fddc3a7e1e7547e3bbf7af6ddb0d43d0"
+  },
+  "final/patchcore/carpet": {
+    "run_id": "patchcore-carpet-168f2a90",
+    "model": "patchcore",
+    "category": "carpet",
+    "stage": "final",
+    "params": {
+      "backbone": "wide_resnet50_2",
+      "coreset_sampling_ratio": 0.1
+    },
+    "max_steps": null,
+    "fit_seconds": 169.5557963150004,
+    "predict_seconds": 6.729681016000541,
+    "threshold": 0.5,
+    "val": {
+      "n_images": 56,
+      "n_defective": 42,
+      "image_auroc": 0.9931972789115646,
+      "pixel_auroc": 0.9925594523877579,
+      "aupro": 0.9600216977262318,
+      "f1": 0.9879518072289156,
+      "precision": 1.0,
+      "recall": 0.9761904761904762,
+      "accuracy": 0.9821428571428571,
+      "threshold": 0.5
+    },
+    "latency_ms_cpu": 1737.3356219995912,
+    "latency_ms_gpu": 43.32915550094185,
+    "size_mb": 275.773788,
+    "n_params_m": 24.862528,
+    "checkpoint_mb": 275.887845,
+    "device": "Tesla T4",
+    "mlflow_run_id": "ce5f69268ba24f1ead4a5a28f892fa8f",
+    "test": {
+      "n_images": 61,
+      "n_defective": 47,
+      "image_auroc": 0.9832826747720365,
+      "pixel_auroc": 0.9890494593505142,
+      "aupro": 0.9289320054983284,
+      "f1": 0.9555555555555556,
+      "precision": 1.0,
+      "recall": 0.9148936170212766,
+      "accuracy": 0.9344262295081968,
+      "threshold": 0.5
+    },
+    "anomalib_test": {
+      "image_AUROC": 0.9832826852798462,
+      "image_F1Score": 0.9555555582046509,
+      "pixel_AUROC": 0.98904949426651,
+      "pixel_AUPRO": 0.9376953840255737
+    }
+  },
+  "final/patchcore/grid": {
+    "run_id": "patchcore-grid-168f2a90",
+    "model": "patchcore",
+    "category": "grid",
+    "stage": "final",
+    "params": {
+      "backbone": "wide_resnet50_2",
+      "coreset_sampling_ratio": 0.1
+    },
+    "max_steps": null,
+    "fit_seconds": 136.05674559100044,
+    "predict_seconds": 4.130406049998783,
+    "threshold": 0.5,
+    "val": {
+      "n_images": 37,
+      "n_defective": 27,
+      "image_auroc": 0.9814814814814815,
+      "pixel_auroc": 0.9831657936857195,
+      "aupro": 0.9082441708807847,
+      "f1": 0.9629629629629629,
+      "precision": 0.9629629629629629,
+      "recall": 0.9629629629629629,
+      "accuracy": 0.9459459459459459,
+      "threshold": 0.5
+    },
+    "latency_ms_cpu": 1477.1377999986726,
+    "latency_ms_gpu": 42.25068050072878,
+    "size_mb": 265.703772,
+    "n_params_m": 24.862528,
+    "checkpoint_mb": 265.817829,
+    "device": "Tesla T4",
+    "mlflow_run_id": "24a54c59c29c4dc79f3e78c21ab1d9a0",
+    "test": {
+      "n_images": 41,
+      "n_defective": 30,
+      "image_auroc": 0.996969696969697,
+      "pixel_auroc": 0.9796827181144987,
+      "aupro": 0.9151748834584317,
+      "f1": 0.9830508474576272,
+      "precision": 1.0,
+      "recall": 0.9666666666666667,
+      "accuracy": 0.975609756097561,
+      "threshold": 0.5
+    },
+    "anomalib_test": {
+      "image_AUROC": 0.9969698190689087,
+      "image_F1Score": 0.9830508232116699,
+      "pixel_AUROC": 0.979682445526123,
+      "pixel_AUPRO": 0.9114307761192322
+    }
+  },
+  "final/patchcore/bottle": {
+    "run_id": "patchcore-bottle-168f2a90",
+    "model": "patchcore",
+    "category": "bottle",
+    "stage": "final",
+    "params": {
+      "backbone": "wide_resnet50_2",
+      "coreset_sampling_ratio": 0.1
+    },
+    "max_steps": null,
+    "fit_seconds": 98.15821008300009,
+    "predict_seconds": 3.862084454000069,
+    "threshold": 0.5,
+    "val": {
+      "n_images": 41,
+      "n_defective": 31,
+      "image_auroc": 1.0,
+      "pixel_auroc": 0.9851634833176057,
+      "aupro": 0.9412350226276961,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "accuracy": 1.0,
+      "threshold": 0.5
+    },
+    "latency_ms_cpu": 1230.7903029995941,
+    "latency_ms_gpu": 38.52502300105698,
+    "size_mb": 231.100764,
+    "n_params_m": 24.862528,
+    "checkpoint_mb": 231.214821,
+    "device": "Tesla T4",
+    "mlflow_run_id": "565930996c5e4f8fb6d28a5b326cee5e",
+    "test": {
+      "n_images": 42,
+      "n_defective": 32,
+      "image_auroc": 1.0,
+      "pixel_auroc": 0.9861782973823525,
+      "aupro": 0.9485927174243823,
+      "f1": 0.9841269841269841,
+      "precision": 1.0,
+      "recall": 0.96875,
+      "accuracy": 0.9761904761904762,
+      "threshold": 0.5
+    },
+    "anomalib_test": {
+      "image_AUROC": 1.0000001192092896,
+      "image_F1Score": 0.9841269850730896,
+      "pixel_AUROC": 0.9861782193183899,
+      "pixel_AUPRO": 0.9486197829246521
+    }
+  },
+  "final/patchcore/screw": {
+    "run_id": "patchcore-screw-168f2a90",
+    "model": "patchcore",
+    "category": "screw",
+    "stage": "sweep",
+    "params": {
+      "backbone": "wide_resnet50_2",
+      "coreset_sampling_ratio": 0.1
+    },
+    "max_steps": null,
+    "fit_seconds": 190.02851751100025,
+    "predict_seconds": 5.438557674999174,
+    "threshold": 0.5,
+    "val": {
+      "n_images": 78,
+      "n_defective": 58,
+      "image_auroc": 0.9758620689655172,
+      "pixel_auroc": 0.9899512928127291,
+      "aupro": 0.9500687121095854,
+      "f1": 0.9572649572649573,
+      "precision": 0.9491525423728814,
+      "recall": 0.9655172413793104,
+      "accuracy": 0.9358974358974359,
+      "threshold": 0.5
+    },
+    "latency_ms_cpu": 1742.980680999608,
+    "latency_ms_gpu": 51.85778150007536,
+    "size_mb": 300.939612,
+    "n_params_m": 24.862528,
+    "checkpoint_mb": 301.053669,
+    "device": "Tesla T4",
+    "mlflow_run_id": "4ae81b4670a64e26a03a0a4917604e44",
+    "test": {
+      "n_images": 82,
+      "n_defective": 61,
+      "image_auroc": 0.960967993754879,
+      "pixel_auroc": 0.9878875514297961,
+      "aupro": 0.9293781094350447,
+      "f1": 0.9344262295081968,
+      "precision": 0.9344262295081968,
+      "recall": 0.9344262295081968,
+      "accuracy": 0.9024390243902439,
+      "threshold": 0.5
+    },
+    "anomalib_test": {
+      "image_AUROC": 0.960968017578125,
+      "image_F1Score": 0.9344262480735779,
+      "pixel_AUROC": 0.9879815578460693,
+      "pixel_AUPRO": 0.9291359186172485
+    }
+  },
+  "final/efficientad/carpet": {
+    "run_id": "efficientad-carpet-c161e4cf",
+    "model": "efficientad",
+    "category": "carpet",
+    "stage": "final",
+    "params": {
+      "model_size": "small",
+      "imagenet_dir": "/content/datasets/imagenette"
+    },
+    "max_steps": 6000,
+    "fit_seconds": 1679.9847381399995,
+    "predict_seconds": 5.379437448000317,
+    "threshold": 0.5,
+    "val": {
+      "n_images": 56,
+      "n_defective": 42,
+      "image_auroc": 0.9880952380952381,
+      "pixel_auroc": 0.9489500480923795,
+      "aupro": 0.8974702710421322,
+      "f1": 0.9879518072289156,
+      "precision": 1.0,
+      "recall": 0.9761904761904762,
+      "accuracy": 0.9821428571428571,
+      "threshold": 0.5
+    },
+    "latency_ms_cpu": 3051.8070670004818,
+    "latency_ms_gpu": 51.486328001374204,
+    "size_mb": 32.234512,
+    "n_params_m": 8.058628,
+    "checkpoint_mb": 75.200499,
+    "device": "Tesla T4",
+    "mlflow_run_id": "de45219c09d64cc687f2d323350686e0",
+    "test": {
+      "n_images": 61,
+      "n_defective": 47,
+      "image_auroc": 0.9802431610942248,
+      "pixel_auroc": 0.9591095130106408,
+      "aupro": 0.897128044467344,
+      "f1": 0.9438202247191011,
+      "precision": 1.0,
+      "recall": 0.8936170212765957,
+      "accuracy": 0.9180327868852459,
+      "threshold": 0.5
+    },
+    "anomalib_test": {
+      "image_AUROC": 0.9802430868148804,
+      "image_F1Score": 0.9438202381134033,
+      "pixel_AUROC": 0.9591101408004761,
+      "pixel_AUPRO": 0.9140551686286926
+    }
+  },
+  "final/efficientad/grid": {
+    "run_id": "efficientad-grid-c161e4cf",
+    "model": "efficientad",
+    "category": "grid",
+    "stage": "final",
+    "params": {
+      "model_size": "small",
+      "imagenet_dir": "/content/datasets/imagenette"
+    },
+    "max_steps": 6000,
+    "fit_seconds": 1487.1540365420005,
+    "predict_seconds": 1.539144333000877,
+    "threshold": 0.5,
+    "val": {
+      "n_images": 37,
+      "n_defective": 27,
+      "image_auroc": 0.9888888888888888,
+      "pixel_auroc": 0.9353083596196864,
+      "aupro": 0.9050280725923545,
+      "f1": 0.9811320754716981,
+      "precision": 1.0,
+      "recall": 0.9629629629629629,
+      "accuracy": 0.972972972972973,
+      "threshold": 0.5
+    },
+    "latency_ms_cpu": 78.6092499984079,
+    "size_mb": 32.234512,
+    "n_params_m": 8.058628,
+    "checkpoint_mb": 75.199411,
+    "device": "Apple M4 GPU (MPS), Colab GPU quota exhausted",
+    "mlflow_run_id": "b7ceab6ac9e343c092a9499d48d7939b",
+    "test": {
+      "n_images": 41,
+      "n_defective": 30,
+      "image_auroc": 1.0,
+      "pixel_auroc": 0.9243346084868888,
+      "aupro": 0.8679419272353494,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "accuracy": 1.0,
+      "threshold": 0.5
+    },
+    "anomalib_test": {
+      "image_AUROC": 1.0000001192092896,
+      "image_F1Score": 1.0,
+      "pixel_AUROC": 0.9243353605270386,
+      "pixel_AUPRO": 0.8611534833908081
+    }
+  },
+  "final/efficientad/bottle": {
+    "run_id": "efficientad-bottle-c161e4cf",
+    "model": "efficientad",
+    "category": "bottle",
+    "stage": "final",
+    "params": {
+      "model_size": "small",
+      "imagenet_dir": "/content/datasets/imagenette"
+    },
+    "max_steps": 6000,
+    "fit_seconds": 1520.5152606670017,
+    "predict_seconds": 1.7292505000004894,
+    "threshold": 0.5,
+    "val": {
+      "n_images": 41,
+      "n_defective": 31,
+      "image_auroc": 1.0,
+      "pixel_auroc": 0.9779342237487427,
+      "aupro": 0.9225999504309059,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "accuracy": 1.0,
+      "threshold": 0.5
+    },
+    "latency_ms_cpu": 78.70162499966682,
+    "size_mb": 32.234512,
+    "n_params_m": 8.058628,
+    "checkpoint_mb": 75.199411,
+    "device": "Apple M4 GPU (MPS), Colab GPU quota exhausted",
+    "mlflow_run_id": "db4774a6f53247b0b3351e806558c84a",
+    "test": {
+      "n_images": 42,
+      "n_defective": 32,
+      "image_auroc": 1.0,
+      "pixel_auroc": 0.9779670994259693,
+      "aupro": 0.9245494748437052,
+      "f1": 0.9841269841269841,
+      "precision": 1.0,
+      "recall": 0.96875,
+      "accuracy": 0.9761904761904762,
+      "threshold": 0.5
+    },
+    "anomalib_test": {
+      "image_AUROC": 1.0,
+      "image_F1Score": 0.9841269850730896,
+      "pixel_AUROC": 0.9779715538024902,
+      "pixel_AUPRO": 0.9289265275001526
+    }
+  },
+  "final/efficientad/screw": {
+    "run_id": "efficientad-screw-c161e4cf",
+    "model": "efficientad",
+    "category": "screw",
+    "stage": "sweep",
+    "params": {
+      "model_size": "small",
+      "imagenet_dir": "/content/datasets/imagenette"
+    },
+    "max_steps": 6000,
+    "fit_seconds": 1588.3069457809997,
+    "predict_seconds": 4.229489676999947,
+    "threshold": 0.5,
+    "val": {
+      "n_images": 78,
+      "n_defective": 58,
+      "image_auroc": 0.8801724137931035,
+      "pixel_auroc": 0.9706172358143871,
+      "aupro": 0.8913637118358964,
+      "f1": 0.9032258064516129,
+      "precision": 0.8484848484848485,
+      "recall": 0.9655172413793104,
+      "accuracy": 0.8461538461538461,
+      "threshold": 0.5
+    },
+    "latency_ms_cpu": 1384.5514860004187,
+    "latency_ms_gpu": 52.583526000489655,
+    "size_mb": 32.234512,
+    "n_params_m": 8.058628,
+    "checkpoint_mb": 75.200499,
+    "device": "Tesla T4",
+    "mlflow_run_id": "fddc3a7e1e7547e3bbf7af6ddb0d43d0",
+    "test": {
+      "n_images": 82,
+      "n_defective": 61,
+      "image_auroc": 0.8797814207650273,
+      "pixel_auroc": 0.9824076636371889,
+      "aupro": 0.9561098449135834,
+      "f1": 0.8805970149253731,
+      "precision": 0.8082191780821918,
+      "recall": 0.9672131147540983,
+      "accuracy": 0.8048780487804879,
+      "threshold": 0.5
+    },
+    "anomalib_test": {
+      "image_AUROC": 0.8797814249992371,
+      "image_F1Score": 0.8805969953536987,
+      "pixel_AUROC": 0.9827014803886414,
+      "pixel_AUPRO": 0.9560288786888123
+    }
+  }
+}
