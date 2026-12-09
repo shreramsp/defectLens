@@ -1,0 +1,23 @@
+model,kind,category,defect type,score,threshold,area %,image
+PatchCore,missed,carpet,metal_contamination,0.26397478580474854,0.5,0.1617431640625,000.png
+PatchCore,missed,bottle,contamination,0.42790085077285767,0.5,2.62451171875,003.png
+PatchCore,missed,carpet,metal_contamination,0.4439689517021179,0.5,0.3204345703125,001.png
+PatchCore,missed,grid,glue,0.46483826637268066,0.5,0.482177734375,001.png
+PatchCore,missed,carpet,thread,0.4648546576499939,0.5,0.19378662109375,009.png
+PatchCore,missed,screw,thread_side,0.46928641200065613,0.5,0.40283203125,012.png
+PatchCore,false alarm,screw,good,0.6806390285491943,0.5,0.0,035.png
+PatchCore,false alarm,screw,good,0.6801394820213318,0.5,0.0,005.png
+PatchCore,false alarm,screw,good,0.5500263571739197,0.5,0.0,022.png
+PatchCore,false alarm,screw,good,0.545035183429718,0.5,0.0,003.png
+EfficientAD,missed,carpet,thread,0.4191797375679016,0.5,0.66375732421875,015.png
+EfficientAD,missed,carpet,metal_contamination,0.42569857835769653,0.5,0.1617431640625,000.png
+EfficientAD,missed,carpet,thread,0.4280243515968323,0.5,0.52032470703125,014.png
+EfficientAD,missed,carpet,color,0.48238611221313477,0.5,2.40325927734375,006.png
+EfficientAD,missed,screw,thread_side,0.48679855465888977,0.5,0.23193359375,018.png
+EfficientAD,missed,screw,scratch_neck,0.4937897026538849,0.5,0.15716552734375,011.png
+EfficientAD,false alarm,screw,good,0.686214804649353,0.5,0.0,001.png
+EfficientAD,false alarm,screw,good,0.6275400519371033,0.5,0.0,020.png
+EfficientAD,false alarm,screw,good,0.6147628426551819,0.5,0.0,010.png
+EfficientAD,false alarm,screw,good,0.6127004027366638,0.5,0.0,024.png
+EfficientAD,false alarm,screw,good,0.6005218029022217,0.5,0.0,006.png
+EfficientAD,false alarm,screw,good,0.5775611996650696,0.5,0.0,005.png
