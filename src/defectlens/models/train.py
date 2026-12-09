@@ -157,6 +157,19 @@ def measure_latency(model, device: str, n: int = 20, warmup: int = 3, size: int 
     return float(np.median(times))
 
 
+def _plain_callbacks() -> list:
+    """Plain-text progress bar and model summary.
+
+    Lightning picks its "rich" progress bar whenever the ``rich`` library is installed. In
+    Jupyter through the VS Code Colab extension, that bar's output loops back into itself
+    and crashes with ``RecursionError``. A TQDM bar that updates every 50 steps is safe
+    everywhere and keeps notebook outputs small.
+    """
+    from lightning.pytorch.callbacks import ModelSummary, TQDMProgressBar
+
+    return [TQDMProgressBar(refresh_rate=50), ModelSummary(max_depth=1)]
+
+
 def run_experiment(
     model_name: str,
     category: str,
@@ -205,7 +218,9 @@ def run_experiment(
         kwargs["max_steps"] = max_steps
         kwargs["max_epochs"] = -1  # stop on steps, not epochs
     kwargs.update(trainer_kwargs or {})
-    engine = Engine(logger=tb_logger, default_root_dir=str(run_dir / "lightning"), **kwargs)
+    engine = Engine(
+        logger=tb_logger, default_root_dir=str(run_dir / "lightning"), callbacks=_plain_callbacks(), **kwargs
+    )
 
     t0 = time.perf_counter()
     engine.fit(model=model, datamodule=dm)
@@ -288,7 +303,9 @@ def _add_test_split(summary, run_dir, splits, data_root, num_workers, engine=Non
     model_name, category = summary["model"], summary["category"]
     if model is None:
         model = load_trained_model(model_name, summary["params"], Path(run_dir) / "model.ckpt")
-    engine = engine or Engine(accelerator="auto", devices=1, logger=False, default_root_dir=str(run_dir / "tmp"))
+    engine = engine or Engine(
+        accelerator="auto", devices=1, logger=False, default_root_dir=str(run_dir / "tmp"), callbacks=_plain_callbacks()
+    )
     dm = build_datamodule(model_name, category, splits, data_root, num_workers=num_workers)
     dm.setup()
     test = predict_arrays(engine, model, dm.test_dataloader())
