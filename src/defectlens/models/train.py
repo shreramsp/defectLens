@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
 import time
 from pathlib import Path
@@ -245,7 +246,8 @@ def run_experiment(
         "device": torch.cuda.get_device_name(0) if device == "cuda" else "cpu",
     }
 
-    mlflow.set_experiment(f"defectlens-{stage}")
+    # Databricks needs workspace paths for experiment names (e.g. "/Shared/"); elsewhere the prefix is empty.
+    mlflow.set_experiment(os.environ.get("DEFECTLENS_EXPERIMENT_PREFIX", "") + f"defectlens-{stage}")
     with mlflow.start_run(run_name=rid):
         mlflow.set_tags({"model": model_name, "category": category, "stage": stage})
         mlflow.log_params({**{f"p_{k}": v for k, v in params.items()}, "max_steps": max_steps, "seed": config.SEED})

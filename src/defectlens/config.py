@@ -26,3 +26,12 @@ SPLITS_CSV = "data/splits/splits.csv"
 # Persistent storage on Google Drive (survives Colab disconnects).
 DRIVE_ROOT = "/content/drive/MyDrive/defectlens"
 RAW_DIR = DRIVE_ROOT + "/raw"  # bottle.tar.xz, carpet.tar.xz, grid.tar.xz, screw.tar.xz go here
+
+# SHA-256 of the per-category MVTec archives, as recorded when notebook 01 ran on Colab.
+# The Databricks job checks its copy against these before training (data versioning).
+ARCHIVE_SHA256 = {
+    "bottle.tar.xz": "726512129cb3b1f47d4f6cd7c7fc9170db7fc209132249c788fec06029cb5dc3",
+    "carpet.tar.xz": "d9dd5064515a20bd75cf24d223c570579141abd72388beef892780b74dbaa85d",
+    "grid.tar.xz": "d94a9a651cbfaee22c94d06cf8fa8204a590c872362de0489eb34f1645328de8",
+    "screw.tar.xz": "0a27a365a21e472d19b9fb48cb8e4002b49fabe083bff7f4c16fa57d78154f10",
+}

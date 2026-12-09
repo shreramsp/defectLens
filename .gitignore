@@ -52,3 +52,6 @@ results/agent_runs/usage_raw.jsonl
 app/examples/
 # Hand-scoring page with embedded images (local only)
 results/agent_eval/*.html
+
+# stray local MLflow stores (tests, ad-hoc runs)
+/mlflow.db

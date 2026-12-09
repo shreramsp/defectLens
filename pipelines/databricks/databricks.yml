@@ -1,0 +1,39 @@
+# Databricks Asset Bundle: the DefectLens production pipeline as code.
+# Deploy with the Databricks CLI:  databricks bundle deploy && databricks bundle run defectlens_pipeline
+# (Or create the same job by hand in the Jobs UI; see README.md.)
+bundle:
+  name: defectlens
+
+resources:
+  jobs:
+    defectlens_pipeline:
+      name: defectlens-train-eval-register
+      description: >
+        Prepare and validate one MVTec AD category, train and evaluate PatchCore on CPU,
+        then register the model in Unity Catalog if it passes the quality gate.
+      parameters:            # pushed down to every task as notebook widgets
+        - name: catalog
+          default: workspace
+        - name: schema
+          default: defectlens
+        - name: category
+          default: bottle
+      tasks:                 # no cluster settings: notebook tasks run on serverless compute
+        - task_key: prepare_data
+          notebook_task:
+            notebook_path: ./01_prepare_data.py
+        - task_key: train_evaluate
+          depends_on: [{task_key: prepare_data}]
+          notebook_task:
+            notebook_path: ./02_train_evaluate.py
+        - task_key: register
+          depends_on: [{task_key: train_evaluate}]
+          notebook_task:
+            notebook_path: ./03_register.py
+      max_concurrent_runs: 1
+      timeout_seconds: 7200
+
+targets:
+  dev:
+    mode: development
+    default: true
